@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccwy8jw6ygn5p"
-path.s3tc="res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.s3tc.ctex"
-path.etc2="res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.etc2.ctex"
+uid="uid://lqxurihjuov2"
+path.s3tc="res://.godot/imported/horno-cuad_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-e93b92210bd6fc55ca9d8ff1b10d05d6.s3tc.ctex"
+path.etc2="res://.godot/imported/horno-cuad_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-e93b92210bd6fc55ca9d8ff1b10d05d6.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "7bf546ac2b72b51408ed7a91b57cd276"
+"md5": "68936c6f241cedc2c2309ab10ae182ef"
 }
 
 [deps]
 
-source_file="res://Models/horno/horno2_PaintedMetal03_1K_Metallic.png"
-dest_files=["res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.s3tc.ctex", "res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.etc2.ctex"]
+source_file="res://Models/horno/horno-cuad_PaintedMetal03_1K_BaseColor_Rojo_Liso.png"
+dest_files=["res://.godot/imported/horno-cuad_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-e93b92210bd6fc55ca9d8ff1b10d05d6.s3tc.ctex", "res://.godot/imported/horno-cuad_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-e93b92210bd6fc55ca9d8ff1b10d05d6.etc2.ctex"]
 
 [params]
 
