@@ -4,10 +4,38 @@
 [ext_resource type="Script" uid="uid://bxhsn2y3rkao5" path="res://objetos/horno.gd" id="2_i3468"]
 [ext_resource type="PackedScene" uid="uid://m1sowsn1w3fu" path="res://Models/horno/horno-cuad.glb" id="3_weayk"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_weayk"]
+animation = &"bandeja-afuera"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gga1j"]
+animation = &"timer-contrareloj"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_xdnmm"]
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "meter"
+input_1/auto_advance = true
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "settear-timer"
+input_2/auto_advance = true
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "horneando"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "sacar"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fh7lc"]
 animation = &"abrir-puerta"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gga1j"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ta82g"]
 animation = &"bandeja-afuera"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xdnmm"]
@@ -17,13 +45,6 @@ play_mode = 1
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_144xw"]
 animation = &"meter-bandeja"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ta82g"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nwsij"]
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_piqgy"]
 switch_mode = 2
 advance_mode = 2
@@ -32,29 +53,89 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nwsij"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ta82g"]
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_50tk5"]
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_rkeaa"]
-states/End/position = Vector2(597.3334, 93.77778)
-states/Start/position = Vector2(-8.000012, 136)
+states/End/position = Vector2(471.33337, 125.77778)
+states/Start/position = Vector2(-32.00001, 224)
 states/abrir-puerta/node = SubResource("AnimationNodeAnimation_fh7lc")
 states/abrir-puerta/position = Vector2(88, 52.666668)
-states/bandeja-afuera/node = SubResource("AnimationNodeAnimation_gga1j")
-states/bandeja-afuera/position = Vector2(180.42937, 155.33333)
+states/bandeja-afuera/node = SubResource("AnimationNodeAnimation_ta82g")
+states/bandeja-afuera/position = Vector2(5.762721, 125.950615)
 states/cerrar-puerta/node = SubResource("AnimationNodeAnimation_xdnmm")
-states/cerrar-puerta/position = Vector2(420.66666, 70)
+states/cerrar-puerta/position = Vector2(332.66666, 52.888885)
 states/meter-bandeja/node = SubResource("AnimationNodeAnimation_144xw")
-states/meter-bandeja/position = Vector2(266.66663, 51.259254)
-transitions = ["Start", "abrir-puerta", SubResource("AnimationNodeStateMachineTransition_ta82g"), "meter-bandeja", "cerrar-puerta", SubResource("AnimationNodeStateMachineTransition_nwsij"), "cerrar-puerta", "End", SubResource("AnimationNodeStateMachineTransition_piqgy"), "abrir-puerta", "bandeja-afuera", SubResource("AnimationNodeStateMachineTransition_lq1ls"), "bandeja-afuera", "meter-bandeja", SubResource("AnimationNodeStateMachineTransition_50tk5")]
+states/meter-bandeja/position = Vector2(216.66663, 181.92592)
+transitions = ["cerrar-puerta", "End", SubResource("AnimationNodeStateMachineTransition_piqgy"), "abrir-puerta", "meter-bandeja", SubResource("AnimationNodeStateMachineTransition_lq1ls"), "meter-bandeja", "cerrar-puerta", SubResource("AnimationNodeStateMachineTransition_nwsij"), "Start", "bandeja-afuera", SubResource("AnimationNodeStateMachineTransition_ta82g"), "bandeja-afuera", "abrir-puerta", SubResource("AnimationNodeStateMachineTransition_50tk5")]
 graph_offset = Vector2(-102.23728, 14)
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rkeaa"]
+animation = &"abrir-puerta"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jbnbl"]
+animation = &"abrir-puerta"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_awjbw"]
+animation = &"meter-bandeja"
+play_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4kjvw"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6utq2"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ia05s"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8ol32"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_aonpm"]
+states/End/position = Vector2(681.3333, 156.66667)
+states/Start/position = Vector2(140.66666, 136.88889)
+states/abrir-puerta/node = SubResource("AnimationNodeAnimation_rkeaa")
+states/abrir-puerta/position = Vector2(281.33334, 75.55556)
+states/cerrar-puerta/node = SubResource("AnimationNodeAnimation_jbnbl")
+states/cerrar-puerta/position = Vector2(575.3333, 76)
+states/sacar-bandeja/node = SubResource("AnimationNodeAnimation_awjbw")
+states/sacar-bandeja/position = Vector2(422, 183.33333)
+transitions = ["Start", "abrir-puerta", SubResource("AnimationNodeStateMachineTransition_4kjvw"), "abrir-puerta", "sacar-bandeja", SubResource("AnimationNodeStateMachineTransition_6utq2"), "sacar-bandeja", "cerrar-puerta", SubResource("AnimationNodeStateMachineTransition_ia05s"), "cerrar-puerta", "End", SubResource("AnimationNodeStateMachineTransition_8ol32")]
+graph_offset = Vector2(-49.69472, 0)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eakji"]
+animation = &"timer-contrareloj"
+play_mode = 1
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yf5fn"]
-nodes/output/position = Vector2(1293.3334, 186.66667)
+graph_offset = Vector2(-366.0693, 131.14714)
+nodes/output/position = Vector2(320, 946.6667)
 nodes/meter-al-horno/node = SubResource("AnimationNodeStateMachine_rkeaa")
-nodes/meter-al-horno/position = Vector2(520, 200)
-node_connections = [&"output", 0, &"meter-al-horno"]
+nodes/meter-al-horno/position = Vector2(-1053.3334, 746.6667)
+"nodes/Transition 2/node" = SubResource("AnimationNodeTransition_xdnmm")
+"nodes/Transition 2/position" = Vector2(80, 840)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_gga1j")
+nodes/Animation/position = Vector2(-840, 893.3333)
+nodes/timer-reloj/node = SubResource("AnimationNodeAnimation_eakji")
+nodes/timer-reloj/position = Vector2(-626.6667, 1013.3333)
+nodes/sacar-del-horno/node = SubResource("AnimationNodeStateMachine_aonpm")
+nodes/sacar-del-horno/position = Vector2(-426.66666, 1106.6666)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_weayk")
+"nodes/Animation 2/position" = Vector2(-1226.6666, 653.3333)
+node_connections = [&"output", 0, &"Transition 2", &"Transition 2", 0, &"Animation 2", &"Transition 2", 1, &"meter-al-horno", &"Transition 2", 2, &"Animation", &"Transition 2", 3, &"timer-reloj", &"Transition 2", 4, &"sacar-del-horno"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rkeaa"]
 size = Vector3(0.42, 0.449, 0.42)
@@ -71,18 +152,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.111418754, 0)
 [node name="horno-cuad" parent="AnimatableBody3D" index="0" unique_id=344552885 instance=ExtResource("3_weayk")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
-[node name="Bandeja" parent="AnimatableBody3D/horno-cuad" index="0" unique_id=1988722251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
 [node name="Puerta" parent="AnimatableBody3D/horno-cuad" index="2" unique_id=1753210142]
 transform = Transform3D(0.066995084, 0, 0, 0, 0.93668723, 0, 0, 0, 0.93668723, 1.0127614, -0.93668723, 0)
 
 [node name="Timer" parent="AnimatableBody3D/horno-cuad" index="3" unique_id=146458751]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1111392, 1.1165193, -0.6217258)
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 1.1111392, 1.1165193, -0.6217258)
 
 [node name="AnimationTree" type="AnimationTree" parent="AnimatableBody3D/horno-cuad" index="5" unique_id=1338377091]
+deterministic = false
 tree_root = SubResource("AnimationNodeBlendTree_yf5fn")
 anim_player = NodePath("../AnimationPlayer")
+"parameters/Transition 2/current_state" = "sacar"
+"parameters/Transition 2/transition_request" = ""
+"parameters/Transition 2/current_index" = 4
 
 [node name="CollisionShape3D" parent="AnimatableBody3D" index="1" unique_id=1452948664]
 shape = SubResource("BoxShape3D_rkeaa")
