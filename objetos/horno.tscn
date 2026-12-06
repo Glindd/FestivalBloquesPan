@@ -10,6 +10,8 @@ animation = &"bandeja-afuera"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gga1j"]
 animation = &"timer-contrareloj"
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_weayk"]
+
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_xdnmm"]
 input_0/name = "idle"
 input_0/auto_advance = false
@@ -20,7 +22,7 @@ input_1/auto_advance = true
 input_1/break_loop_at_end = false
 input_1/reset = true
 input_2/name = "settear-timer"
-input_2/auto_advance = true
+input_2/auto_advance = false
 input_2/break_loop_at_end = false
 input_2/reset = true
 input_3/name = "horneando"
@@ -28,7 +30,7 @@ input_3/auto_advance = false
 input_3/break_loop_at_end = false
 input_3/reset = true
 input_4/name = "sacar"
-input_4/auto_advance = false
+input_4/auto_advance = true
 input_4/break_loop_at_end = false
 input_4/reset = true
 
@@ -121,21 +123,23 @@ animation = &"timer-contrareloj"
 play_mode = 1
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yf5fn"]
-graph_offset = Vector2(-366.0693, 131.14714)
-nodes/output/position = Vector2(320, 946.6667)
+graph_offset = Vector2(-486.4274, 586.8195)
+nodes/output/position = Vector2(280, 866.6667)
 nodes/meter-al-horno/node = SubResource("AnimationNodeStateMachine_rkeaa")
 nodes/meter-al-horno/position = Vector2(-1053.3334, 746.6667)
-"nodes/Transition 2/node" = SubResource("AnimationNodeTransition_xdnmm")
-"nodes/Transition 2/position" = Vector2(80, 840)
+nodes/Transition/node = SubResource("AnimationNodeTransition_xdnmm")
+nodes/Transition/position = Vector2(26.666666, 813.3333)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_gga1j")
 nodes/Animation/position = Vector2(-840, 893.3333)
 nodes/timer-reloj/node = SubResource("AnimationNodeAnimation_eakji")
-nodes/timer-reloj/position = Vector2(-626.6667, 1013.3333)
+nodes/timer-reloj/position = Vector2(-733.3333, 1066.6666)
 nodes/sacar-del-horno/node = SubResource("AnimationNodeStateMachine_aonpm")
 nodes/sacar-del-horno/position = Vector2(-426.66666, 1106.6666)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_weayk")
 "nodes/Animation 2/position" = Vector2(-1226.6666, 653.3333)
-node_connections = [&"output", 0, &"Transition 2", &"Transition 2", 0, &"Animation 2", &"Transition 2", 1, &"meter-al-horno", &"Transition 2", 2, &"Animation", &"Transition 2", 3, &"timer-reloj", &"Transition 2", 4, &"sacar-del-horno"]
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_weayk")
+nodes/TimeScale/position = Vector2(-386.66666, 933.3333)
+node_connections = [&"output", 0, &"Transition", &"Transition", 0, &"Animation 2", &"Transition", 1, &"meter-al-horno", &"Transition", 2, &"Animation", &"Transition", 3, &"TimeScale", &"Transition", 4, &"sacar-del-horno", &"TimeScale", 0, &"timer-reloj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rkeaa"]
 size = Vector3(0.42, 0.449, 0.42)
@@ -149,22 +153,23 @@ script = ExtResource("2_i3468")
 [node name="AnimatableBody3D" parent="." index="0" unique_id=765769244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.111418754, 0)
 
-[node name="horno-cuad" parent="AnimatableBody3D" index="0" unique_id=344552885 instance=ExtResource("3_weayk")]
+[node name="horno" parent="AnimatableBody3D" index="0" unique_id=344552885 instance=ExtResource("3_weayk")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
-[node name="Puerta" parent="AnimatableBody3D/horno-cuad" index="2" unique_id=1753210142]
+[node name="Puerta" parent="AnimatableBody3D/horno" index="2" unique_id=1753210142]
 transform = Transform3D(0.066995084, 0, 0, 0, 0.93668723, 0, 0, 0, 0.93668723, 1.0127614, -0.93668723, 0)
 
-[node name="Timer" parent="AnimatableBody3D/horno-cuad" index="3" unique_id=146458751]
+[node name="Timer" parent="AnimatableBody3D/horno" index="3" unique_id=146458751]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 1.1111392, 1.1165193, -0.6217258)
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimatableBody3D/horno-cuad" index="5" unique_id=1338377091]
+[node name="AnimationTree" type="AnimationTree" parent="AnimatableBody3D/horno" index="5" unique_id=1338377091]
 deterministic = false
 tree_root = SubResource("AnimationNodeBlendTree_yf5fn")
 anim_player = NodePath("../AnimationPlayer")
-"parameters/Transition 2/current_state" = "sacar"
-"parameters/Transition 2/transition_request" = ""
-"parameters/Transition 2/current_index" = 4
+parameters/Transition/current_state = "horneando"
+parameters/Transition/transition_request = ""
+parameters/Transition/current_index = 3
+parameters/TimeScale/scale = 0.29999999999999716
 
 [node name="CollisionShape3D" parent="AnimatableBody3D" index="1" unique_id=1452948664]
 shape = SubResource("BoxShape3D_rkeaa")
@@ -176,4 +181,4 @@ shape = SubResource("BoxShape3D_fh7lc")
 [node name="Ingrediente" type="Marker3D" parent="." index="2" unique_id=1500070912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07800293, 0.098211706, 0)
 
-[editable path="AnimatableBody3D/horno-cuad"]
+[editable path="AnimatableBody3D/horno"]
