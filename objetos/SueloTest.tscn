@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://upovdypmx8qk"]
 
-[ext_resource type="Texture2D" uid="uid://dsjgybe74k6q1" path="res://Texturas/Pasto.jpg" id="1_qnl3r"]
+[ext_resource type="Texture2D" uid="uid://cmwhkuq5pg1wy" path="res://Texturas/loza_piso_mini2.png" id="1_qnl3r"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wewlb"]
 albedo_texture = ExtResource("1_qnl3r")
-uv1_scale = Vector3(0.78, 0.78, 0.78)
-uv1_triplanar = true
-uv1_triplanar_sharpness = 1.0352699
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 

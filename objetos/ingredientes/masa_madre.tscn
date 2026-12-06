@@ -4,13 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://cm3fqyjc0mprm" path="res://Models/platos/masa-madre-cocido.glb" id="2_mntrw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_00gro"]
-size = Vector3(0.35, 0.1, 0.3)
+size = Vector3(0.7, 0.2, 0.6)
 
 [node name="MasaMadre" unique_id=344026824 instance=ExtResource("1_mntrw")]
 nombre_ingrediente = "pan_masa_madre"
 
 [node name="masa-madre-cocido" parent="." index="0" unique_id=745321433 instance=ExtResource("2_mntrw")]
-transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 0, 0)
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.008805819, 0)

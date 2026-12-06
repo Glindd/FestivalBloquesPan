@@ -43,19 +43,19 @@ light_indirect_energy = 0.536
 shadow_enabled = true
 
 [node name="StaticBody3D" parent="." unique_id=766345700 instance=ExtResource("2_sqgaj")]
-transform = Transform3D(0.98919237, 0, 0, 0, 0.98919237, 0, 0, 0, 0.98919237, 0, 0, 0)
+transform = Transform3D(0.98919237, 0, 0, 0, 0.98919237, 0, 0, 0, 0.98919237, -0.0009765625, 3.0517578e-05, -0.0073547363)
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=1844476207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20533323, 0)
 
 [node name="Marker3D" type="Marker3D" parent="SpawnPoints" unique_id=342682192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84555864, 0.06331003, 0.9336369)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47998857, 0.06331003, 0.9336369)
 
 [node name="Marker3D2" type="Marker3D" parent="SpawnPoints" unique_id=251406494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84555864, 0.06331003, -1.2570765)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023795605, 0.06331003, -0.6769984)
 
 [node name="Marker3D3" type="Marker3D" parent="SpawnPoints" unique_id=616551672]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9976437, 0.06331003, -0.05552101)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9507077, 0.06331003, 0.8911953)
 
 [node name="Players" type="Node3D" parent="." unique_id=971010479]
 
@@ -63,13 +63,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9976437, 0.06331003, -0.055
 transform = Transform3D(-0.0806146, 0, 0.99674535, 0, 1, 0, -0.99674535, 0, -0.0806146, -6.2921686, 0.5, 4.4613867)
 
 [node name="Faro" parent="." unique_id=405263412 instance=ExtResource("5_0ckwa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5924287, 0.88699675, 1.1162629)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.83985, 0.88699675, 1.1162629)
 
 [node name="Faro2" parent="." unique_id=1440369756 instance=ExtResource("5_0ckwa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.224876, 0.9226961, -0.73167133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3839602, 0.9226961, -0.73167133)
 
 [node name="Faro3" parent="." unique_id=29075669 instance=ExtResource("5_0ckwa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7967007, 0.87751675, 3.524011)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.67883, 0.87751675, 3.524011)
 
 [node name="Faro4" parent="." unique_id=1118520865 instance=ExtResource("5_0ckwa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.939738, 4.033465, 4.107565)
@@ -86,11 +86,11 @@ spawn_path = NodePath("../Players")
 script = ExtResource("7_60hjd")
 
 [node name="EstanteHarina" parent="." unique_id=1909886683 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(-0.6533298, 0, -0.75707334, 0, 1, 0, 0.75707334, 0, -0.6533298, 2.867281, 0.039790988, -2.6382468)
+transform = Transform3D(0.03125758, 0, 0.99951136, 0, 1, 0, -0.99951136, 0, 0.03125758, -1.9940014, 0.030055523, -0.105020285)
 tipo_de_ingrediente = ExtResource("9_xjfos")
 
 [node name="LabelHarina" type="Label3D" parent="EstanteHarina" unique_id=1520773207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5366214, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8703616, 0)
 pixel_size = 0.0022
 billboard = 1
 texture_filter = 4
@@ -102,11 +102,11 @@ font_size = 64
 outline_size = 18
 
 [node name="EstanteAgua" parent="." unique_id=880641062 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(-0.66209406, 0, -0.74942064, 0, 1, 0, 0.74942064, 0, -0.66209406, 2.6083825, 0.030008018, -4.1924)
+transform = Transform3D(-0.0065858737, 0, 0.9999782, 0, 1, 0, -0.9999782, 0, -0.0065858737, -1.9920204, 0.03419009, -1.1586723)
 tipo_de_ingrediente = ExtResource("10_xjfos")
 
 [node name="LabelAgua" type="Label3D" parent="EstanteAgua" unique_id=1067687970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49672794, 0)
+transform = Transform3D(1, 0, 4.656613e-10, 0, 1, 0, -4.656613e-10, 0, 1, 0, 0.86843204, 0)
 pixel_size = 0.0022
 billboard = 1
 texture_filter = 4
@@ -118,29 +118,20 @@ font_size = 64
 outline_size = 18
 
 [node name="MesaCocina" parent="." unique_id=523979813 instance=ExtResource("11_pg8uc")]
-transform = Transform3D(-0.6533298, 0, -0.75707334, 0, 1, 0, 0.75707334, 0, -0.6533298, 1.2681776, 0.15050364, -3.4370272)
+transform = Transform3D(0.99953115, 0, 0.0306193, 0, 1, 0, -0.0306193, 0, 0.99953115, -0.4792589, 0.313053, 2.1448362)
 
-[node name="LabelMesa" type="Label3D" parent="MesaCocina" unique_id=895834363]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55237234, 0)
-pixel_size = 0.0022
-billboard = 1
-texture_filter = 4
-modulate = Color(1, 0.972549, 0.9254902, 1)
-outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
-text = "Mesa"
-font = ExtResource("20_fuente")
-font_size = 64
-outline_size = 18
+[node name="MesaCocina2" parent="." unique_id=652372657 instance=ExtResource("11_pg8uc")]
+transform = Transform3D(0.9998748, 0, -0.015826453, 0, 1, 0, 0.015826453, 0, 0.9998748, 1.6709179, 0.32265067, 2.1455045)
 
 [node name="Recepcion" parent="." unique_id=223453735 instance=ExtResource("12_1wwit")]
 transform = Transform3D(-1.0000001, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1.0000001, 0.7502136, 0.39564037, 6.800826)
 
 [node name="EstanteLevadura" parent="." unique_id=1710524392 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(0.72044104, 0, 0.6935161, 0, 1, 0, -0.6935161, 0, 0.72044104, 0.910537, 0.03522259, -1.5289538)
+transform = Transform3D(0.0017021522, 0, 0.9999986, 0, 1, 0, -0.9999986, 0, 0.0017021522, -2.0001075, 0.03179401, 1.013432)
 tipo_de_ingrediente = ExtResource("13_lvdra")
 
 [node name="LabelLevadura" type="Label3D" parent="EstanteLevadura" unique_id=2105004130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4684385, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87804544, 0)
 pixel_size = 0.0022
 billboard = 1
 texture_filter = 4
@@ -152,7 +143,13 @@ font_size = 64
 outline_size = 18
 
 [node name="Horno" parent="." unique_id=357074113 instance=ExtResource("14_horno")]
-transform = Transform3D(0.74754983, 0, -0.6642056, 0, 1, 0, 0.6642056, 0, 0.74754983, -0.75083333, 0.09685743, -4.6747875)
+transform = Transform3D(-0.9997747, 0, 0.021225639, 0, 1, 0, -0.021225639, 0, -0.9997747, 4.1024685, 0.30553472, 0.7658291)
+
+[node name="Horno2" parent="." unique_id=2061606208 instance=ExtResource("14_horno")]
+transform = Transform3D(-0.99998856, 0, 0.0047089513, 0, 1, 0, -0.0047089513, 0, -0.99998856, 4.089278, 0.30487514, -0.34947348)
+
+[node name="Horno3" parent="." unique_id=1264850517 instance=ExtResource("14_horno")]
+transform = Transform3D(-0.99992955, 0, -0.01180901, 0, 1, 0, 0.01180901, 0, -0.99992955, 4.0576677, 0.30421555, -1.4644057)
 
 [node name="Pared" type="StaticBody3D" parent="." unique_id=1657573780]
 transform = Transform3D(0.9994454, 0, -0.0332999, 0, 1, 0, 0.0332999, 0, 0.9994454, -0.5318105, 0, 4.33857)
@@ -213,11 +210,11 @@ shape = SubResource("BoxShape3D_g4v7s")
 transform = Transform3D(0.040995505, 0, -0.99915934, 0, 1, 0, 0.99915934, 0, 0.040995505, -3.7095366, 0, 3.7440753)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pared2" unique_id=2079809057]
-transform = Transform3D(0.9953456, 0, -0.09637095, 0, 1, 0, 0.09637095, 0, 0.9953456, -4.5264754, 1.5953865, 0.32696176)
+transform = Transform3D(0.9990609, 0, -0.043334838, 0, 1, 0, 0.043334838, 0, 0.9990609, -4.4601855, 1.5953865, -1.2886834)
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pared2" unique_id=533898057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393921, 1.0583191, 0)
+transform = Transform3D(0.99902254, 0, -0.044203736, 0, 1, 0, 0.044203736, 0, 0.99902254, -4.3404675, 1.0583191, -1.3027978)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Pared3" type="StaticBody3D" parent="." unique_id=78609450]
@@ -235,9 +232,9 @@ shape = SubResource("BoxShape3D_g4v7s")
 transform = Transform3D(0.0025547836, 0, 0.9999968, 0, 1, 0, -0.9999968, 0, 0.0025547836, 5.3600817, 0, -5.5775275)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pared4" unique_id=1127700685]
-transform = Transform3D(0.99968666, 0, -0.02502846, 0, 1, 0, 0.02502846, 0, 0.99968666, -4.525651, 1.5953865, 0.6492491)
+transform = Transform3D(0.9996866, 0, -0.02502846, 0, 1, 0, 0.02502846, 0, 0.9996866, -4.52899, 1.5953865, -0.6578145)
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pared4" unique_id=1156490054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393921, 1.0583191, 0)
+transform = Transform3D(0.9994203, 0, -0.03404553, 0, 1, 0, 0.03404553, 0, 0.9994203, -4.395804, 1.0583191, -0.73736334)
 shape = SubResource("BoxShape3D_g4v7s")

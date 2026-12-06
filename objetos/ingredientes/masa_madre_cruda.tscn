@@ -3,18 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_qow2o"]
 [ext_resource type="PackedScene" uid="uid://bb6ulaqf3vudr" path="res://Models/platos/masa-madre-crudo.glb" id="2_o3sk3"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_amlkb"]
-size = Vector3(0.35, 0.07, 0.3)
+[sub_resource type="BoxShape3D" id="BoxShape3D_mntrw"]
+size = Vector3(0.7, 0.12, 0.6)
 
 [node name="MasaMadreCruda" unique_id=344026824 instance=ExtResource("1_qow2o")]
 nombre_ingrediente = "masa_madre_cruda"
 
 [node name="masa-madre-crudo" parent="." index="0" unique_id=976649505 instance=ExtResource("2_o3sk3")]
-transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 0, 0)
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.004450746, 0)
-shape = SubResource("BoxShape3D_amlkb")
+shape = SubResource("BoxShape3D_mntrw")
 
 [node name="Label3D" parent="." index="3" unique_id=859107585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56713164, 0)
