@@ -1,0 +1,87 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/rumbo/velo_del_rumbo.gd" id="1_velo"]
+[ext_resource type="Shader" path="res://ui/rumbo/velo_del_rumbo.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/ui/rumbo/aguja_rumbo.png" id="3_aguja"]
+[ext_resource type="Texture2D" uid="uid://cwgimm0y07fal" path="res://assets/ui/hud/senal_stop.png" id="4_stop"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_velo"]
+shader = ExtResource("2_shader")
+shader_parameter/cuantos = 0
+shader_parameter/centros = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/radios = PackedFloat32Array(0, 0, 0, 0)
+shader_parameter/fuerzas = PackedFloat32Array(0, 0, 0, 0)
+shader_parameter/color_del_velo = Color(0.118, 0.078, 0.063, 1)
+shader_parameter/color_de_la_ventana = Color(0.169, 0.114, 0.082, 1)
+shader_parameter/color_del_trazo = Color(0.969, 0.906, 0.722, 1)
+shader_parameter/color_del_aro = Color(0.941, 0.843, 0.604, 1)
+shader_parameter/grosor_del_aro = 0.008
+shader_parameter/suavidad = 0.003
+shader_parameter/proporcion = 1.7778
+
+[node name="VeloDelRumbo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_velo")
+
+[node name="CopiaDeLaPantalla" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="Velo" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_velo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Aguja" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -42.0
+offset_right = 28.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(28, 42)
+mouse_filter = 2
+texture = ExtResource("3_aguja")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AvisoDeChoque" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -46.0
+offset_top = -156.0
+offset_right = 46.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_stop")
+expand_mode = 1
+stretch_mode = 5

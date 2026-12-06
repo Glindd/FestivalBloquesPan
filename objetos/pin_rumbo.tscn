@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://objetos/pin_rumbo.gd" id="1_pin"]
+[ext_resource type="Texture2D" path="res://assets/ui/rumbo/pin_rumbo.png" id="2_dibujo"]
+
+[node name="PinRumbo" type="Node3D" groups=["pines"]]
+script = ExtResource("1_pin")
+
+[node name="Dibujo" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+billboard = 1
+texture_filter = 4
+render_priority = 2
+pixel_size = 0.00044
+texture = ExtResource("2_dibujo")
