@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://wpbny152rtsb" path="res://objetos/horno.tscn" id="14_horno"]
 [ext_resource type="PackedScene" uid="uid://cx6qb7k0walvp" path="res://objetos/ingredientes/huevos.tscn" id="14_mtulk"]
 [ext_resource type="PackedScene" uid="uid://cg8iulginpsc0" path="res://objetos/ingredientes/leche.tscn" id="15_87ke1"]
+[ext_resource type="PackedScene" uid="uid://be5386t456qcx" path="res://objetos/ingredientes/arandanos.tscn" id="16_464w8"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
@@ -181,6 +182,22 @@ texture_filter = 4
 modulate = Color(1, 0.972549, 0.9254902, 1)
 outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
 text = "Leche"
+font = ExtResource("20_fuente")
+font_size = 64
+outline_size = 18
+
+[node name="EstanteArandanos" parent="EstanteAzucar/EstanteHuevos/EstanteLeche" unique_id=2074709673 instance=ExtResource("8_uwlw6")]
+transform = Transform3D(0.9999907, 0, 0.0043326076, 0, 1, 0, -0.0043326076, 0, 0.9999907, 1.1362453, 0.014927685, 0.026193142)
+tipo_de_ingrediente = ExtResource("16_464w8")
+
+[node name="LabelArandanos" type="Label3D" parent="EstanteAzucar/EstanteHuevos/EstanteLeche/EstanteArandanos" unique_id=942273343]
+transform = Transform3D(1, 0, 4.656613e-10, 0, 1, 0, -4.656613e-10, 0, 1, 0, 0.86843204, 0)
+pixel_size = 0.0022
+billboard = 1
+texture_filter = 4
+modulate = Color(1, 0.972549, 0.9254902, 1)
+outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
+text = "Arándanos"
 font = ExtResource("20_fuente")
 font_size = 64
 outline_size = 18
