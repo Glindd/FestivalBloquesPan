@@ -31,7 +31,23 @@ enum Posicion {LIBRE, ARRIBA_DE, ABAJO_D}
 var posicion_actual : Posicion = Posicion.LIBRE
 var gato_base: Player = null
 var gato_jinete: Player = null
-const  OFFSET_ALTURA: Vector3 = Vector3(0,0.5,0)
+## Cuánto sube el de arriba al armarse la torre. Un gato mide 0,81 de alto, así que esto
+## es la mayor parte de su cuerpo: queda parado sobre el otro y no hundido en su lomo,
+## como pasaba con medio cuerpo. Lo que falta para el cuerpo entero es a propósito, para
+## que hunda las patas en la cabeza del otro en vez de flotar sobre la punta de sus orejas.
+const  OFFSET_ALTURA: Vector3 = Vector3(0,0.66,0)
+
+## Cuánto se corre la cámara del que va arriba mientras dura la torre: largo del brazo y
+## alto del pivote.
+##
+## Caminando por el piso el gato va en cuatro patas y la cabeza le queda abajo y adelante
+## del lente, por eso se le ve la nuca. La animación de ir montado lo para en dos patas: la
+## cabeza le sube casi medio cuerpo y se le corre hacia atrás, hasta quedar dentro de la
+## cámara, y entonces no se ve nada. Estos dos números devuelven el lente a la misma
+## distancia de la cabeza que tiene caminando, medidos del hueso de la cabeza en las dos
+## poses.
+const CAMARA_ARRIBA_LARGO: float = 1.8
+const CAMARA_ARRIBA_ALTO: float = 1.9
 
 ## Cuántos segundos aguanta un gato con otro encima antes de que se le doblen las patas,
 ## y cuántos tarda en recuperarse del todo una vez que queda suelto. Se recupera más
@@ -122,6 +138,7 @@ const VELOCIDAD_DE_CORRECCION: float = 10.0
 # El largo del brazo de cámara cuando el jugador camina normal. Cada vez que una
 # animación lo aleja para mostrar al gato entero, este número sirve para notarlo.
 var _largo_normal_de_camara: float = 0.0
+var _alto_normal_de_camara: float = 0.0
 #var was_colliding: Ingrediente = null
 
 func _ready() -> void:
@@ -139,6 +156,7 @@ func _ready() -> void:
 	#sprite_puntero.visible = is_multiplayer_authority()
 	camera_3d.current = is_multiplayer_authority()
 	_largo_normal_de_camara = spring_arm_3d.spring_length
+	_alto_normal_de_camara = spring_arm_3d.position.y
 	if is_multiplayer_authority():
 		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		_actualizar_transparencia_propia()
@@ -156,7 +174,7 @@ func _ready() -> void:
 func _actualizar_transparencia_propia() -> void:
 	if not is_multiplayer_authority():
 		return
-	var camara_en_la_cabeza: bool = spring_arm_3d.spring_length <= _largo_normal_de_camara + 0.01
+	var camara_en_la_cabeza: bool = spring_arm_3d.spring_length <= _largo_de_camara_al_caminar() + 0.01
 	var translucido: bool = camara_en_la_cabeza and not is_zero_approx(transparencia_del_propio_gato)
 	var opacidad: float = 1.0 - transparencia_del_propio_gato
 	for malla: MeshInstance3D in _mallas_de(model):
@@ -185,6 +203,25 @@ func _material_traslucido(original: Material, opacidad: float) -> BaseMaterial3D
 	# Dibujando solo las caras que miran a la cámara queda la silueta con su pelaje.
 	traslucido.cull_mode = BaseMaterial3D.CULL_BACK
 	return traslucido
+
+
+# El largo que le toca al brazo de cámara cuando el gato solo camina, sin ninguna animación
+# que lo aleje para mostrarlo entero. Yendo en la torre ese largo es mayor a propósito.
+func _largo_de_camara_al_caminar() -> float:
+	if posicion_actual == Posicion.ARRIBA_DE:
+		return _largo_normal_de_camara + CAMARA_ARRIBA_LARGO
+	return _largo_normal_de_camara
+
+
+# Se llama al armar y al deshacer la torre. Solo mueve la cámara del dueño del gato: los
+# demás no miran por ella.
+func _acomodar_la_camara_del_jinete() -> void:
+	if not is_multiplayer_authority():
+		return
+	var va_arriba: bool = posicion_actual == Posicion.ARRIBA_DE
+	spring_arm_3d.spring_length = _largo_de_camara_al_caminar()
+	spring_arm_3d.position.y = _alto_normal_de_camara + (CAMARA_ARRIBA_ALTO if va_arriba else 0.0)
+	_actualizar_transparencia_propia()
 
 
 func _mallas_de(nodo: Node) -> Array[MeshInstance3D]:
@@ -490,9 +527,15 @@ func _marcar_el_rumbo() -> void:
 # Dónde cae la mirada del de arriba. Devuelve INF si apunta al vacío, para no dejar pines
 # flotando en el aire.
 func _donde_estoy_apuntando() -> Vector3:
-	var desde: Vector3 = camera_3d.global_position
+	# El rayo sale del cursor y no del eje de la cámara. Tirándolo por el eje, el pin caía
+	# siempre en el centro exacto de la pantalla y no donde el jugador tenía el puntero,
+	# que es lo que él siente que está apuntando. Es el mismo punto de mira con el que se
+	# toman los ingredientes.
+	var punta: Vector2 = _punto_de_mira()
+	var desde: Vector3 = camera_3d.project_ray_origin(punta)
+	var mirada: Vector3 = camera_3d.project_ray_normal(punta)
 	var consulta: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-			desde, desde - camera_3d.global_basis.z * ALCANCE_DEL_PIN)
+			desde, desde + mirada * ALCANCE_DEL_PIN)
 	consulta.exclude = [get_rid()]
 	if is_instance_valid(gato_base):
 		consulta.exclude.append(gato_base.get_rid())
@@ -635,12 +678,18 @@ func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
 		
 	self.posicion_actual = Posicion.ARRIBA_DE
 	self.gato_base = base
-	# El abrigo es lo que ve el resto: tapa al de abajo y deja a los dos como un solo gato
-	# alto. Para el de abajo no sirve de nada, porque le cuelga justo delante de la cámara
-	# y le llena de beige los pocos círculos que el velo le abre. En su máquina, entonces,
-	# el abrigo no se dibuja. Es una decisión local: cada quien decide si lo muestra, y por
-	# eso la propiedad no se replica.
-	self.capa.visible = not base.is_multiplayer_authority()
+	# El abrigo es para quien mira desde afuera: tapa al de abajo y deja a los dos como un
+	# solo gato alto. A los dos que van en la torre solo les estorba, así que en sus dos
+	# máquinas no se dibuja.
+	#
+	# Al de abajo le cuelga justo delante de la cámara y le llena de beige los pocos
+	# círculos que el velo le abre. Al de arriba le tapa su propio gato: el modelo del
+	# abrigo no trae solo la tela, trae además un cuerpo de gato entero que queda sin
+	# animar, en pose de reposo y encima del suyo, y eso es lo que le estorbaba la vista.
+	#
+	# Es una decisión local: cada quien decide qué muestra, y por eso no se replica.
+	self.capa.visible = not (is_multiplayer_authority() or base.is_multiplayer_authority())
+	_acomodar_la_camara_del_jinete()
 
 	base.posicion_actual = Posicion.ABAJO_D
 	base.gato_jinete = self
@@ -669,6 +718,7 @@ func rpc_sincronizar_desmonte() -> void:
 	self.posicion_actual = Posicion.LIBRE
 	self.gato_base = null
 	self.capa.visible = false
+	_acomodar_la_camara_del_jinete()
 	
 	
 	#collision_shape_3d.set_deferred("disabled", false)
