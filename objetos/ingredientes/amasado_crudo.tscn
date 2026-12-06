@@ -4,16 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://bbi2uo1e50jjd" path="res://Models/platos/amasado-crudo.glb" id="2_7u34c"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7u34c"]
-size = Vector3(0.55, 0.1, 0.5)
+size = Vector3(0.35, 0.05, 0.3)
 
 [node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_jdycf")]
 nombre_ingrediente = "amasado_crudo"
 
 [node name="amasado-crudo" parent="." index="0" unique_id=1870932717 instance=ExtResource("2_7u34c")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02319336, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0104599, 0)
 shape = SubResource("BoxShape3D_7u34c")
 
 [node name="Label3D" parent="." index="3" unique_id=859107585]
