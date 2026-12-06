@@ -11,10 +11,12 @@ shader_parameter/cuantos = 0
 shader_parameter/centros = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/radios = PackedFloat32Array(0, 0, 0, 0)
 shader_parameter/fuerzas = PackedFloat32Array(0, 0, 0, 0)
-shader_parameter/color_del_velo = Color(0.015, 0.012, 0.02, 1)
-shader_parameter/color_del_borde = Color(1, 0.82, 0.3, 1)
-shader_parameter/grosor_del_borde = 0.012
-shader_parameter/suavidad = 0.38
+shader_parameter/color_del_velo = Color(0.118, 0.078, 0.063, 1)
+shader_parameter/color_de_la_ventana = Color(0.169, 0.114, 0.082, 1)
+shader_parameter/color_del_trazo = Color(0.969, 0.906, 0.722, 1)
+shader_parameter/color_del_aro = Color(0.941, 0.843, 0.604, 1)
+shader_parameter/grosor_del_aro = 0.008
+shader_parameter/suavidad = 0.003
 shader_parameter/proporcion = 1.7778
 
 [node name="VeloDelRumbo" type="Control"]
