@@ -94,6 +94,8 @@ func sync_tomar(player_id: int) -> void:
 	var player = _get_player_by_peer_id(player_id)
 	if player:
 		player.objeto_en_mano = self
+	$SfxTomar.pitch_scale = randf_range(1.3, 1.4)
+	$SfxTomar.play()
 	
 
 @rpc("any_peer", "call_local", "reliable")
@@ -114,6 +116,8 @@ func sync_soltar(player_id: int, throw_velocity: Vector3 = Vector3.ZERO) -> void
 	_soltar_del_congelado()
 	_encender_colisiones()
 	_encender_sincronizador(true)
+	$SfxSoltar.pitch_scale = randf_range(0.92, 1.05)
+	$SfxSoltar.play()
 
 ## El ingrediente deja de existir en el juego, por ejemplo cuando el cliente se lleva su
 ## pan. Tiene que correr en todas las maquinas: los ingredientes se crean a mano en cada
@@ -137,6 +141,9 @@ func dejar_en_mueble(pos: Vector3) -> void:
 	_encender_colisiones()
 	_encender_sincronizador(true)
 	global_position = pos
+	if is_inside_tree():
+		$SfxSoltar.pitch_scale = randf_range(0.95, 1.05)
+		$SfxSoltar.play()
 
 
 func soltar_en(pos: Vector3) -> void:

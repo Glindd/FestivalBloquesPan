@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cp0qx82v4o274"
+uid="uid://cf5c5bysa4sxb"
 path="res://.godot/imported/GatoV3_Bone.blend-2d5022c1d82999329a8d0c3c241c1c22.scn"
 
 [deps]
@@ -39,22 +39,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:Camera": {
-"import/skip_import": true
-},
-"PATH:Light": {
-"import/skip_import": true
-},
-"PATH:Vacío": {
-"import/skip_import": true
-},
-"PATH:Vacío_001": {
-"import/skip_import": true
-}
-}
-}
+_subresources={}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

@@ -25,7 +25,7 @@ signal tiempo_trabajando(tiempo: int)
 @onready var animation_player: AnimationPlayer = $GatoV5_Bone/AnimationPlayer
 @onready var animation_tree: AnimationTree = $GatoV5_Bone/AnimationTree
 @onready var action_state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/StateMachine/playback")
-@onready var t_inicio: float = animation_player.get_animation("Esqueleto_acción_004").length
+@onready var t_inicio: float = animation_player.get_animation("Pararte").length
 
 enum Posicion {LIBRE, ARRIBA_DE, ABAJO_D}
 var posicion_actual : Posicion = Posicion.LIBRE
@@ -41,6 +41,9 @@ var curAnim: int = IDLE
 @onready var run: float = 0
 @export var idle2: float = 0
 @export var blend_speed: int = 15
+var _cooldown_paso: float = 0.0
+var _tiempo_en_aire: float = 0.0
+var _pos_anterior: Vector3 = Vector3.ZERO
 
 @onready var label_3d: Label3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Label3D
 
@@ -76,6 +79,7 @@ var _largo_normal_de_camara: float = 0.0
 #var was_colliding: Ingrediente = null
 
 func _ready() -> void:
+	_pos_anterior = global_position
 	sync_timer.timeout.connect(_on_sync_timeout)
 	
 	arriba_de.body_entered.connect(_on_arriba_de_body_entered)
@@ -227,11 +231,42 @@ func _physics_process(delta: float) -> void:
 			comportamiento_arriba(delta)	
 		Posicion.ABAJO_D:
 			comportamiento_abajo(delta)	
+	var vel_horizontal: float = 0.0
+	var en_suelo_efectivo: bool = false
+
+	if is_multiplayer_authority():
+		if is_on_floor():
+			_tiempo_en_aire = 0.0
+		else:
+			_tiempo_en_aire += delta
+		vel_horizontal = Vector2(velocity.x, velocity.z).length()
+		en_suelo_efectivo = _tiempo_en_aire < 0.12
+	else:
+		var desplazamiento: Vector3 = global_position - _pos_anterior
+		var dt: float = maxf(delta, 0.001)
+		vel_horizontal = Vector2(desplazamiento.x, desplazamiento.z).length() / dt
+		en_suelo_efectivo = absf(desplazamiento.y / dt) < 0.35
+
+	_pos_anterior = global_position
+
+	var esta_caminando: bool = (posicion_actual == Posicion.LIBRE or posicion_actual == Posicion.ABAJO_D) \
+		and vel_horizontal > 0.15 and en_suelo_efectivo and not is_emoteando
+
+	if esta_caminando:
+		_cooldown_paso -= delta
+		if _cooldown_paso <= 0.0:
+			var corriendo: bool = vel_horizontal >= 2.4
+			$SfxPasos.pitch_scale = randf_range(1.15, 1.45)
+			$SfxPasos.play()
+			_cooldown_paso = 0.36 if corriendo else 0.70
+	else:
+		_cooldown_paso = 0.0
 	
 func comportamiento_normal(delta: float) -> void:
 	camera_3d.fov = lerpf(camera_3d.fov,fov_base,0.05)
 	speed = lerpf(speed,input_synchronizer.move_speed,0.05)
 	if is_emoteando:
+		input_synchronizer.jump = false
 		velocity.x = move_toward(velocity.x,0,acceleration)
 		velocity.z = move_toward(velocity.z,0,acceleration)
 		move_and_slide()
@@ -240,12 +275,6 @@ func comportamiento_normal(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity()*delta
 	animation_player.speed_scale = max(int(speed * 1), 1)
-	
-	#if was_colliding:
-		#for i in range(shape_cast.get_collision_count()):
-			#if was_colliding == shape_cast.get_collider(i):
-				#was_colliding.label.hide()
-				#was_colliding = null
 	
 	# Marcar lo que el gato tiene al frente es lo que hace aparecer su cartel, así que
 	# solo lo hace el gato de esta máquina: el cartel es para su jugador.
@@ -277,6 +306,8 @@ func comportamiento_normal(delta: float) -> void:
 		if is_on_floor():
 			curAnim = IDLE
 			velocity.y = jump_speed
+			$SfxSalto.pitch_scale = randf_range(1.3, 1.4)
+			$SfxSalto.play()
 		input_synchronizer.jump = false
 		
 	handle_animation(delta)
@@ -357,6 +388,8 @@ func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
 	
 	#collision_shape_3d.set_deferred("disabled", true)
 	arriba_de.set_deferred("monitoring", false)
+	$SfxSubirGato.pitch_scale = randf_range(0.95, 1.1)
+	$SfxSubirGato.play()
 			
 func desmontarse() -> void:
 	if not is_multiplayer_authority():
@@ -383,6 +416,7 @@ func rpc_sincronizar_desmonte() -> void:
 	if is_multiplayer_authority():
 		velocity.y = jump_speed
 		velocity.z = -4.0
+	$SfxBajarGato.play()
 
 func _ajustar_camara(largo: float, alto:float) -> void:
 	spring_arm_3d.spring_length += largo
@@ -412,7 +446,8 @@ func mostrar_emote(id: StringName) -> void:
 	burbuja_emote.mostrar(emote.icono, emote.duracion_burbuja)
 	if emote.tiene_animacion():
 		_reproducir_emote_animado(emote.animacion_oneshot, emote.animacion_duracion)
-
+	$SfxMaullido.pitch_scale = randf_range(0.9, 1.15)
+	$SfxMaullido.play()
 @rpc("any_peer","call_local","reliable")
 func trigger_emotiza1() -> void:
 	emotiza1()
@@ -452,12 +487,13 @@ func _ejecutar_animacion_emotiza(duracion: float) -> void:
 	_ajustar_camara(3,1)
 	var t_desarrollo: float = max(0.0, duracion - t_inicio *2)
 	action_state_machine.travel("Inicio")
-
+	$SfxTrabajo.play()
 	var tween_in: Tween = create_tween()
 	tween_in.tween_property(animation_tree, "parameters/Accion/blend_amount", 1.0, 0.15)
 	
 	await get_tree().create_timer(t_inicio + t_desarrollo).timeout
 	action_state_machine.travel("Fin")
+	$SfxTrabajo.stop()
 	await get_tree().create_timer(t_inicio-0.2).timeout
 	_ajustar_camara(-3,-1)
 	var tween_out: Tween = create_tween()
@@ -479,6 +515,8 @@ func _sync(pos: Vector3, vel: Vector3) -> void:
 	# entre los cuadros siguientes.
 	_error_de_red = pos - global_position
 	velocity = vel
+
+
 
 @rpc("call_local","unreliable")
 func _sync2(rot:Vector3) -> void:

@@ -5,11 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://bmng82ys0g0x7" path="res://models/GatoV5_Bone.glb" id="3_5vjbb"]
 [ext_resource type="PackedScene" uid="uid://di6skkic6oys7" path="res://hud/hud.tscn" id="4_a86pc"]
 [ext_resource type="Resource" uid="uid://0jt1wniw86x3" path="res://ui/emotes/emotes_base.tres" id="5_emotes"]
-[ext_resource type="PackedScene" uid="uid://bcvgt0g4rgq5d" path="res://models/ChaquetaTemporal.blend" id="5_u3vet"]
+[ext_resource type="PackedScene" uid="uid://ddj18scr5xw1d" path="res://models/ChaquetaTemporal.glb" id="5_u3vet"]
 [ext_resource type="PackedScene" path="res://ui/emotes/rueda_emotes.tscn" id="6_rueda"]
 [ext_resource type="PackedScene" path="res://ui/emotes/burbuja_emote.tscn" id="7_burbuja"]
 [ext_resource type="PackedScene" uid="uid://cn58is8kqida" path="res://ui/tienda/tienda.tscn" id="8_tienda"]
 [ext_resource type="PackedScene" uid="uid://xand64yanv2c" path="res://ui/cierre/cierre_de_dia.tscn" id="9_cierre"]
+[ext_resource type="AudioStream" uid="uid://cji3aat32e5rw" path="res://audio/sfx/handleSmallLeather2.ogg" id="11_quath"]
+[ext_resource type="AudioStream" uid="uid://busedyl3v56vx" path="res://audio/sfx/cloth2.ogg" id="12_quath"]
+[ext_resource type="AudioStream" uid="uid://bniedcgmcw2ga" path="res://audio/sfx/412017__skymary__cat-meow-short (1).wav" id="13_8kx2e"]
+[ext_resource type="AudioStream" uid="uid://dpaltvk2lms1q" path="res://audio/sfx/chop.ogg" id="14_715yf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(2.176, 0.17325294, 4.199)
@@ -28,22 +32,22 @@ properties/0/replication_mode = 1
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_5vjbb"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5vjbb"]
-animation = &"Esqueleto_acción"
+animation = &"Caminar"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a86pc"]
-animation = &"Esqueleto_acción_002"
+animation = &"Hola!"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q6ihj"]
-animation = &"Esqueleto_acción_001"
+animation = &"No"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v0l0n"]
-animation = &"Cube_acción"
+animation = &"Idle"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_quath"]
-animation = &"Esqueleto_acción_009"
+animation = &"Pararte"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7fi1i"]
-animation = &"Esqueleto_acción_006"
+animation = &"Corre"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_8kx2e"]
 
@@ -54,10 +58,10 @@ animation = &"Esqueleto_acción_006"
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_lmid5"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lmid5"]
-animation = &"Esqueleto_acción_005"
+animation = &"67"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u3vet"]
-animation = &"Esqueleto_acción_004"
+animation = &"Pararte"
 play_mode = 1
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3and3"]
@@ -90,7 +94,7 @@ graph_offset = Vector2(5.35849, 10)
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_3and3"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_s6x3c"]
-graph_offset = Vector2(-966.1952, -104.19711)
+graph_offset = Vector2(-1113.3125, -53.82074)
 nodes/output/position = Vector2(920, 140)
 nodes/Accion/node = SubResource("AnimationNodeBlend2_5vjbb")
 nodes/Accion/position = Vector2(60, 120)
@@ -163,26 +167,43 @@ replication_config = SubResource("SceneReplicationConfig_nxguc")
 [node name="GatoV5_Bone" parent="." unique_id=596813472 instance=ExtResource("3_5vjbb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="Esqueleto" parent="GatoV5_Bone" index="0" unique_id=284028510]
+[node name="Esqueleto" parent="GatoV5_Bone" index="0" unique_id=388234984]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.023801684, 0.49323237, -0.00069081783)
 
-[node name="Skeleton3D" parent="GatoV5_Bone/Esqueleto" index="0" unique_id=1390489749]
+[node name="Skeleton3D" parent="GatoV5_Bone/Esqueleto" index="0" unique_id=82380643]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -1.1712862, 0, -5.122274e-08)
-bones/2/rotation = Quaternion(0.05851205, -7.375891e-07, 1.0715464e-08, 0.9982868)
-bones/21/rotation = Quaternion(-0.31248534, -0.07121363, -0.007928816, 0.9472164)
-bones/28/rotation = Quaternion(0.565182, 0.58557755, -0.548993, 0.1904603)
+bones/0/position = Vector3(-0.26720694, 0.06961281, 0.047438677)
+bones/0/rotation = Quaternion(-0.0411427, 0.06844771, -0.74695843, 0.6600571)
+bones/2/rotation = Quaternion(0.058511954, -8.852476e-05, -0.001842042, 0.9982851)
+bones/7/rotation = Quaternion(-0.22446416, 0.0033185054, -0.3257057, 0.9184338)
+bones/11/rotation = Quaternion(-0.3572447, -0.20078173, 0.047940463, 0.9109142)
+bones/14/rotation = Quaternion(0.075718924, -0.025386315, 0.14007775, 0.9869146)
+bones/15/rotation = Quaternion(3.40072e-08, 7.890025e-09, -0.028889753, 0.99958265)
+bones/16/rotation = Quaternion(-0.004358492, 0.0032817796, 0.51803094, 0.8553445)
+bones/17/rotation = Quaternion(-6.592859e-11, -4.4661813e-10, 3.7282007e-08, 1)
+bones/21/rotation = Quaternion(-0.31248537, -0.07121362, -0.007928798, 0.9472163)
+bones/22/rotation = Quaternion(0.30409178, 0.07157479, 0.00043982954, 0.94995004)
+bones/24/position = Vector3(0.5417587, 0.9829083, 0.35854584)
+bones/25/rotation = Quaternion(0.16333741, -0.10676325, -0.19641426, 0.9609079)
+bones/26/rotation = Quaternion(-0.22002806, -7.0479835e-09, -0.042709943, 0.9745581)
+bones/27/rotation = Quaternion(-0.08942442, -0.0017960814, 0.011130069, 0.99592984)
+bones/28/position = Vector3(0.5417589, 0.9829085, -0.27190456)
+bones/28/rotation = Quaternion(0.56518203, 0.58557755, -0.54899293, 0.19046022)
+bones/29/rotation = Quaternion(0.050415188, -0.09814801, 0.17652057, 0.9780929)
+bones/30/rotation = Quaternion(-0.2157936, 8.922985e-08, -0.03458854, 0.9758262)
 
-[node name="Label3D" type="Label3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 674349732) index="0" unique_id=282183671]
+[node name="Label3D" type="Label3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 2641707) index="0" unique_id=282183671]
 transform = Transform3D(2.7599998, 0, -1.4210855e-14, 0, 2.7599998, 0, 1.4210855e-14, 0, 2.7599998, 3.8063977, 2.936767, 0.117203265)
 visible = false
 billboard = 2
 text = "miau"
 
-[node name="Capa" type="Node3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 674349732) index="1" unique_id=1954437118]
+[node name="Capa" type="Node3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 2641707) index="1" unique_id=1954437118]
 transform = Transform3D(-4.3711392e-08, 0, -1, 0, 1, 0, 1, 0, -4.3711392e-08, 1.1474845, 3.3067675, 0.0006908691)
+visible = false
 
-[node name="ChaquetaTemporal" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Capa" unique_id=1274699927 instance=ExtResource("5_u3vet")]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 3.1467884e-15, -3.645136, 1.0979259)
+[node name="ChaquetaTemporal" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Capa" unique_id=1153642183 instance=ExtResource("5_u3vet")]
+transform = Transform3D(0.9999997, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999997, 3.1467884e-15, -3.6451359, 1.0979258)
 
 [node name="AnimationTree" type="AnimationTree" parent="GatoV5_Bone" unique_id=1247529766]
 tree_root = SubResource("AnimationNodeBlendTree_s6x3c")
@@ -215,5 +236,41 @@ jugador = NodePath("../..")
 [node name="Tienda" parent="InGameUI" unique_id=1882827025 instance=ExtResource("8_tienda")]
 
 [node name="CierreDeDia" parent="InGameUI" unique_id=843419722 instance=ExtResource("9_cierre")]
+
+[node name="SfxPasos" type="AudioStreamPlayer3D" parent="." unique_id=814526546]
+stream = ExtResource("11_quath")
+volume_db = -10.0
+pitch_scale = 1.3
+max_distance = 30.0
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="SfxSalto" type="AudioStreamPlayer3D" parent="." unique_id=8320174]
+stream = ExtResource("12_quath")
+pitch_scale = 1.4
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxSubirGato" type="AudioStreamPlayer3D" parent="." unique_id=1967601623]
+stream = ExtResource("12_quath")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxBajarGato" type="AudioStreamPlayer3D" parent="." unique_id=1521387847]
+stream = ExtResource("12_quath")
+pitch_scale = 0.6
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxMaullido" type="AudioStreamPlayer3D" parent="." unique_id=720095538]
+stream = ExtResource("13_8kx2e")
+volume_db = -10.0
+max_distance = 35.0
+bus = &"SFX"
+
+[node name="SfxTrabajo" type="AudioStreamPlayer3D" parent="." unique_id=1487196568]
+stream = ExtResource("14_715yf")
+max_distance = 25.0
+bus = &"SFX"
 
 [editable path="GatoV5_Bone"]

@@ -158,6 +158,8 @@ func _cocinar_en_todos(rutas_a_borrar: Array, ruta_escena: String, nombre_unico:
 			viejo.queue_free()
 	ingredientes.clear()
 	nom_ingredientes.clear()
+	$SfxPreparar.pitch_scale = randf_range(0.95, 1.05)
+	$SfxPreparar.play()
 
 	var escena: PackedScene = load(ruta_escena) as PackedScene
 	if escena == null:
@@ -197,6 +199,7 @@ func _avisar_receta_bloqueada(nombre_receta: String) -> void:
 	await get_tree().create_timer(SEGUNDOS_DE_AVISO).timeout
 	if este_aviso == _avisos_mostrados and is_instance_valid(etiqueta):
 		etiqueta.text = _texto_de_la_etiqueta
+	AudioManager.play_ui(AudioManager.sfx_error)
 
 
 func _buscar_en_pasos() -> PackedScene:

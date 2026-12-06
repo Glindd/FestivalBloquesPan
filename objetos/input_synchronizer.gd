@@ -57,6 +57,6 @@ func broadcast_idle1() -> void:
 func broadcast_idle2() -> void:
 	idle2 = true
 	
-@rpc("call_local")
+@rpc("call_local","reliable")
 func broadcast_jump() -> void:
 	jump = true

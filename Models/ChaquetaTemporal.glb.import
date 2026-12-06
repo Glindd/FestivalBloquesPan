@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d07e3cdwdwu60"
-path="res://.godot/imported/GatoV3_Bone.glb-834d19566db114121edf3de611afd187.scn"
+uid="uid://ddj18scr5xw1d"
+path="res://.godot/imported/ChaquetaTemporal.glb-c350817611ad1ce52b4c6cafffb623b2.scn"
 
 [deps]
 
-source_file="res://models/GatoV3_Bone.glb"
-dest_files=["res://.godot/imported/GatoV3_Bone.glb-834d19566db114121edf3de611afd187.scn"]
+source_file="res://models/ChaquetaTemporal.glb"
+dest_files=["res://.godot/imported/ChaquetaTemporal.glb-c350817611ad1ce52b4c6cafffb623b2.scn"]
 
 [params]
 

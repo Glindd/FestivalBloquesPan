@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://diyam67jhhm72" path="res://objetos/ingredientes/ingrediente_base.gd" id="1_ngaf5"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="2_fuente"]
+[ext_resource type="AudioStream" uid="uid://bmw7dod831ch3" path="res://audio/ui/drop_003.ogg" id="3_e8dyl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y8xqb"]
 
@@ -47,3 +48,16 @@ text = "Presionar E para tomar"
 font = ExtResource("2_fuente")
 font_size = 64
 outline_size = 18
+
+[node name="SfxTomar" type="AudioStreamPlayer3D" parent="." unique_id=780460910]
+stream = ExtResource("3_e8dyl")
+volume_db = -10.0
+pitch_scale = 1.3
+max_distance = 20.0
+bus = &"SFX"
+
+[node name="SfxSoltar" type="AudioStreamPlayer3D" parent="." unique_id=1697391837]
+stream = ExtResource("3_e8dyl")
+volume_db = -10.0
+max_distance = 20.0
+bus = &"SFX"

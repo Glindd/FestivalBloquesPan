@@ -14,6 +14,8 @@ extends Control
 @onready var barra_trabajo: TextureProgressBar = %BarraTrabajo
 @onready var boton_tienda: Button = %BotonTienda
 @onready var barra_meta: TextureProgressBar = %BarraMeta
+var _dinero_anterior: int = -1
+
 
 func _ready() -> void:
 	if GameManager.instance:
@@ -74,6 +76,7 @@ func _al_cambiar_el_avance(monedas: int, meta: int) -> void:
 
 # El HUD se esconde igual que con la tienda, porque el panel de cierre tapa todo.
 func _al_terminar_el_dia(numero_de_dia: int, monedas: int, clientes: int, panes: int, perdidos: int, meta: int) -> void:
+	AudioManager.play_ui(AudioManager.sfx_win)
 	cierre.mostrar(numero_de_dia, monedas, clientes, panes, perdidos, meta)
 	_cambiar_marca_de_interfaz(true)
 	hud.hide()
@@ -115,5 +118,8 @@ func _trabajando(tiempo:int) -> void:
 	barra_trabajo.visible = false
 	barra_trabajo.value = 0
 
-func _on_dinero_actualizado(nuevo_dinero:int) -> void:
+func _on_dinero_actualizado(nuevo_dinero: int) -> void:
 	mostradorDinero.text = "%d" % nuevo_dinero
+	if _dinero_anterior >= 0 and nuevo_dinero > _dinero_anterior:
+		AudioManager.play_ui(AudioManager.sfx_coin, true) # Añade @export var sfx_coin: AudioStream en AudioManager
+	_dinero_anterior = nuevo_dinero
