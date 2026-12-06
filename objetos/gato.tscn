@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://ui/emotes/rueda_emotes.tscn" id="6_rueda"]
 [ext_resource type="PackedScene" path="res://ui/emotes/burbuja_emote.tscn" id="7_burbuja"]
 [ext_resource type="PackedScene" path="res://ui/cansancio/globo_cansancio.tscn" id="12_globo_cansancio"]
+[ext_resource type="PackedScene" path="res://ui/rumbo/velo_del_rumbo.tscn" id="13_velo"]
+[ext_resource type="PackedScene" path="res://objetos/pin_rumbo.tscn" id="14_pin"]
 [ext_resource type="PackedScene" uid="uid://cn58is8kqida" path="res://ui/tienda/tienda.tscn" id="8_tienda"]
 [ext_resource type="PackedScene" uid="uid://xand64yanv2c" path="res://ui/cierre/cierre_de_dia.tscn" id="9_cierre"]
 [ext_resource type="PackedScene" path="res://ui/arbol/panel_arbol.tscn" id="11_arbol"]
@@ -127,6 +129,7 @@ node_connections = [&"output", 0, &"Idle2", &"Accion", 0, &"Run", &"Accion", 1, 
 transform = Transform3D(0.155, 0, 0, 0, 0.155, 0, 0, 0, 0.155, 0, 0, 0)
 script = ExtResource("1_jmo73")
 emotes = ExtResource("5_emotes")
+escena_del_pin = ExtResource("14_pin")
 
 [node name="ArribaDe" type="Area3D" parent="." unique_id=1218899687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4908572, 0)
@@ -212,12 +215,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
 
 [node name="MenuPausa" parent="InGameUI" instance=ExtResource("10_pausa")]
 
-[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "pausa", "arbol") instance=ExtResource("4_a86pc")]
+[node name="VeloDelRumbo" parent="InGameUI" instance=ExtResource("13_velo")]
+
+[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "pausa", "arbol", "velo") instance=ExtResource("4_a86pc")]
 jugador = NodePath("../..")
 tienda = NodePath("../Tienda")
 cierre = NodePath("../CierreDeDia")
 pausa = NodePath("../MenuPausa")
 arbol = NodePath("../PanelArbol")
+velo = NodePath("../VeloDelRumbo")
 
 [node name="RuedaEmotes" parent="InGameUI" unique_id=1347722817 node_paths=PackedStringArray("jugador") instance=ExtResource("6_rueda")]
 jugador = NodePath("../..")

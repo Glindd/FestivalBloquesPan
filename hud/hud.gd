@@ -15,6 +15,9 @@ extends Control
 @export var pausa: MenuPausa
 ## El árbol de mejoras, que tapa la pantalla igual que la tienda.
 @export var arbol: PanelArbol
+## Lo que ve el gato mientras va abajo en la torre, que es casi nada. Vive fuera del HUD
+## porque tapa la pantalla entera y tiene que quedar por debajo de los paneles.
+@export var velo: VeloDelRumbo
 @onready var barra_trabajo: TextureProgressBar = %BarraTrabajo
 @onready var boton_tienda: Button = %BotonTienda
 @onready var barra_meta: TextureProgressBar = %BarraMeta
@@ -43,6 +46,10 @@ func _preparar_cansancio() -> void:
 	if not is_multiplayer_authority():
 		return
 	barra_cansancio.seguir(jugador)
+	# El velo es la vista del jugador de esta máquina, así que tampoco lo siguen los HUD
+	# escondidos de los otros gatos.
+	if velo:
+		velo.seguir(jugador)
 	
 # El botón solo aparece si la escena trae una tienda enlazada. Mientras está abierta el
 # gato deja de caminar, porque el jugador está mirando el panel y no la cocina.
