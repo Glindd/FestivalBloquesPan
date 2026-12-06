@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cx6qb7k0walvp"]
+
+[ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_tdmvo"]
+[ext_resource type="PackedScene" uid="uid://dvviarlibsubc" path="res://Models/ingredientes/huevos.glb" id="2_3nhsq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gkucx"]
+size = Vector3(0.35, 0.09, 0.25)
+
+[node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_tdmvo")]
+
+[node name="huevos" parent="." index="0" unique_id=1317065765 instance=ExtResource("2_3nhsq")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013816774, 0)
+shape = SubResource("BoxShape3D_gkucx")

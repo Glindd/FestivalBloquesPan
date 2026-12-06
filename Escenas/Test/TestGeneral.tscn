@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dbu0n1f8u37cj" path="res://objetos/ingredientes/azucar.tscn" id="13_a853d"]
 [ext_resource type="PackedScene" uid="uid://cnjflu5k247wb" path="res://objetos/ingredientes/levadura.tscn" id="13_lvdra"]
 [ext_resource type="PackedScene" uid="uid://wpbny152rtsb" path="res://objetos/horno.tscn" id="14_horno"]
+[ext_resource type="PackedScene" uid="uid://cx6qb7k0walvp" path="res://objetos/ingredientes/huevos.tscn" id="14_mtulk"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
@@ -120,7 +121,7 @@ font_size = 64
 outline_size = 18
 
 [node name="EstanteMantequilla" parent="." unique_id=962840455 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(-0.007874068, 0, -0.99996865, 0, 1, 0, 0.99996865, 0, -0.007874068, -1.9876583, 0.062336147, -2.2355685)
+transform = Transform3D(0.0025845063, 0, 0.9999963, 0, 1, 0, -0.9999963, 0, 0.0025845063, -1.9876583, 0.062336147, -2.2355685)
 tipo_de_ingrediente = ExtResource("12_xn67b")
 
 [node name="LabelMantequilla" type="Label3D" parent="EstanteMantequilla" unique_id=1462988096]
@@ -135,11 +136,11 @@ font = ExtResource("20_fuente")
 font_size = 64
 outline_size = 18
 
-[node name="EstanteAzucar" parent="EstanteMantequilla" unique_id=877620521 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(-0.99994946, 0, -0.010015132, 0, 1, 0, 0.010015132, 0, -0.99994946, -1.1122632, -0.02531308, -0.0058574677)
+[node name="EstanteAzucar" parent="." unique_id=877620521 instance=ExtResource("8_uwlw6")]
+transform = Transform3D(-0.0021411479, 0, 0.99999696, 0, 1, 0, -0.99999696, 0, -0.0021411479, -1.973043, 0.037023067, -3.3477507)
 tipo_de_ingrediente = ExtResource("13_a853d")
 
-[node name="LabelAzucar" type="Label3D" parent="EstanteMantequilla/EstanteAzucar" unique_id=1762554430]
+[node name="LabelAzucar" type="Label3D" parent="EstanteAzucar" unique_id=1762554430]
 transform = Transform3D(1, 0, 4.656613e-10, 0, 1, 0, -4.656613e-10, 0, 1, 0, 0.86843204, 0)
 pixel_size = 0.0022
 billboard = 1
@@ -147,6 +148,22 @@ texture_filter = 4
 modulate = Color(1, 0.972549, 0.9254902, 1)
 outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
 text = "Azúcar"
+font = ExtResource("20_fuente")
+font_size = 64
+outline_size = 18
+
+[node name="EstanteHuevos" parent="EstanteAzucar" unique_id=895044114 instance=ExtResource("8_uwlw6")]
+transform = Transform3D(0.99999464, 0, -0.0032471132, 0, 1, 0, 0.0032471132, 0, 0.99999464, 1.0740585, 0.014927685, -0.0011762381)
+tipo_de_ingrediente = ExtResource("14_mtulk")
+
+[node name="LabelHuevos" type="Label3D" parent="EstanteAzucar/EstanteHuevos" unique_id=1409061826]
+transform = Transform3D(1, 0, 4.656613e-10, 0, 1, 0, -4.656613e-10, 0, 1, 0, 0.86843204, 0)
+pixel_size = 0.0022
+billboard = 1
+texture_filter = 4
+modulate = Color(1, 0.972549, 0.9254902, 1)
+outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
+text = "Huevos"
 font = ExtResource("20_fuente")
 font_size = 64
 outline_size = 18
