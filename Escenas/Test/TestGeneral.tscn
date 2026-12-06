@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cnjflu5k247wb" path="res://objetos/ingredientes/levadura.tscn" id="13_lvdra"]
 [ext_resource type="PackedScene" uid="uid://wpbny152rtsb" path="res://objetos/horno.tscn" id="14_horno"]
 [ext_resource type="PackedScene" uid="uid://cx6qb7k0walvp" path="res://objetos/ingredientes/huevos.tscn" id="14_mtulk"]
+[ext_resource type="PackedScene" uid="uid://cg8iulginpsc0" path="res://objetos/ingredientes/leche.tscn" id="15_87ke1"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
@@ -168,6 +169,22 @@ font = ExtResource("20_fuente")
 font_size = 64
 outline_size = 18
 
+[node name="EstanteLeche" parent="EstanteAzucar/EstanteHuevos" unique_id=553961639 instance=ExtResource("8_uwlw6")]
+transform = Transform3D(-0.0069178008, 0, -0.9999764, 0, 1, 0, 0.9999764, 0, -0.0069178008, 0.94232607, 0.014927685, 1.1171228)
+tipo_de_ingrediente = ExtResource("15_87ke1")
+
+[node name="LabelLeche" type="Label3D" parent="EstanteAzucar/EstanteHuevos/EstanteLeche" unique_id=1384144732]
+transform = Transform3D(1, 0, 4.656613e-10, 0, 1, 0, -4.656613e-10, 0, 1, 0, 0.86843204, 0)
+pixel_size = 0.0022
+billboard = 1
+texture_filter = 4
+modulate = Color(1, 0.972549, 0.9254902, 1)
+outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
+text = "Leche"
+font = ExtResource("20_fuente")
+font_size = 64
+outline_size = 18
+
 [node name="MesaCocina" parent="." unique_id=523979813 instance=ExtResource("11_pg8uc")]
 transform = Transform3D(0.99953115, 0, 0.0306193, 0, 1, 0, -0.0306193, 0, 0.99953115, -0.4792589, 0.313053, 2.1448362)
 
@@ -273,7 +290,7 @@ shape = SubResource("BoxShape3D_g4v7s")
 transform = Transform3D(-0.99979347, 0, 0.020327087, 0, 1, 0, -0.020327087, 0, -0.99979347, -3.7095366, 0, -5.5775275)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pared3" unique_id=2026552611]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -4.5264754, 1.5953865, 0.32696176)
+transform = Transform3D(0.9999342, 0, 0.011476351, 0, 1, 0, -0.011476351, 0, 0.9999342, -4.526475, 1.5953865, 0.32696247)
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pared3" unique_id=948430710]
