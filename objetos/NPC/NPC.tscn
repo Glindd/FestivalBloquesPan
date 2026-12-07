@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dthx1em20r6f" path="res://ui/pedidos/globo_pedido.tscn" id="3_globo"]
 [ext_resource type="AudioStream" uid="uid://dq12tbyeumhpd" path="res://audio/sfx/331676__nicola_ariutti__brass_bell_01_take7.wav" id="5_2h587"]
 [ext_resource type="AudioStream" uid="uid://d0u1omrvhr2mm" path="res://audio/sfx/335519__newagesoup__writing-short-9.wav" id="6_2h587"]
+[ext_resource type="AudioStream" uid="uid://d2ivks00wmx18" path="res://audio/sfx/Gruñido.wav" id="7_onrle"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="9_fuente"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s2vrj"]
@@ -72,3 +73,4 @@ stream = ExtResource("6_2h587")
 [node name="SfxClienteFeliz" type="AudioStreamPlayer3D" parent="." unique_id=380396927]
 
 [node name="SfxClienteEnojado" type="AudioStreamPlayer3D" parent="." unique_id=821885680]
+stream = ExtResource("7_onrle")
