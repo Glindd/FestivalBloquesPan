@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c2y5icreadwal"]
+
+[ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_k08ds"]
+[ext_resource type="PackedScene" uid="uid://uyr0d0m0i8a6" path="res://Models/platos/tarta-cruda.glb" id="2_jv8ak"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eafcs"]
+size = Vector3(0.7, 0.1, 0.6)
+
+[node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_k08ds")]
+
+[node name="tarta-cruda" parent="." index="0" unique_id=1834926682 instance=ExtResource("2_jv8ak")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013996065, 0.014375746, 0)
+shape = SubResource("BoxShape3D_eafcs")
