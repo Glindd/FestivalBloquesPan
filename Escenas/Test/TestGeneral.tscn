@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://upovdypmx8qk" path="res://objetos/SueloTest.tscn" id="2_sqgaj"]
 [ext_resource type="PackedScene" uid="uid://bv25gl45o5yyl" path="res://objetos/Puerta.tscn" id="4_8u7e0"]
 [ext_resource type="PackedScene" uid="uid://boluj44ie7tx6" path="res://objetos/Faro.tscn" id="5_0ckwa"]
-[ext_resource type="PackedScene" uid="uid://dtyaejpfjc5qh" path="res://objetos/Box.tscn" id="6_b1h8k"]
 [ext_resource type="Script" uid="uid://b8a60luep3vjk" path="res://scripts/GameManager.gd" id="7_60hjd"]
 [ext_resource type="PackedScene" uid="uid://ckh2cr1osfjv8" path="res://objetos/estante.tscn" id="8_uwlw6"]
 [ext_resource type="PackedScene" uid="uid://dgiiykt7iitta" path="res://objetos/ingredientes/harina.tscn" id="9_xjfos"]
@@ -64,7 +63,7 @@
 [ext_resource type="PackedScene" path="res://Models/cocina/wall_shelf_kitchen.gltf" id="53_wallshelfk"]
 [ext_resource type="PackedScene" path="res://Models/cocina/wall_shelf_kitchen_hooks.gltf" id="54_wallshelfk"]
 [ext_resource type="ArrayMesh" path="res://Models/mobiliario/lampSquareCeiling.obj" id="60_lampsquare"]
-[ext_resource type="ArrayMesh" path="res://Models/mobiliario/coatRackStanding.obj" id="61_coatrackst"]
+[ext_resource type="PackedScene" path="res://objetos/perchero.tscn" id="61_perchero"]
 [ext_resource type="ArrayMesh" path="res://Models/mobiliario/table.obj" id="62_table"]
 [ext_resource type="ArrayMesh" path="res://Models/mobiliario/tableCloth.obj" id="63_tablecloth"]
 [ext_resource type="ArrayMesh" path="res://Models/mobiliario/stoolBar.obj" id="64_stoolbar"]
@@ -563,9 +562,6 @@ transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.6, 0.887, 6.3)
 
 [node name="Faro4" parent="." unique_id=1118520865 instance=ExtResource("5_0ckwa")]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.2, 0.887, 6.3)
-
-[node name="Caja_Interactuable" parent="." unique_id=1986920888 instance=ExtResource("6_b1h8k")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.3, 0.165, -4.6)
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=360975164]
 spawn_path = NodePath("../Players")
@@ -1172,9 +1168,8 @@ mesh = ExtResource("62_table")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.205, 1.635, 2.235)
 shape = SubResource("Choque_mesa_larga")
 
-[node name="Perchero" type="MeshInstance3D" parent="Mobiliario"]
-transform = Transform3D(0.145, 0, 0, 0, 0.145, 0, 0, 0, 0.145, -3.8, 0.02, 4.35)
-mesh = ExtResource("61_coatrackst")
+[node name="Perchero" parent="Mobiliario" instance=ExtResource("61_perchero")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.76, 0.02, -4.73)
 
 [node name="PlantaSalon" type="MeshInstance3D" parent="Mobiliario"]
 transform = Transform3D(0.090631, 0, -0.042262, 0, 0.1, 0, 0.042262, 0, 0.090631, -0.5, 0.02, 0.72)
