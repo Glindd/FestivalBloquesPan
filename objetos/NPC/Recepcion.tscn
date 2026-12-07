@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://7o4tp8tp5ye4" path="res://objetos/NPC/recepcion.gd" id="1_g71f1"]
 [ext_resource type="PackedScene" uid="uid://cfahb117al0hj" path="res://objetos/NPC/NPC.tscn" id="2_185hp"]
+[ext_resource type="Texture2D" path="res://Texturas/cocina/madera_pino.png" id="3_madera"]
+
+[sub_resource type="StandardMaterial3D" id="Material_meson"]
+albedo_color = Color(0.88, 0.78, 0.64, 1)
+albedo_texture = ExtResource("3_madera")
+texture_filter = 4
+uv1_scale = Vector3(2.6, 2.6, 2.6)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 size = Vector3(5.708252, 0.79992676, 1)
@@ -27,6 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.998, 0.42657578, -0.867)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=1133028944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004272461, -0.13031006, 0)
+material_override = SubResource("Material_meson")
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=509134970]

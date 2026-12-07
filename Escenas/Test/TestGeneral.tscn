@@ -15,6 +15,70 @@
 [ext_resource type="PackedScene" uid="uid://cnjflu5k247wb" path="res://objetos/ingredientes/levadura.tscn" id="13_lvdra"]
 [ext_resource type="PackedScene" uid="uid://wpbny152rtsb" path="res://objetos/horno.tscn" id="14_horno"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
+[ext_resource type="Texture2D" path="res://Texturas/cocina/piso_baldosa_panaderia.png" id="21_piso"]
+[ext_resource type="Texture2D" path="res://Texturas/cocina/muro_ladrillo_panaderia.png" id="22_muro"]
+[ext_resource type="PackedScene" path="res://Models/muebles/mesa.glb" id="24_mesa"]
+[ext_resource type="PackedScene" path="res://Models/muebles/estante.glb" id="25_estante"]
+[ext_resource type="Texture2D" path="res://Texturas/cocina/techo_teja.png" id="26_teja"]
+[ext_resource type="Texture2D" path="res://Texturas/cocina/madera_pino.png" id="28_pino"]
+[ext_resource type="PackedScene" path="res://Models/horneados/baguette.gltf" id="40_baguette"]
+[ext_resource type="PackedScene" path="res://Models/horneados/bread.gltf" id="41_bread"]
+[ext_resource type="PackedScene" path="res://Models/horneados/bread_roll.gltf" id="42_breadroll"]
+[ext_resource type="PackedScene" path="res://Models/horneados/cake_chocolate.gltf" id="43_cakechocol"]
+[ext_resource type="PackedScene" path="res://Models/horneados/cake_strawberry.gltf" id="44_cakestrawb"]
+[ext_resource type="PackedScene" path="res://Models/horneados/croissant.gltf" id="45_croissant"]
+[ext_resource type="PackedScene" path="res://Models/horneados/cupcake.gltf" id="46_cupcake"]
+[ext_resource type="PackedScene" path="res://Models/horneados/donut_chocolate.gltf" id="47_donutchoco"]
+[ext_resource type="PackedScene" path="res://Models/horneados/donut_pink.gltf" id="48_donutpink"]
+[ext_resource type="PackedScene" path="res://Models/horneados/pie_apple.gltf" id="49_pieapple"]
+[ext_resource type="PackedScene" path="res://Models/horneados/pie_cherry_cut.gltf" id="50_piecherryc"]
+[ext_resource type="PackedScene" path="res://Models/parque/bench.gltf" id="51_bench"]
+[ext_resource type="PackedScene" path="res://Models/parque/bush.gltf" id="52_bush"]
+[ext_resource type="PackedScene" path="res://Models/parque/flower_A.gltf" id="53_flower"]
+[ext_resource type="PackedScene" path="res://Models/parque/flower_B.gltf" id="54_flower"]
+[ext_resource type="PackedScene" path="res://Models/parque/trashcan.gltf" id="55_trashcan"]
+[ext_resource type="PackedScene" path="res://Models/parque/tree.gltf" id="56_tree"]
+[ext_resource type="PackedScene" path="res://Models/cocina/container_kitchen_A_red.gltf" id="30_containerk"]
+[ext_resource type="PackedScene" path="res://Models/cocina/container_kitchen_A_white.gltf" id="31_containerk"]
+[ext_resource type="PackedScene" path="res://Models/cocina/container_kitchen_B_red.gltf" id="32_containerk"]
+[ext_resource type="PackedScene" path="res://Models/cocina/container_kitchen_B_white.gltf" id="33_containerk"]
+[ext_resource type="PackedScene" path="res://Models/cocina/countertop_single.gltf" id="34_countertop"]
+[ext_resource type="PackedScene" path="res://Models/cocina/countertop_sink.gltf" id="35_countertop"]
+[ext_resource type="PackedScene" path="res://Models/cocina/countertop_straight_A.gltf" id="36_countertop"]
+[ext_resource type="PackedScene" path="res://Models/cocina/countertop_straight_B.gltf" id="37_countertop"]
+[ext_resource type="PackedScene" path="res://Models/cocina/countertop_straight_C.gltf" id="38_countertop"]
+[ext_resource type="PackedScene" path="res://Models/cocina/cuttingboard.gltf" id="39_cuttingboa"]
+[ext_resource type="PackedScene" path="res://Models/cocina/dishrack_plates.gltf" id="40_dishrackpl"]
+[ext_resource type="PackedScene" path="res://Models/cocina/fridge.gltf" id="41_fridge"]
+[ext_resource type="PackedScene" path="res://Models/cocina/kettle.gltf" id="42_kettle"]
+[ext_resource type="PackedScene" path="res://Models/cocina/knife.gltf" id="43_knife"]
+[ext_resource type="PackedScene" path="res://Models/cocina/lid.gltf" id="44_lid"]
+[ext_resource type="PackedScene" path="res://Models/cocina/mug_red.gltf" id="45_mugred"]
+[ext_resource type="PackedScene" path="res://Models/cocina/mug_yellow.gltf" id="46_mugyellow"]
+[ext_resource type="PackedScene" path="res://Models/cocina/pan.gltf" id="47_pan"]
+[ext_resource type="PackedScene" path="res://Models/cocina/plate.gltf" id="48_plate"]
+[ext_resource type="PackedScene" path="res://Models/cocina/pot.gltf" id="49_pot"]
+[ext_resource type="PackedScene" path="res://Models/cocina/toaster.gltf" id="50_toaster"]
+[ext_resource type="PackedScene" path="res://Models/cocina/utensils_cup.gltf" id="51_utensilscu"]
+[ext_resource type="PackedScene" path="res://Models/cocina/wall_cabinet_straight.gltf" id="52_wallcabine"]
+[ext_resource type="PackedScene" path="res://Models/cocina/wall_shelf_kitchen.gltf" id="53_wallshelfk"]
+[ext_resource type="PackedScene" path="res://Models/cocina/wall_shelf_kitchen_hooks.gltf" id="54_wallshelfk"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/lampSquareCeiling.obj" id="60_lampsquare"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/coatRackStanding.obj" id="61_coatrackst"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/table.obj" id="62_table"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/tableCloth.obj" id="63_tablecloth"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/stoolBar.obj" id="64_stoolbar"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/chairRounded.obj" id="65_chairround"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/pottedPlant.obj" id="66_pottedplan"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/plantSmall1.obj" id="67_plantsmall"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/plantSmall3.obj" id="68_plantsmall"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/rugRectangle.obj" id="69_rugrectang"]
+[ext_resource type="ArrayMesh" path="res://Models/mobiliario/bookcaseOpen.obj" id="70_bookcaseop"]
+[ext_resource type="PackedScene" path="res://Models/cocina/wall_tiles_kitchen_straight.gltf" id="71_walltilesk"]
+[ext_resource type="PackedScene" path="res://Models/cocina/spatula.gltf" id="134_spatula"]
+[ext_resource type="PackedScene" path="res://Models/horneados/cookie.gltf" id="135_cookie"]
+[ext_resource type="PackedScene" path="res://Models/horneados/muffin.gltf" id="136_muffin"]
+[ext_resource type="PackedScene" path="res://Models/horneados/baguette_half.gltf" id="137_baguetteha"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -23,11 +87,105 @@ background_energy_multiplier = 1.06
 ambient_light_source = 3
 ambient_light_color = Color(0.89879423, 0.72054744, 0.45372504, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-size = Vector3(10.026123, 2.9511719, 0.36706543)
+[sub_resource type="StandardMaterial3D" id="Material_piso"]
+albedo_texture = ExtResource("21_piso")
+texture_filter = 4
+uv1_scale = Vector3(8.72, 10.72, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(8.727783, 3.1166382, 0.36242676)
+[sub_resource type="StandardMaterial3D" id="Material_muro"]
+albedo_texture = ExtResource("22_muro")
+texture_filter = 4
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Material_madera"]
+albedo_color = Color(0.8, 0.68, 0.54, 1)
+albedo_texture = ExtResource("28_pino")
+texture_filter = 4
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Material_teja"]
+albedo_color = Color(0.78, 0.82, 0.85, 1)
+albedo_texture = ExtResource("26_teja")
+texture_filter = 4
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Material_cielo"]
+albedo_color = Color(0.86, 0.79, 0.69, 1)
+albedo_texture = ExtResource("28_pino")
+texture_filter = 4
+uv1_scale = Vector3(8.72, 10.72, 1)
+
+[sub_resource type="PrismMesh" id="Malla_techo"]
+size = Vector3(9.52, 1.8, 11.52)
+
+[sub_resource type="PlaneMesh" id="Malla_cielo"]
+size = Vector2(8.72, 10.72)
+
+[sub_resource type="PlaneMesh" id="Malla_piso"]
+size = Vector2(8.72, 10.72)
+
+[sub_resource type="BoxMesh" id="Malla_muro_lateral"]
+size = Vector3(0.36, 3, 10.72)
+
+[sub_resource type="BoxMesh" id="Malla_muro_largo"]
+size = Vector3(8, 3, 0.36)
+
+[sub_resource type="BoxMesh" id="Malla_muro_medio"]
+size = Vector3(4.7, 3, 0.36)
+
+[sub_resource type="BoxMesh" id="Malla_muro_corto"]
+size = Vector3(1.7, 3, 0.36)
+
+[sub_resource type="BoxMesh" id="Malla_zocalo_lateral"]
+size = Vector3(0.42, 0.45, 10.68)
+
+[sub_resource type="BoxMesh" id="Malla_zocalo_largo"]
+size = Vector3(7.96, 0.43, 0.42)
+
+[sub_resource type="BoxMesh" id="Malla_zocalo_medio"]
+size = Vector3(4.66, 0.43, 0.42)
+
+[sub_resource type="BoxMesh" id="Malla_zocalo_corto"]
+size = Vector3(1.66, 0.43, 0.42)
+
+[sub_resource type="BoxShape3D" id="Choque_0"]
+size = Vector3(2, 1, 1.5)
+
+[sub_resource type="BoxShape3D" id="Choque_1"]
+size = Vector3(1, 1, 1.5)
+
+[sub_resource type="BoxShape3D" id="Choque_2"]
+size = Vector3(2, 3, 1)
+
+[sub_resource type="BoxMesh" id="Malla_dintel"]
+size = Vector3(1.6, 1.1, 0.36)
+
+[sub_resource type="BoxShape3D" id="Choque_dintel"]
+size = Vector3(1.6, 1.1, 0.36)
+
+[sub_resource type="BoxShape3D" id="Choque_mesa_larga"]
+size = Vector3(8.41, 3.27, 4.47)
+
+[sub_resource type="BoxShape3D" id="Choque_mesa"]
+size = Vector3(2, 0.8, 1)
+
+[sub_resource type="BoxShape3D" id="Choque_estante"]
+size = Vector3(1.65, 1.025, 1)
+
+[sub_resource type="BoxShape3D" id="Choque_muro_lateral"]
+size = Vector3(0.36, 3.4, 10.72)
+
+[sub_resource type="BoxShape3D" id="Choque_muro_largo"]
+size = Vector3(8, 3.4, 0.36)
+
+[sub_resource type="BoxShape3D" id="Choque_muro_medio"]
+size = Vector3(4.7, 3.4, 0.36)
+
+[sub_resource type="BoxShape3D" id="Choque_muro_corto"]
+size = Vector3(1.7, 3.4, 0.36)
 
 [node name="TestGeneral" type="Node3D" unique_id=1047735781]
 script = ExtResource("1_sqgaj")
@@ -60,22 +218,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9976437, 0.06331003, -0.055
 [node name="Players" type="Node3D" parent="." unique_id=971010479]
 
 [node name="Nodo3D" parent="." unique_id=1189578759 instance=ExtResource("4_8u7e0")]
-transform = Transform3D(-0.0806146, 0, 0.99674535, 0, 1, 0, -0.99674535, 0, -0.0806146, -6.2921686, 0.5, 4.4613867)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.3, 0.5, 4.95)
 
 [node name="Faro" parent="." unique_id=405263412 instance=ExtResource("5_0ckwa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5924287, 0.88699675, 1.1162629)
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.9, 0.887, 6)
 
 [node name="Faro2" parent="." unique_id=1440369756 instance=ExtResource("5_0ckwa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.224876, 0.9226961, -0.73167133)
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.1, 0.887, 6)
 
 [node name="Faro3" parent="." unique_id=29075669 instance=ExtResource("5_0ckwa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7967007, 0.87751675, 3.524011)
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.6, 0.887, 6.3)
 
 [node name="Faro4" parent="." unique_id=1118520865 instance=ExtResource("5_0ckwa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.939738, 4.033465, 4.107565)
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.2, 0.887, 6.3)
 
 [node name="Caja_Interactuable" parent="." unique_id=1986920888 instance=ExtResource("6_b1h8k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0192554, 0.16511962, -5.002269)
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.3, 0.165, -4.6)
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=360975164]
 spawn_path = NodePath("../Players")
@@ -86,7 +244,7 @@ spawn_path = NodePath("../Players")
 script = ExtResource("7_60hjd")
 
 [node name="EstanteHarina" parent="." unique_id=1909886683 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(-0.6533298, 0, -0.75707334, 0, 1, 0, 0.75707334, 0, -0.6533298, 2.867281, 0.039790988, -2.6382468)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.5, 0.055, -1.8)
 tipo_de_ingrediente = ExtResource("9_xjfos")
 
 [node name="LabelHarina" type="Label3D" parent="EstanteHarina" unique_id=1520773207]
@@ -102,7 +260,7 @@ font_size = 64
 outline_size = 18
 
 [node name="EstanteAgua" parent="." unique_id=880641062 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(-0.66209406, 0, -0.74942064, 0, 1, 0, 0.74942064, 0, -0.66209406, 2.6083825, 0.030008018, -4.1924)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.5, 0.055, -3.8)
 tipo_de_ingrediente = ExtResource("10_xjfos")
 
 [node name="LabelAgua" type="Label3D" parent="EstanteAgua" unique_id=1067687970]
@@ -118,7 +276,7 @@ font_size = 64
 outline_size = 18
 
 [node name="MesaCocina" parent="." unique_id=523979813 instance=ExtResource("11_pg8uc")]
-transform = Transform3D(-0.6533298, 0, -0.75707334, 0, 1, 0, 0.75707334, 0, -0.6533298, 1.2681776, 0.15050364, -3.4370272)
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.2, 0.151, -3.4)
 
 [node name="LabelMesa" type="Label3D" parent="MesaCocina" unique_id=895834363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55237234, 0)
@@ -133,10 +291,10 @@ font_size = 64
 outline_size = 18
 
 [node name="Recepcion" parent="." unique_id=223453735 instance=ExtResource("12_1wwit")]
-transform = Transform3D(-1.0000001, 0, 8.7422784e-08, 0, 1, 0, -8.7422784e-08, 0, -1.0000001, 0.7502136, 0.39564037, 6.800826)
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, 0, 0.396, 3.2)
 
 [node name="EstanteLevadura" parent="." unique_id=1710524392 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(0.72044104, 0, 0.6935161, 0, 1, 0, -0.6935161, 0, 0.72044104, 0.910537, 0.03522259, -1.5289538)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.5, 0.055, 0.2)
 tipo_de_ingrediente = ExtResource("13_lvdra")
 
 [node name="LabelLevadura" type="Label3D" parent="EstanteLevadura" unique_id=2105004130]
@@ -152,92 +310,603 @@ font_size = 64
 outline_size = 18
 
 [node name="Horno" parent="." unique_id=357074113 instance=ExtResource("14_horno")]
-transform = Transform3D(0.74754983, 0, -0.6642056, 0, 1, 0, 0.6642056, 0, 0.74754983, -0.75083333, 0.09685743, -4.6747875)
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, 3.4, 0.097, -2.6)
 
-[node name="Pared" type="StaticBody3D" parent="." unique_id=1657573780]
-transform = Transform3D(0.9994454, 0, -0.0332999, 0, 1, 0, 0.0332999, 0, 0.9994454, -0.5318105, 0, 4.33857)
+[node name="PisoPanaderia" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+material_override = SubResource("Material_piso")
+mesh = SubResource("Malla_piso")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared" unique_id=1870613706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4570713, 1.5953865, 0)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="ParedOeste" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4.18, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared" unique_id=951813044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8842778, 1.0583191, -4.7683716e-07)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ParedOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("Material_muro")
+mesh = SubResource("Malla_muro_lateral")
 
-[node name="Pared6" type="StaticBody3D" parent="." unique_id=288643131]
-transform = Transform3D(0.036317647, 0, 0.99934024, 0, 1, 0, -0.99934024, 0, 0.036317647, -3.1482685, 0, 4.6931195)
+[node name="Zocalo" type="MeshInstance3D" parent="ParedOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+material_override = SubResource("Material_madera")
+mesh = SubResource("Malla_zocalo_lateral")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared6" unique_id=129790164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4570713, 1.5953865, 0)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParedOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_muro_lateral")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared6" unique_id=783466059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.354248, 1.0583191, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="ParedEste" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4.18, 0, 0)
 
-[node name="Pared7" type="StaticBody3D" parent="." unique_id=1358868171]
-transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -3.1482685, 0, 8.723936)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ParedEste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("Material_muro")
+mesh = SubResource("Malla_muro_lateral")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared7" unique_id=754790821]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4570713, 1.5953865, 0)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="Zocalo" type="MeshInstance3D" parent="ParedEste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+material_override = SubResource("Material_madera")
+mesh = SubResource("Malla_zocalo_lateral")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared7" unique_id=1442454919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.354248, 1.0583191, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParedEste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_muro_lateral")
 
-[node name="Pared8" type="StaticBody3D" parent="." unique_id=1160201244]
-transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, 6.196637, 0, 8.723936)
+[node name="ParedSur" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -5.18)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared8" unique_id=1092665714]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4570713, 1.5953865, 0)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ParedSur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("Material_muro")
+mesh = SubResource("Malla_muro_largo")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared8" unique_id=1451224866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.354248, 1.0583191, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="Zocalo" type="MeshInstance3D" parent="ParedSur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+material_override = SubResource("Material_madera")
+mesh = SubResource("Malla_zocalo_largo")
 
-[node name="Pared5" type="StaticBody3D" parent="." unique_id=1749029974]
-transform = Transform3D(0.9998412, 0, -0.017815929, 0, 1, 0, 0.017815929, 0, 0.9998412, 10.795496, 0, 4.33857)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParedSur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_muro_largo")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared5" unique_id=1495890952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4570713, 1.5953865, 0)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="ParedFrenteIzquierda" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3.15, 0, 5.18)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared5" unique_id=916005402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.354248, 1.0583191, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ParedFrenteIzquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("Material_muro")
+mesh = SubResource("Malla_muro_corto")
 
-[node name="Pared2" type="StaticBody3D" parent="." unique_id=550122454]
-transform = Transform3D(0.040995505, 0, -0.99915934, 0, 1, 0, 0.99915934, 0, 0.040995505, -3.7095366, 0, 3.7440753)
+[node name="Zocalo" type="MeshInstance3D" parent="ParedFrenteIzquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+material_override = SubResource("Material_madera")
+mesh = SubResource("Malla_zocalo_corto")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared2" unique_id=2079809057]
-transform = Transform3D(0.9953456, 0, -0.09637095, 0, 1, 0, 0.09637095, 0, 0.9953456, -4.5264754, 1.5953865, 0.32696176)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParedFrenteIzquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_muro_corto")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared2" unique_id=533898057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393921, 1.0583191, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="ParedFrenteDerecha" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.65, 0, 5.18)
 
-[node name="Pared3" type="StaticBody3D" parent="." unique_id=78609450]
-transform = Transform3D(-0.99979347, 0, 0.020327087, 0, 1, 0, -0.020327087, 0, -0.99979347, -3.7095366, 0, -5.5775275)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ParedFrenteDerecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("Material_muro")
+mesh = SubResource("Malla_muro_medio")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared3" unique_id=2026552611]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -4.5264754, 1.5953865, 0.32696176)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="Zocalo" type="MeshInstance3D" parent="ParedFrenteDerecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+material_override = SubResource("Material_madera")
+mesh = SubResource("Malla_zocalo_medio")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared3" unique_id=948430710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393921, 1.0583191, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParedFrenteDerecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_muro_medio")
 
-[node name="Pared4" type="StaticBody3D" parent="." unique_id=327047473]
-transform = Transform3D(0.0025547836, 0, 0.9999968, 0, 1, 0, -0.9999968, 0, 0.0025547836, 5.3600817, 0, -5.5775275)
+[node name="ParedMedianeraIzquierda" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.65, 0, 1.5)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pared4" unique_id=1127700685]
-transform = Transform3D(0.99968666, 0, -0.02502846, 0, 1, 0, 0.02502846, 0, 0.99968666, -4.525651, 1.5953865, 0.6492491)
-mesh = SubResource("BoxMesh_g4v7s")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ParedMedianeraIzquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("Material_muro")
+mesh = SubResource("Malla_muro_medio")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared4" unique_id=1156490054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393921, 1.0583191, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="Zocalo" type="MeshInstance3D" parent="ParedMedianeraIzquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+material_override = SubResource("Material_madera")
+mesh = SubResource("Malla_zocalo_medio")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParedMedianeraIzquierda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_muro_medio")
+
+[node name="ParedMedianeraDerecha" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 3.15, 0, 1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ParedMedianeraDerecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("Material_muro")
+mesh = SubResource("Malla_muro_corto")
+
+[node name="Zocalo" type="MeshInstance3D" parent="ParedMedianeraDerecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+material_override = SubResource("Material_madera")
+mesh = SubResource("Malla_zocalo_corto")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParedMedianeraDerecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_muro_corto")
+
+[node name="Techo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 0)
+cast_shadow = 0
+material_override = SubResource("Material_teja")
+mesh = SubResource("Malla_techo")
+
+[node name="CieloRaso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 2.98, 0)
+cast_shadow = 0
+material_override = SubResource("Material_cielo")
+mesh = SubResource("Malla_cielo")
+
+[node name="Decoracion" type="Node3D" parent="."]
+
+[node name="MesaEspera1" type="StaticBody3D" parent="Decoracion"]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -3.3, 0.237, 4.6)
+
+[node name="Malla" parent="Decoracion/MesaEspera1" instance=ExtResource("24_mesa")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decoracion/MesaEspera1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
+shape = SubResource("Choque_mesa")
+
+[node name="MesaEspera2" type="StaticBody3D" parent="Decoracion"]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -3.3, 0.237, 4)
+
+[node name="Malla" parent="Decoracion/MesaEspera2" instance=ExtResource("24_mesa")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decoracion/MesaEspera2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
+shape = SubResource("Choque_mesa")
+
+[node name="EstanteAdorno3" type="StaticBody3D" parent="Decoracion"]
+transform = Transform3D(0, 0, -0.4, 0, 0.4, 0, 0.4, 0, 0, -3.6, 0.045, 2.1)
+
+[node name="Malla" parent="Decoracion/EstanteAdorno3" instance=ExtResource("25_estante")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decoracion/EstanteAdorno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("Choque_estante")
+
+[node name="EstanteAdorno4" type="StaticBody3D" parent="Decoracion"]
+transform = Transform3D(-0, 0, 0.4, 0, 0.4, 0, -0.4, 0, -0, 3.6, 0.045, 2.1)
+
+[node name="Malla" parent="Decoracion/EstanteAdorno4" instance=ExtResource("25_estante")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decoracion/EstanteAdorno4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("Choque_estante")
+
+[node name="Cocina" type="Node3D" parent="."]
+
+[node name="MesonSur1" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -3.6, 0, -4.7)
+
+[node name="Malla" parent="Cocina/MesonSur1" instance=ExtResource("36_countertop")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MesonSur1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Choque_0")
+
+[node name="MesonSur2" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -2.8, 0, -4.7)
+
+[node name="Malla" parent="Cocina/MesonSur2" instance=ExtResource("37_countertop")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MesonSur2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Choque_0")
+
+[node name="MesonLavaplatos" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -2, 0, -4.7)
+
+[node name="Malla" parent="Cocina/MesonLavaplatos" instance=ExtResource("35_countertop")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MesonLavaplatos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Choque_0")
+
+[node name="MesonSur3" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -1.2, 0, -4.7)
+
+[node name="Malla" parent="Cocina/MesonSur3" instance=ExtResource("38_countertop")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MesonSur3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Choque_0")
+
+[node name="MesonSur4" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -0.4, 0, -4.7)
+
+[node name="Malla" parent="Cocina/MesonSur4" instance=ExtResource("36_countertop")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MesonSur4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Choque_0")
+
+[node name="MesonSur5" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, 0.2, 0, -4.7)
+
+[node name="Malla" parent="Cocina/MesonSur5" instance=ExtResource("34_countertop")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MesonSur5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Choque_1")
+
+[node name="Refrigerador" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0, 0, -0.4, 0, 0.4, 0, 0.4, 0, 0, 3.8, 0, -0.3)
+
+[node name="Malla" parent="Cocina/Refrigerador" instance=ExtResource("41_fridge")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/Refrigerador"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Choque_2")
+
+[node name="MuebleAlto1" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -2.8, 1.3, -5)
+
+[node name="Malla" parent="Cocina/MuebleAlto1" instance=ExtResource("52_wallcabine")]
+
+[node name="MuebleAlto2" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -1.2, 1.3, -5)
+
+[node name="Malla" parent="Cocina/MuebleAlto2" instance=ExtResource("52_wallcabine")]
+
+[node name="GanchosDePared" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(-0.4, 0, -0, 0, 0.4, 0, 0, 0, -0.4, -1.5, 0.95, 1.32)
+
+[node name="Malla" parent="Cocina/GanchosDePared" instance=ExtResource("54_wallshelfk")]
+
+[node name="EstantePared1" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(-0, 0, 0.4, 0, 0.4, 0, -0.4, 0, -0, -4, 0.95, 3.2)
+
+[node name="Malla" parent="Cocina/EstantePared1" instance=ExtResource("53_wallshelfk")]
+
+[node name="EstantePared2" type="StaticBody3D" parent="Cocina"]
+transform = Transform3D(0, 0, -0.4, 0, 0.4, 0, 0.4, 0, 0, 4, 0.95, 3.2)
+
+[node name="Malla" parent="Cocina/EstantePared2" instance=ExtResource("53_wallshelfk")]
+
+[node name="Trastos" type="Node3D" parent="."]
+
+[node name="Tostador" parent="Trastos" instance=ExtResource("50_toaster")]
+transform = Transform3D(0.263114, 0, -0.095766, 0, 0.28, 0, 0.095766, 0, 0.263114, -3.6, 0.402, -4.72)
+
+[node name="TablaDePicar" parent="Trastos" instance=ExtResource("39_cuttingboa")]
+transform = Transform3D(0.277275, 0, 0.038968, 0, 0.28, 0, -0.038968, 0, 0.277275, -2.85, 0.402, -4.7)
+
+[node name="CuchilloMeson" parent="Trastos" instance=ExtResource("43_knife")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -2.68, 0.432, -4.63)
+
+[node name="TarroA" parent="Trastos" instance=ExtResource("30_containerk")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -1.6, 0.402, -4.78)
+
+[node name="TarroB" parent="Trastos" instance=ExtResource("31_containerk")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -1.76, 0.402, -4.78)
+
+[node name="Escurridor" parent="Trastos" instance=ExtResource("40_dishrackpl")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -1.25, 0.402, -4.72)
+
+[node name="Olla" parent="Trastos" instance=ExtResource("49_pot")]
+transform = Transform3D(0.253766, 0, 0.118333, 0, 0.28, 0, -0.118333, 0, 0.253766, -0.55, 0.402, -4.7)
+
+[node name="Tapa" parent="Trastos" instance=ExtResource("44_lid")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -0.3, 0.402, -4.58)
+
+[node name="VasoUtensilios" parent="Trastos" instance=ExtResource("51_utensilscu")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, 0.05, 0.402, -4.74)
+
+[node name="TazaRoja" parent="Trastos" instance=ExtResource("45_mugred")]
+transform = Transform3D(0.229363, 0, -0.160601, 0, 0.28, 0, 0.160601, 0, 0.229363, 0.22, 0.402, -4.62)
+
+[node name="TazaAmarilla" parent="Trastos" instance=ExtResource("46_mugyellow")]
+transform = Transform3D(0.270459, 0, 0.072469, 0, 0.28, 0, -0.072469, 0, 0.270459, 0.05, 0.402, -4.55)
+
+[node name="Tetera" parent="Trastos" instance=ExtResource("42_kettle")]
+transform = Transform3D(0.275746, 0, -0.048621, 0, 0.28, 0, 0.048621, 0, 0.275746, 0.5, 0.402, -1.8)
+
+[node name="SartenIsla" parent="Trastos" instance=ExtResource("47_pan")]
+transform = Transform3D(0.214492, 0, 0.179981, 0, 0.28, 0, -0.179981, 0, 0.214492, 1.45, 0.402, -1.82)
+
+[node name="TarroC" parent="Trastos" instance=ExtResource("32_containerk")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -2.3, 0.672, 3.05)
+
+[node name="TarroD" parent="Trastos" instance=ExtResource("33_containerk")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -2.46, 0.672, 3.05)
+
+[node name="PlatoMostrador" parent="Trastos" instance=ExtResource("48_plate")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, 2.3, 0.672, 3.08)
+
+[node name="Horneados" type="Node3D" parent="."]
+
+[node name="CroissantMeson" parent="Horneados" instance=ExtResource("45_croissant")]
+transform = Transform3D(0.289778, 0, -0.077646, 0, 0.3, 0, 0.077646, 0, 0.289778, -3.25, 0.402, -4.55)
+
+[node name="PanecilloMeson" parent="Horneados" instance=ExtResource("42_breadroll")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -3.08, 0.402, -4.74)
+
+[node name="PastelDeManzana" parent="Horneados" instance=ExtResource("49_pieapple")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, 1, 0.402, -1.8)
+
+[node name="HogazaIsla" parent="Horneados" instance=ExtResource("41_bread")]
+transform = Transform3D(0.281908, 0, 0.102606, 0, 0.3, 0, -0.102606, 0, 0.281908, 0.78, 0.402, -1.63)
+
+[node name="TortaFrutilla" parent="Horneados" instance=ExtResource("44_cakestrawb")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -1.4, 0.672, 3.1)
+
+[node name="TortaChocolate" parent="Horneados" instance=ExtResource("43_cakechocol")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -0.6, 0.672, 3.1)
+
+[node name="PastelDeCereza" parent="Horneados" instance=ExtResource("50_piecherryc")]
+transform = Transform3D(0.259808, 0, -0.15, 0, 0.3, 0, 0.15, 0, 0.259808, 0.25, 0.672, 3.12)
+
+[node name="DonaRosada" parent="Horneados" instance=ExtResource("48_donutpink")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, 0.92, 0.672, 3.02)
+
+[node name="DonaChocolate" parent="Horneados" instance=ExtResource("47_donutchoco")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, 1.12, 0.672, 3.18)
+
+[node name="CroissantVitrina" parent="Horneados" instance=ExtResource("45_croissant")]
+transform = Transform3D(0.271892, 0, 0.126785, 0, 0.3, 0, -0.126785, 0, 0.271892, 1.58, 0.672, 3.06)
+
+[node name="Magdalena" parent="Horneados" instance=ExtResource("46_cupcake")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, 1.92, 0.672, 3.18)
+
+[node name="BaguetteEstante" parent="Horneados" instance=ExtResource("40_baguette")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -3.86, 0.95, 3.1)
+
+[node name="HogazaEstante" parent="Horneados" instance=ExtResource("41_bread")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, 3.86, 0.95, 3.1)
+
+[node name="Entrada" type="Node3D" parent="."]
+
+[node name="Arbusto" parent="Entrada" instance=ExtResource("52_bush")]
+transform = Transform3D(0.5, 0, -0, 0, 0.5, 0, 0, 0, 0.5, -3.3, 0, 6.1)
+
+[node name="Arbusto2" parent="Entrada" instance=ExtResource("52_bush")]
+transform = Transform3D(0.383022, 0, -0.321394, 0, 0.5, 0, 0.321394, 0, 0.383022, 0.6, 0, 6.2)
+
+[node name="FlorIzquierda" parent="Entrada" instance=ExtResource("53_flower")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -3.9, 0, 6.5)
+
+[node name="FlorDerecha" parent="Entrada" instance=ExtResource("54_flower")]
+transform = Transform3D(1.5, 0, 0.55, 0, 1.6, 0, -0.55, 0, 1.5, 1.4, 0, 6.6)
+
+[node name="Arbol" parent="Entrada" instance=ExtResource("56_tree")]
+transform = Transform3D(0.5, 0, 0.23, 0, 0.55, 0, -0.23, 0, 0.5, -5.1, 0, 7.4)
+
+[node name="Escano" parent="Entrada" instance=ExtResource("51_bench")]
+transform = Transform3D(-0.45, 0, -0, 0, 0.45, 0, 0, 0, -0.45, 2.4, 0, 6.1)
+
+[node name="Basurero" parent="Entrada" instance=ExtResource("55_trashcan")]
+transform = Transform3D(0.35, 0, -0, 0, 0.35, 0, 0, 0, 0.35, 3.4, 0, 6.3)
+
+[node name="DintelPuerta" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.45, 5.18)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DintelPuerta"]
+mesh = SubResource("Malla_dintel")
+surface_material_override/0 = SubResource("Material_muro")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DintelPuerta"]
+shape = SubResource("Choque_dintel")
+
+[node name="Mobiliario" type="Node3D" parent="."]
+
+[node name="MesaLarga1" type="StaticBody3D" parent="Mobiliario"]
+transform = Transform3D(0.122, 0, -0, 0, 0.122, 0, 0, 0, 0.122, -1.026, 0, -1.8727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mobiliario/MesaLarga1"]
+mesh = ExtResource("62_table")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/MesaLarga1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.205, 1.635, 2.235)
+shape = SubResource("Choque_mesa_larga")
+
+[node name="MesaLarga2" type="StaticBody3D" parent="Mobiliario"]
+transform = Transform3D(0.122, 0, -0, 0, 0.122, 0, 0, 0, 0.122, 0, 0, -1.8727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mobiliario/MesaLarga2"]
+mesh = ExtResource("63_tablecloth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/MesaLarga2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.205, 1.635, 2.235)
+shape = SubResource("Choque_mesa_larga")
+
+[node name="MesaLarga3" type="StaticBody3D" parent="Mobiliario"]
+transform = Transform3D(0.122, 0, -0, 0, 0.122, 0, 0, 0, 0.122, 1.026, 0, -1.8727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mobiliario/MesaLarga3"]
+mesh = ExtResource("63_tablecloth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/MesaLarga3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.205, 1.635, 2.235)
+shape = SubResource("Choque_mesa_larga")
+
+[node name="MesaLarga4" type="StaticBody3D" parent="Mobiliario"]
+transform = Transform3D(0.122, 0, -0, 0, 0.122, 0, 0, 0, 0.122, 2.052, 0, -1.8727)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mobiliario/MesaLarga4"]
+mesh = ExtResource("62_table")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/MesaLarga4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.205, 1.635, 2.235)
+shape = SubResource("Choque_mesa_larga")
+
+[node name="Perchero" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(0.145, 0, 0, 0, 0.145, 0, 0, 0, 0.145, -3.6, 0.02, 1)
+mesh = ExtResource("61_coatrackst")
+
+[node name="PlantaCocina" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(0.090631, 0, -0.042262, 0, 0.1, 0, 0.042262, 0, 0.090631, 3.6, 0.02, 0.9)
+mesh = ExtResource("66_pottedplan")
+
+[node name="PlantaTienda" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(0.1, 0, -0, 0, 0.1, 0, 0, 0, 0.1, 3.6, 0.02, 4.55)
+mesh = ExtResource("66_pottedplan")
+
+[node name="EstanteTienda" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(-0.1, 0, -0, 0, 0.1, 0, 0, 0, -0.1, -1.2, 0.02, 1.95)
+mesh = ExtResource("70_bookcaseop")
+
+[node name="AlfombraEntrada" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -1.11, 0.014, 4.49)
+mesh = ExtResource("69_rugrectang")
+
+[node name="BanquetaTienda" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 2.6, 0.02, 4.6)
+mesh = ExtResource("64_stoolbar")
+
+[node name="SillaEspera" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(-0.1, 0, -0, 0, 0.1, 0, 0, 0, -0.1, -2.7, 0.02, 4.78)
+mesh = ExtResource("65_chairround")
+
+[node name="MacetaMesaLarga" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(0.22, 0, -0, 0, 0.22, 0, 0, 0, 0.22, 0.9, 0.4, -1.6)
+mesh = ExtResource("68_plantsmall")
+
+[node name="MacetaMeson" type="MeshInstance3D" parent="Mobiliario"]
+transform = Transform3D(0.22, 0, -0, 0, 0.22, 0, 0, 0, 0.22, -1.9, 0.4, -4.7)
+mesh = ExtResource("67_plantsmall")
+
+[node name="Luces" type="Node3D" parent="."]
+
+[node name="LamparaTecho1" type="Node3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.06, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Luces/LamparaTecho1"]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.24, 0, -0.24)
+mesh = ExtResource("60_lampsquare")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Luces/LamparaTecho1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 0.9
+omni_range = 6.0
+
+[node name="LamparaTecho2" type="Node3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, -1.6)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Luces/LamparaTecho2"]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.24, 0, -0.24)
+mesh = ExtResource("60_lampsquare")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Luces/LamparaTecho2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 0.9
+omni_range = 6.0
+
+[node name="LamparaTecho3" type="Node3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.06, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Luces/LamparaTecho3"]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.24, 0, -0.24)
+mesh = ExtResource("60_lampsquare")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Luces/LamparaTecho3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 0.9
+omni_range = 6.0
+
+[node name="LamparaTecho4" type="Node3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.06, 3.6)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Luces/LamparaTecho4"]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.24, 0, -0.24)
+mesh = ExtResource("60_lampsquare")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Luces/LamparaTecho4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 0.9
+omni_range = 6.0
+
+[node name="LamparaTecho5" type="Node3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.06, 3.6)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Luces/LamparaTecho5"]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.24, 0, -0.24)
+mesh = ExtResource("60_lampsquare")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Luces/LamparaTecho5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 0.9
+omni_range = 6.0
+
+[node name="Azulejos" type="Node3D" parent="."]
+
+[node name="PanelAzulejo1" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(-0.75, 0, -0, 0, 0.75, 0, 0, 0, -0.1, -3.2, 0, 1.265)
+
+[node name="PanelAzulejo2" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(-0.75, 0, -0, 0, 0.75, 0, 0, 0, -0.1, -1.7, 0, 1.265)
+
+[node name="PanelAzulejo3" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(-0.75, 0, -0, 0, 0.75, 0, 0, 0, -0.1, -0.2, 0, 1.265)
+
+[node name="TablaDeAmasar" parent="Horneados" instance=ExtResource("39_cuttingboa")]
+transform = Transform3D(0.28, 0, -0, 0, 0.28, 0, 0, 0, 0.28, -1.7, 0.402, -1.66)
+
+[node name="EspatulaMesa" parent="Horneados" instance=ExtResource("134_spatula")]
+transform = Transform3D(-0.095766, 0, -0.263114, 0, 0.28, 0, 0.263114, 0, -0.095766, -1.42, 0.42, -1.58)
+
+[node name="BaguetteMesa" parent="Horneados" instance=ExtResource("40_baguette")]
+transform = Transform3D(0, 0, -0.3, 0, 0.3, 0, 0.3, 0, 0, -1.15, 0.402, -1.74)
+
+[node name="PanMesa" parent="Horneados" instance=ExtResource("41_bread")]
+transform = Transform3D(0.289778, 0, 0.077646, 0, 0.3, 0, -0.077646, 0, 0.289778, -0.78, 0.402, -1.6)
+
+[node name="PanecilloMesa" parent="Horneados" instance=ExtResource("42_breadroll")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -0.52, 0.402, -1.74)
+
+[node name="CroissantMesa" parent="Horneados" instance=ExtResource("45_croissant")]
+transform = Transform3D(0.229813, 0, -0.192836, 0, 0.3, 0, 0.192836, 0, 0.229813, -0.3, 0.402, -1.58)
+
+[node name="GalletaMesa" parent="Horneados" instance=ExtResource("135_cookie")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -1.95, 0.402, -1.55)
+
+[node name="QuequeMesa" parent="Horneados" instance=ExtResource("136_muffin")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -1.9, 0.402, -1.78)
+
+[node name="BaguetteEstanteTienda" parent="Horneados" instance=ExtResource("137_baguetteha")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -1.28, 0.902, 1.95)
+
+[node name="PanEstanteTienda" parent="Horneados" instance=ExtResource("41_bread")]
+transform = Transform3D(0.3, 0, -0, 0, 0.3, 0, 0, 0, 0.3, -1.05, 0.902, 1.95)
+
+[node name="PanelAzulejoSur1" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.1, -3.25, 0, -4.975)
+
+[node name="PanelAzulejoSur2" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.1, -1.75, 0, -4.975)
+
+[node name="PanelAzulejoSur3" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.1, -0.25, 0, -4.975)
+
+[node name="PanelAzulejoTienda1" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.1, -3.2, 0, 1.685)
+
+[node name="PanelAzulejoTienda2" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.1, -1.7, 0, 1.685)
+
+[node name="PanelAzulejoTienda3" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.1, -0.2, 0, 1.685)
+
+[node name="PanelAzulejoSur4" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.1, 1.25, 0, -4.975)
+
+[node name="PanelAzulejoSur5" parent="Azulejos" instance=ExtResource("71_walltilesk")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.1, 2.75, 0, -4.975)
+
