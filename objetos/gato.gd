@@ -17,6 +17,23 @@ const TOLERANCIA_DE_PUNTERIA: float = 0.14
 ## Qué tan transparente se ve el propio gato para su jugador, de 0 opaco a 1 invisible.
 @export_range(0.0, 1.0) var transparencia_del_propio_gato: float = 0.35
 
+
+## Los pelajes que puede tener un gato. A cada jugador le toca el que corresponde a su
+## puesto en la partida, un dato que todas las máquinas ya conocen, así que todos ven
+## del mismo color al mismo gato sin mandar nada más por la red. El primero es el pelaje
+## del modelo tal como viene.
+const PELAJES: Array[Color] = [
+	Color(1.0, 1.0, 1.0),
+	Color(1.0, 0.58, 0.26),
+	Color(0.2, 0.19, 0.22),
+]
+
+## El modelo del abrigo se dibuja casi blanco y se confunde con el gato claro.
+const COLOR_DEL_ABRIGO: Color = Color(0.42, 0.25, 0.14)
+
+## El pelaje que le quedó a este gato. Se resuelve una sola vez al entrar a la partida.
+var _pelaje: Color = PELAJES[0]
+
 @export var is_emoteando: bool = false
 # Los emotes que puede lanzar este gato. Los usan la rueda y los atajos K y L.
 @export var emotes: EmoteSet
@@ -98,6 +115,10 @@ var _tope_de_aguante: float = SEGUNDOS_DE_AGUANTE
 
 @onready var arriba_de: Area3D = $ArribaDe
 @onready var globo_cansancio: GloboCansancio = $GloboCansancio
+## Dentro del abrigo viaja además una copia del cuerpo del gato, así que la tela hay que
+## identificarla por su nodo y no por estar colgando del abrigo.
+const RUTA_DE_LA_TELA: NodePath = ^"ChaquetaTemporal/Cilindro"
+
 @onready var capa: Node3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Capa
 
 enum {IDLE,WALK,RUN,ARRIBA}
@@ -151,15 +172,17 @@ func _ready() -> void:
 	
 	var player_data: Statics.PlayerData = Game.instance.get_player(get_multiplayer_authority())
 	label_3d.text = player_data.name
+	if player_data.index >= 0:
+		_pelaje = PELAJES[player_data.index % PELAJES.size()]
 	capa.visible = false
 	label_3d.visible = not is_multiplayer_authority()
 	#sprite_puntero.visible = is_multiplayer_authority()
 	camera_3d.current = is_multiplayer_authority()
 	_largo_normal_de_camara = spring_arm_3d.spring_length
 	_alto_normal_de_camara = spring_arm_3d.position.y
+	_actualizar_materiales()
 	if is_multiplayer_authority():
 		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		_actualizar_transparencia_propia()
 		sync_timer.start()
 
 # Mientras el jugador camina, la cámara va a pocos centímetros de la cabeza y el propio
@@ -171,38 +194,52 @@ func _ready() -> void:
 # El proyecto renderiza en Compatibility, donde la propiedad transparency de
 # GeometryInstance3D no tiene efecto, así que el alfa va en una copia del material de
 # cada superficie. La copia es solo de esta instancia y no toca el material importado.
-func _actualizar_transparencia_propia() -> void:
-	if not is_multiplayer_authority():
-		return
-	var camara_en_la_cabeza: bool = spring_arm_3d.spring_length <= _largo_de_camara_al_caminar() + 0.01
-	var translucido: bool = camara_en_la_cabeza and not is_zero_approx(transparencia_del_propio_gato)
-	var opacidad: float = 1.0 - transparencia_del_propio_gato
+func _actualizar_materiales() -> void:
+	var translucido: bool = false
+	var opacidad: float = 1.0
+	if is_multiplayer_authority():
+		var camara_en_la_cabeza: bool = spring_arm_3d.spring_length <= _largo_de_camara_al_caminar() + 0.01
+		translucido = camara_en_la_cabeza and not is_zero_approx(transparencia_del_propio_gato)
+		opacidad = 1.0 - transparencia_del_propio_gato
+	var tela: Node = capa.get_node_or_null(RUTA_DE_LA_TELA)
 	for malla: MeshInstance3D in _mallas_de(model):
+		var tinte: Color = COLOR_DEL_ABRIGO if malla == tela else _pelaje
+		var hay_que_pintar: bool = tinte != PELAJES[0]
 		for superficie: int in range(malla.get_surface_override_material_count()):
 			# Se saca primero la copia anterior para volver a leer el material original.
 			malla.set_surface_override_material(superficie, null)
-			if not translucido:
+			if not translucido and not hay_que_pintar:
 				continue
-			malla.set_surface_override_material(superficie, _material_traslucido(malla.get_active_material(superficie), opacidad))
+			malla.set_surface_override_material(superficie, _material_pintado(
+				malla.get_active_material(superficie), tinte, hay_que_pintar,
+				opacidad if translucido else 1.0, translucido))
 
 
 # Las mallas del abrigo no traen material y se dibujan con el blanco por defecto, así que
 # para esas hay que crear uno. Devuelve null si el material no admite alfa de albedo.
-func _material_traslucido(original: Material, opacidad: float) -> BaseMaterial3D:
-	var traslucido: BaseMaterial3D = null
+func _material_pintado(original: Material, tinte: Color, pintar: bool, opacidad: float,
+		translucido: bool) -> BaseMaterial3D:
+	var copia: BaseMaterial3D = null
 	if original == null:
-		traslucido = StandardMaterial3D.new()
+		copia = StandardMaterial3D.new()
 	elif original is BaseMaterial3D:
-		traslucido = (original as BaseMaterial3D).duplicate()
+		copia = (original as BaseMaterial3D).duplicate()
 	else:
 		return null
-	traslucido.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	traslucido.albedo_color.a = opacidad
-	# El material del gato viene a dos caras, así que al bajarle el alfa también se
-	# dibujaba la cara del otro lado de la cabeza y el jugador se veía la cara a sí mismo.
-	# Dibujando solo las caras que miran a la cámara queda la silueta con su pelaje.
-	traslucido.cull_mode = BaseMaterial3D.CULL_BACK
-	return traslucido
+	if pintar:
+		# El tinte multiplica la textura del modelo, así que el dibujo del pelaje y las
+		# sombras propias se mantienen y solo cambia el color.
+		var alfa: float = copia.albedo_color.a
+		copia.albedo_color = tinte
+		copia.albedo_color.a = alfa
+	if translucido:
+		copia.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		copia.albedo_color.a = opacidad
+		# El material del gato viene a dos caras, así que al bajarle el alfa también se
+		# dibujaba la cara del otro lado de la cabeza y el jugador se veía la cara a sí mismo.
+		# Dibujando solo las caras que miran a la cámara queda la silueta con su pelaje.
+		copia.cull_mode = BaseMaterial3D.CULL_BACK
+	return copia
 
 
 # El largo que le toca al brazo de cámara cuando el gato solo camina, sin ninguna animación
@@ -221,7 +258,7 @@ func _acomodar_la_camara_del_jinete() -> void:
 	var va_arriba: bool = posicion_actual == Posicion.ARRIBA_DE
 	spring_arm_3d.spring_length = _largo_de_camara_al_caminar()
 	spring_arm_3d.position.y = _alto_normal_de_camara + (CAMARA_ARRIBA_ALTO if va_arriba else 0.0)
-	_actualizar_transparencia_propia()
+	_actualizar_materiales()
 
 
 func _mallas_de(nodo: Node) -> Array[MeshInstance3D]:
@@ -731,7 +768,7 @@ func rpc_sincronizar_desmonte() -> void:
 func _ajustar_camara(largo: float, alto:float) -> void:
 	spring_arm_3d.spring_length += largo
 	spring_arm_3d.position.y += alto
-	_actualizar_transparencia_propia()
+	_actualizar_materiales()
 	
 # Punto de entrada único para lanzar un emote. Lo usan la rueda y los atajos K y L.
 func lanzar_emote(id: StringName) -> void:
