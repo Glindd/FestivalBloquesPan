@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://uhxpnost87cc" path="res://objetos/NPC/npc.gd" id="1_3as64"]
 [ext_resource type="Script" uid="uid://kipgdvofwfov" path="res://objetos/NPC/interaccionRecepcion.gd" id="2_bjo4k"]
 [ext_resource type="PackedScene" uid="uid://dthx1em20r6f" path="res://ui/pedidos/globo_pedido.tscn" id="3_globo"]
+[ext_resource type="AudioStream" uid="uid://dq12tbyeumhpd" path="res://audio/sfx/331676__nicola_ariutti__brass_bell_01_take7.wav" id="5_2h587"]
+[ext_resource type="AudioStream" uid="uid://d0u1omrvhr2mm" path="res://audio/sfx/335519__newagesoup__writing-short-9.wav" id="6_2h587"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="9_fuente"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s2vrj"]
@@ -58,5 +60,15 @@ transform = Transform3D(0.18035, 0, 0, 0, 0.16446093, 0, 0, 0, 0.2804947, 0, 0.3
 material_override = SubResource("StandardMaterial3D_57qmd")
 mesh = SubResource("PrismMesh_g4v7s")
 
-[node name="GloboPedido" parent="." instance=ExtResource("3_globo")]
+[node name="GloboPedido" parent="." unique_id=1346764260 instance=ExtResource("3_globo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+
+[node name="SfxClienteLlega" type="AudioStreamPlayer3D" parent="." unique_id=29912998]
+stream = ExtResource("5_2h587")
+
+[node name="SfxPedidoRevelado" type="AudioStreamPlayer3D" parent="." unique_id=168906709]
+stream = ExtResource("6_2h587")
+
+[node name="SfxClienteFeliz" type="AudioStreamPlayer3D" parent="." unique_id=380396927]
+
+[node name="SfxClienteEnojado" type="AudioStreamPlayer3D" parent="." unique_id=821885680]

@@ -15,6 +15,13 @@ extends Node
 @export var sfx_match_start: AudioStream
 @export var sfx_win: AudioStream
 @export var sfx_lose: AudioStream
+@export var sfx_coin: AudioStream
+@export var sfx_tienda_abrir: AudioStream   # Kenney RPG: bookOpen.ogg
+@export var sfx_tienda_cerrar: AudioStream  # Kenney RPG: bookClose.ogg
+@export var sfx_pagina: AudioStream         # Kenney RPG: bookFlip1.ogg
+@export var sfx_comprar: AudioStream        # Kenney RPG: handleCoins2.ogg
+@export var sfx_tick: AudioStream           # Kenney Interface: tick_001.ogg
+@export var sfx_error: AudioStream          # Kenney Interface: error_006.ogg
 
 func play_music(stream: AudioStream) -> void:
 	if stream == null or music_player.stream == stream:

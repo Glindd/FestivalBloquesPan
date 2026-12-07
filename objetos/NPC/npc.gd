@@ -61,6 +61,7 @@ func _process(delta: float) -> void:
 # va porque se cansó de esperar, para que el globo muestre la carita que corresponde.
 @rpc("call_local", "reliable")
 func configurar_pedido_rpc(estado: bool, receta: String = "", atendido: bool = false) -> void:
+	var estaba_ocupado: bool = ocupado
 	receta_actual = receta
 	pedido_revelado = false
 	ocupado = estado
@@ -69,10 +70,16 @@ func configurar_pedido_rpc(estado: bool, receta: String = "", atendido: bool = f
 	if ocupado:
 		globo.mostrar_incognita()
 		globo.mostrar_paciencia(1.0)
-		print("Puesto actualizó su receta a: ", receta_actual)
+		if has_node("SfxClienteLlega"):
+			$SfxClienteLlega.pitch_scale = randf_range(0.95, 1.05)
+			$SfxClienteLlega.play()
 	elif atendido:
 		globo.celebrar()
-
+		if has_node("SfxClienteFeliz"):
+			$SfxClienteFeliz.play()
+	elif estaba_ocupado:
+		if has_node("SfxClienteEnojado"):
+			$SfxClienteEnojado.play()
 func texto_de_ayuda(_jugador: Player) -> String:
 	if not ocupado:
 		return "Mostrador"
@@ -85,10 +92,11 @@ func texto_de_ayuda(_jugador: Player) -> String:
 @rpc("call_local", "reliable")
 func revelar_pedido_rpc() -> void:
 	pedido_revelado = true
-	# El globo pasa de la interrogación al dibujo del pan que pidió.
 	var receta: RecetaDef = Recetario.instance.recetas.buscar_por_id(StringName(receta_actual))
 	globo.mostrar_receta(receta.icono if receta else null)
-	print("PuestoCliente: ¡Pedido revelado! Quiere: ", receta_actual)
+	if has_node("SfxPedidoRevelado"):
+		$SfxPedidoRevelado.pitch_scale = randf_range(0.95, 1.05)
+		$SfxPedidoRevelado.play()
 
 @rpc("any_peer", "call_local", "reliable")
 func _execute_interaction() -> void:
@@ -140,3 +148,7 @@ func _execute_interaction() -> void:
 				print("Servidor: Comida incorrecta. El cliente quiere: ", receta_actual, " pero le diste: ", plato_entregado)
 		else:
 			print("Servidor: El pedido ya fue revelado, pero no llevas comida para entregar.")
+
+@rpc("authority", "call_local", "reliable")
+func _avisar_error_cliente_rpc() -> void:
+	AudioManager.play_ui(AudioManager.sfx_error)

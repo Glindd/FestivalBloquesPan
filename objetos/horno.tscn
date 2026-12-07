@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dtyaejpfjc5qh" path="res://objetos/Box.tscn" id="1_obf72"]
 [ext_resource type="Script" uid="uid://bxhsn2y3rkao5" path="res://objetos/horno.gd" id="2_i3468"]
+[ext_resource type="AudioStream" uid="uid://c80u7ffinunry" path="res://audio/sfx/265012__sethlind__toaster-oven-ding.wav" id="3_weayk"]
 
 [node name="Caja_Interactuable" unique_id=1986920888 instance=ExtResource("1_obf72")]
 script = ExtResource("2_i3468")
@@ -13,5 +14,6 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.016784668, 0.1166229
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2766474, 0)
 
 [node name="SfxHornoListo" type="AudioStreamPlayer3D" parent="." index="3" unique_id=1852575248]
+stream = ExtResource("3_weayk")
 max_distance = 25.0
 bus = &"SFX"

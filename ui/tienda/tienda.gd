@@ -65,13 +65,14 @@ func abrir() -> void:
 	_esconder_globo()
 	show()
 	_refrescar()
+	AudioManager.play_ui(AudioManager.sfx_tienda_abrir)
 
 
 func cerrar() -> void:
 	_esconder_globo()
 	hide()
 	cerrada.emit()
-
+	AudioManager.play_ui(AudioManager.sfx_tienda_cerrar)
 
 func _conectar_game_manager() -> void:
 	var gestor: GameManager = GameManager.instance
@@ -88,6 +89,7 @@ func _al_cambiar_el_dinero(cantidad: int) -> void:
 # Llega cuando el servidor confirmó una compra, sea de este jugador o de otro.
 func _al_comprarse_una_receta(_id_receta: StringName) -> void:
 	_refrescar()
+	AudioManager.play_ui(AudioManager.sfx_comprar)
 
 
 # Las cartas se crean una sola vez y se rellenan al cambiar de página. Así no se arman
@@ -103,8 +105,11 @@ func _crear_cartas() -> void:
 
 
 func _ir_a_pagina(avance: int) -> void:
+	var pagina_anterior: int = _pagina
 	_pagina = clampi(_pagina + avance, 0, maxi(_cantidad_de_paginas() - 1, 0))
 	_refrescar()
+	if _pagina != pagina_anterior:
+		AudioManager.play_ui(AudioManager.sfx_pagina)
 
 
 func _refrescar() -> void:
@@ -154,12 +159,14 @@ func _recetas() -> RecetaSet:
 # Pone el globo justo encima del ícono apuntado, con la punta mirándolo. Si el ícono
 # queda muy al borde, el globo se corre para no salirse de la pantalla.
 func _mostrar_globo(nombre_ingrediente: String, zona: Rect2) -> void:
+	var estaba_oculto: bool = not globo.visible
 	nombre_del_ingrediente.text = nombre_ingrediente.capitalize()
 	globo.show()
 	var izquierda: float = zona.get_center().x - globo.size.x * 0.5
 	izquierda = clampf(izquierda, 0.0, size.x - globo.size.x)
 	globo.global_position = Vector2(izquierda, zona.position.y - globo.size.y - SEPARACION_DEL_GLOBO)
-
+	if estaba_oculto:
+		AudioManager.play_ui(AudioManager.sfx_hover, true)
 
 func _esconder_globo() -> void:
 	globo.hide()
@@ -168,5 +175,8 @@ func _esconder_globo() -> void:
 # La carta solo avisa que la eligieron. Quien decide si la compra se hace es el servidor.
 func _al_pedir_compra(receta_elegida: RecetaDef) -> void:
 	if Recetario.instance == null:
+		return
+	if _dinero < receta_elegida.precio_compra:
+		AudioManager.play_ui(AudioManager.sfx_error)
 		return
 	Recetario.instance.pedir_compra.rpc(receta_elegida.id)

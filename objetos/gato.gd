@@ -44,6 +44,8 @@ var curAnim: int = IDLE
 var _cooldown_paso: float = 0.0
 var _tiempo_en_aire: float = 0.0
 var _pos_anterior: Vector3 = Vector3.ZERO
+var _estaba_arriba: bool = false
+var _cooldown_cuero: float = 0.0
 
 @onready var label_3d: Label3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Label3D
 
@@ -231,6 +233,7 @@ func _physics_process(delta: float) -> void:
 			comportamiento_arriba(delta)	
 		Posicion.ABAJO_D:
 			comportamiento_abajo(delta)	
+	_actualizar_sonido_cuero(delta)
 	var vel_horizontal: float = 0.0
 	var en_suelo_efectivo: bool = false
 
@@ -262,6 +265,27 @@ func _physics_process(delta: float) -> void:
 	else:
 		_cooldown_paso = 0.0
 	
+func _actualizar_sonido_cuero(delta: float) -> void:
+	var sfx_cuero: AudioStreamPlayer3D = get_node_or_null("SfxCuero")
+	if sfx_cuero == null:
+		return
+
+	if posicion_actual == Posicion.ARRIBA_DE:
+		if not _estaba_arriba:
+			_estaba_arriba = true
+			sfx_cuero.pitch_scale = randf_range(0.95, 1.08)
+			sfx_cuero.play()
+			_cooldown_cuero = randf_range(1.6, 2.3)
+		else:
+			_cooldown_cuero -= delta
+			if _cooldown_cuero <= 0.0:
+				sfx_cuero.pitch_scale = randf_range(0.90, 1.12)
+				sfx_cuero.play()
+				_cooldown_cuero = randf_range(1.8, 2.6)
+	else:
+		_estaba_arriba = false
+		_cooldown_cuero = 0.0
+
 func comportamiento_normal(delta: float) -> void:
 	camera_3d.fov = lerpf(camera_3d.fov,fov_base,0.05)
 	speed = lerpf(speed,input_synchronizer.move_speed,0.05)
