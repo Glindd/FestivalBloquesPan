@@ -576,7 +576,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.5, 0.055, -1.8)
 tipo_de_ingrediente = ExtResource("9_xjfos")
 
 [node name="LabelHarina" type="Label3D" parent="EstanteHarina" unique_id=1520773207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5366214, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
 pixel_size = 0.0022
 billboard = 1
 texture_filter = 4
@@ -592,7 +592,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.5, 0.055, -3.8)
 tipo_de_ingrediente = ExtResource("10_xjfos")
 
 [node name="LabelAgua" type="Label3D" parent="EstanteAgua" unique_id=1067687970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49672794, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
 pixel_size = 0.0022
 billboard = 1
 texture_filter = 4
@@ -604,7 +604,7 @@ font_size = 64
 outline_size = 18
 
 [node name="MesaCocina" parent="." unique_id=523979813 instance=ExtResource("11_pg8uc")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.2, 0.151, -3.4)
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.2, 0.31, -3.4)
 
 [node name="LabelMesa" type="Label3D" parent="MesaCocina" unique_id=895834363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55237234, 0)
@@ -622,11 +622,11 @@ outline_size = 18
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.6, 0.396, 3.45)
 
 [node name="EstanteLevadura" parent="." unique_id=1710524392 instance=ExtResource("8_uwlw6")]
-transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3.5, 0.055, -0.3)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.5, 0.055, -0.5)
 tipo_de_ingrediente = ExtResource("13_lvdra")
 
 [node name="LabelLevadura" type="Label3D" parent="EstanteLevadura" unique_id=2105004130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4684385, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
 pixel_size = 0.0022
 billboard = 1
 texture_filter = 4
@@ -638,7 +638,7 @@ font_size = 64
 outline_size = 18
 
 [node name="Horno" parent="." unique_id=357074113 instance=ExtResource("14_horno")]
-transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, 3.4, 0.097, -2.6)
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, 3.4, 0.3, -2.6)
 
 [node name="PisoPanaderia" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)

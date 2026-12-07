@@ -20,7 +20,6 @@ var _capa_suelta: int = 0
 var _mascara_suelta: int = 0
 
 @export var nombre_ingrediente: String = "placeholder"
-@onready var mesh: MeshInstance3D = $MeshInstance3D
 @onready var label: Label3D = $Label3D
 
 func _ready() -> void:

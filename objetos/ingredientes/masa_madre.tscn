@@ -10,10 +10,10 @@ size = Vector3(0.7, 0.2, 0.6)
 nombre_ingrediente = "pan_masa_madre"
 
 [node name="masa-madre-cocido1" parent="." index="0" unique_id=711549215 instance=ExtResource("2_mntrw")]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+transform = Transform3D(0.41, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.024138339, 0)
+transform = Transform3D(0.492, 0, 0, 0, 0.492, 0, 0, 0, 0.492, 0, 0.039586876, 0)
 shape = SubResource("BoxShape3D_00gro")
 
 [node name="Label3D" parent="." index="3" unique_id=859107585]
