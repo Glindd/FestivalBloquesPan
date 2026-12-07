@@ -1,13 +1,14 @@
 {
  "esfera": "reloj_esfera.png",
  "esfera_size": [
-  331,
-  327
+  360,
+  363
  ],
  "centro_giro_en_esfera": [
-  164.6,
-  164.6
+  179.8,
+  179.9
  ],
+ "radio_de_la_cara": 139.0,
  "aguja": "reloj_aguja.png",
  "aguja_size": [
   14,
@@ -22,14 +23,10 @@
   43,
   43
  ],
- "division_dia_noche_grados": [
-  65.8,
-  241.7
- ],
- "nota": "grados en sentido horario desde las 12; la aguja apunta a las 12 con rotacion 0",
- "jornada_sugerida": {
-  "inicio_grados": -118.3,
-  "fin_grados": 65.8,
-  "nota": "de la division izquierda (amanecer) pasando por el sol hasta la division derecha (anochecer)"
+ "nota": "grados en sentido horario desde las 12; la manecilla apunta a las 12 con rotacion 0",
+ "jornada": {
+  "inicio_grados": 0.0,
+  "fin_grados": 360.0,
+  "nota": "una vuelta entera es un dia, partiendo y terminando en las 12"
  }
 }

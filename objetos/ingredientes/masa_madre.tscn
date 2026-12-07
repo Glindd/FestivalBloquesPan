@@ -1,26 +1,20 @@
 [gd_scene format=3 uid="uid://b7edxtiyopshf"]
 
 [ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_mntrw"]
-[ext_resource type="Texture2D" uid="uid://7wyvjp0c3de3" path="res://Texturas/pan_horneado.jpg" id="2_4qqmq"]
+[ext_resource type="PackedScene" uid="uid://bd73j8o2qr08y" path="res://Models/platos/masa-madre-cocido1.glb" id="2_mntrw"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lbor"]
-albedo_texture = ExtResource("2_4qqmq")
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_00gro"]
+size = Vector3(0.7, 0.2, 0.6)
 
 [node name="MasaMadre" unique_id=344026824 instance=ExtResource("1_mntrw")]
 nombre_ingrediente = "pan_masa_madre"
 
-[node name="MeshInstance3D" parent="." index="0" unique_id=2021670818]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, -0.3, 0, 0.3, -1.3113417e-08, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_0lbor")
-mesh = SubResource("CapsuleMesh_g4v7s")
+[node name="masa-madre-cocido1" parent="." index="0" unique_id=711549215 instance=ExtResource("2_mntrw")]
+transform = Transform3D(0.41, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, -0.3, 0, 0.3, -1.3113417e-08, 0, 0, 0)
-shape = SubResource("CapsuleShape3D_yf5fn")
+transform = Transform3D(0.492, 0, 0, 0, 0.492, 0, 0, 0, 0.492, 0, 0.039586876, 0)
+shape = SubResource("BoxShape3D_00gro")
 
 [node name="Label3D" parent="." index="3" unique_id=859107585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48219228, 0)

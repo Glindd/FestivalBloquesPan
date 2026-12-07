@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bvjp81ux5byj0"]
+
+[ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_o5p5i"]
+[ext_resource type="PackedScene" uid="uid://b4ud85bxdgpw4" path="res://Models/platos/croissant1.glb" id="2_ycm7f"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_muspt"]
+height = 0.1
+radius = 0.22
+
+[node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_o5p5i")]
+nombre_ingrediente = "croissant"
+
+[node name="croissant1" parent="." index="0" unique_id=1692460608 instance=ExtResource("2_ycm7f")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025850385, 0)
+shape = SubResource("CylinderShape3D_muspt")
+
+[node name="Label3D" parent="." index="3" unique_id=859107585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)

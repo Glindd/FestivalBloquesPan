@@ -138,7 +138,10 @@ func _llenar_los_mostradores() -> int:
 			var receta: StringName = _receta_para_pedir()
 			if receta == &"":
 				break
-			puesto.configurar_pedido_rpc.rpc(true, String(receta))
+			# La lista de fotos puestas se vuelve a mirar en cada vuelta, porque el puesto
+			# anterior ya quedó ocupado con la suya.
+			var cara: int = puesto.cara_al_azar(PuestoCliente.caras_en_uso(_mostradores()))
+			puesto.configurar_pedido_rpc.rpc(true, String(receta), false, cara)
 			puesto.revelar_pedido_rpc.rpc()
 			listos += 1
 		elif not puesto.pedido_revelado:

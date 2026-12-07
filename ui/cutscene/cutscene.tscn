@@ -1,0 +1,209 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://ui/cutscene/cutscene.gd" id="1_cutscene"]
+[ext_resource type="Theme" uid="uid://c1h8f62iw8uqo" path="res://ui/Theme/panacats_theme.tres" id="2_tema"]
+[ext_resource type="Texture2D" uid="uid://dcategtouhxb6" path="res://assets/ui/tienda_y_cierre/cinta_titulo.png" id="3_cinta"]
+[ext_resource type="Texture2D" uid="uid://bnmodiqn2od1b" path="res://assets/ui/hud/tecla_e.png" id="4_teclae"]
+[ext_resource type="Texture2D" uid="uid://dri0a4ew2ry07" path="res://assets/ui/hud/tecla_espacio.png" id="5_teclaespacio"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_papel"]
+bg_color = Color(0.9647059, 0.9254902, 0.8509804, 1)
+
+[node name="Cutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_cutscene")
+
+[node name="Papel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_papel")
+
+[node name="Dibujo" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Marco" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -550.0
+offset_top = -210.0
+offset_right = 550.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Texto" type="Label" parent="Marco"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 46.0
+offset_top = 30.0
+offset_right = -46.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Subtitulo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Paso" type="Label" parent="Marco"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 46.0
+offset_top = -62.0
+offset_right = 186.0
+offset_bottom = -22.0
+grow_vertical = 0
+theme_type_variation = &"Pista"
+text = "1 de 5"
+vertical_alignment = 1
+
+[node name="Teclas" type="VBoxContainer" parent="Marco"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -88.0
+offset_right = -30.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PistaSiguiente" type="HBoxContainer" parent="Marco/Teclas"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Tecla" type="TextureRect" parent="Marco/Teclas/PistaSiguiente"]
+custom_minimum_size = Vector2(30, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_teclae")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextoSiguiente" type="Label" parent="Marco/Teclas/PistaSiguiente"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Pista"
+text = "Siguiente"
+
+[node name="PistaSaltar" type="HBoxContainer" parent="Marco/Teclas"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Tecla" type="Control" parent="Marco/Teclas/PistaSaltar"]
+custom_minimum_size = Vector2(88, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Dibujo" type="TextureRect" parent="Marco/Teclas/PistaSaltar/Tecla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_teclaespacio")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Marco/Teclas/PistaSaltar/Tecla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"Pista"
+theme_override_font_sizes/font_size = 13
+text = "Espacio"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Texto" type="Label" parent="Marco/Teclas/PistaSaltar"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Pista"
+text = "Saltar el cuento"
+
+[node name="Cinta" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 18.0
+offset_right = 210.0
+offset_bottom = 118.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("3_cinta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titulo" type="Label" parent="Cinta"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1287
+anchor_top = 0.1163
+anchor_right = 0.8759
+anchor_bottom = 0.6379
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Titulo"
+theme_override_colors/font_color = Color(0.9647059, 0.9411765, 0.8941176, 1)
+theme_override_font_sizes/font_size = 34
+text = "PanaCats"
+horizontal_alignment = 1
+vertical_alignment = 1

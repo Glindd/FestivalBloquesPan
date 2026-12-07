@@ -12,9 +12,18 @@ extends MultiplayerSynchronizer
 @export var correr: bool = false
 @export var move_speed: float = 1
 
+## Avisa cuando se abre y cuando se cierra un panel. El gato lo escucha para soltar el
+## puntero del mouse mientras hay algo que apuntar con él y volver a tomarlo después.
+signal interfaz_cambiada(abierta: bool)
+
 ## Mientras hay un panel de interfaz abierto el gato deja de leer el teclado, para que
 ## no camine a ciegas mientras el jugador está mirando la pantalla.
-var interfaz_abierta: bool = false
+var interfaz_abierta: bool = false:
+	set(value):
+		if interfaz_abierta == value:
+			return
+		interfaz_abierta = value
+		interfaz_cambiada.emit(interfaz_abierta)
 
 
 
@@ -37,7 +46,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if mouse_motion:
 		mouse_vector = mouse_motion.relative
 		
-@rpc("call_local")
+# Correr se manda confiable porque es un interruptor: cada aviso da vuelta el estado,
+# asi que un paquete perdido no se arregla con el siguiente y deja a esa maquina
+# corriendo cuando el resto la ve caminando.
+@rpc("call_local", "reliable")
 func broadcast_correr() -> void:
 	correr = not correr
 	if correr:
@@ -57,6 +69,8 @@ func broadcast_idle1() -> void:
 func broadcast_idle2() -> void:
 	idle2 = true
 	
-@rpc("call_local")
+# El salto se manda confiable porque es un aviso de una sola vez: si el paquete se
+# pierde, el resto de las maquinas nunca ven saltar a este gato.
+@rpc("call_local", "reliable")
 func broadcast_jump() -> void:
 	jump = true

@@ -17,6 +17,30 @@ const TOLERANCIA_DE_PUNTERIA: float = 0.14
 ## Qué tan transparente se ve el propio gato para su jugador, de 0 opaco a 1 invisible.
 @export_range(0.0, 1.0) var transparencia_del_propio_gato: float = 0.35
 
+
+## Los pelajes que puede tener un gato. A cada jugador le toca el que corresponde a su
+## puesto en la partida, un dato que todas las máquinas ya conocen, así que todos ven
+## del mismo color al mismo gato sin mandar nada más por la red. El primero es el pelaje
+## del modelo tal como viene.
+const PELAJES: Array[Color] = [
+	Color(1.0, 1.0, 1.0),
+	Color(1.0, 0.58, 0.26),
+	Color(0.3, 0.28, 0.33),
+]
+
+## La misma textura del modelo, con más contraste alrededor del tono del pelaje. El
+## tinte multiplica lo que hay debajo, así que sobre el naranjo y sobre el oscuro
+## los ojos, el hocico y las rayas se confundían con el resto de la cara. Con esta
+## copia el pelaje queda en el mismo tono y lo que se separa son los rasgos.
+const TEXTURA_CON_CONTRASTE: Texture2D = preload(
+	"res://Models/GatoV5_Bone_GatoBento_contraste.png")
+
+## El modelo del abrigo se dibuja casi blanco y se confunde con el gato claro.
+const COLOR_DEL_ABRIGO: Color = Color(0.42, 0.25, 0.14)
+
+## El pelaje que le quedó a este gato. Se resuelve una sola vez al entrar a la partida.
+var _pelaje: Color = PELAJES[0]
+
 @export var is_emoteando: bool = false
 # Los emotes que puede lanzar este gato. Los usan la rueda y los atajos K y L.
 @export var emotes: EmoteSet
@@ -31,6 +55,9 @@ enum Posicion {LIBRE, ARRIBA_DE, ABAJO_D}
 var posicion_actual : Posicion = Posicion.LIBRE
 var gato_base: Player = null
 var gato_jinete: Player = null
+# El perchero del que salió el abrigo que lleva puesta esta torre. Lo guarda el gato de
+# arriba, que es el que lo pidió, para devolverlo al mismo sitio al deshacerse.
+var _perchero_del_abrigo: Perchero = null
 ## Cuánto sube el de arriba al armarse la torre. Un gato mide 0,81 de alto, así que esto
 ## es la mayor parte de su cuerpo: queda parado sobre el otro y no hundido en su lomo,
 ## como pasaba con medio cuerpo. Lo que falta para el cuerpo entero es a propósito, para
@@ -98,6 +125,10 @@ var _tope_de_aguante: float = SEGUNDOS_DE_AGUANTE
 
 @onready var arriba_de: Area3D = $ArribaDe
 @onready var globo_cansancio: GloboCansancio = $GloboCansancio
+## El tinte recorre todas las mallas del gato, incluida la del abrigo, así que la tela
+## hay que identificarla por su nodo para no pintarla del color del pelaje.
+const RUTA_DE_LA_TELA: NodePath = ^"ChaquetaTemporal/Cilindro"
+
 @onready var capa: Node3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Capa
 
 enum {IDLE,WALK,RUN,ARRIBA}
@@ -106,6 +137,12 @@ var curAnim: int = IDLE
 @onready var run: float = 0
 @export var idle2: float = 0
 @export var blend_speed: int = 15
+var _cooldown_paso: float = 0.0
+var _tiempo_en_aire: float = 0.0
+var _pos_anterior: Vector3 = Vector3.ZERO
+var _cooldown_cuero: float = 0.0
+# La lee el gato de arriba para saber si el de abajo esta caminando.
+var esta_caminando: bool = false
 
 @onready var label_3d: Label3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Label3D
 
@@ -135,13 +172,31 @@ var _error_de_red: Vector3 = Vector3.ZERO
 # tirón, más bajo queda suave pero el gato va más atrasado de lo que de verdad está.
 const VELOCIDAD_DE_CORRECCION: float = 10.0
 
+# Hacia dónde mira el gato de otra máquina. El aviso llega veinte veces por segundo, así
+# que en vez de pegar la cámara de un salto se guarda el rumbo y se llega arrastrando,
+# igual que con la posición. El salto se nota sobre todo en lo que el gato lleve en la
+# mano, que cuelga a casi un metro del eje de giro y pega un tirón en cada aviso.
+var _rumbo_de_red: Vector3 = Vector3.ZERO
+var _tiene_rumbo_de_red: bool = false
+
+# Qué tan rápido se alcanza ese rumbo. Está puesto para cubrir casi todo el camino antes
+# de que llegue el aviso siguiente, así que el gato queda suave sin ir girando atrasado.
+const VELOCIDAD_DE_GIRO: float = 18.0
+
 # El largo del brazo de cámara cuando el jugador camina normal. Cada vez que una
 # animación lo aleja para mostrar al gato entero, este número sirve para notarlo.
 var _largo_normal_de_camara: float = 0.0
 var _alto_normal_de_camara: float = 0.0
+
+# Si el jugador pidió el puntero suelto con Alt. Mientras está en false el mouse queda
+# tomado por la ventana y no se sale de la pantalla, como en un juego en primera persona,
+# y lo que se apunta es el centro. Con un panel abierto el puntero se suelta igual, sin
+# tocar esta marca, así que al cerrar el panel vuelve a quedar como lo dejó el jugador.
+var _puntero_suelto: bool = false
 #var was_colliding: Ingrediente = null
 
 func _ready() -> void:
+	_pos_anterior = global_position
 	sync_timer.timeout.connect(_on_sync_timeout)
 	
 	arriba_de.body_entered.connect(_on_arriba_de_body_entered)
@@ -151,15 +206,18 @@ func _ready() -> void:
 	
 	var player_data: Statics.PlayerData = Game.instance.get_player(get_multiplayer_authority())
 	label_3d.text = player_data.name
+	if player_data.index >= 0:
+		_pelaje = PELAJES[player_data.index % PELAJES.size()]
 	capa.visible = false
 	label_3d.visible = not is_multiplayer_authority()
 	#sprite_puntero.visible = is_multiplayer_authority()
 	camera_3d.current = is_multiplayer_authority()
 	_largo_normal_de_camara = spring_arm_3d.spring_length
 	_alto_normal_de_camara = spring_arm_3d.position.y
+	_actualizar_materiales()
 	if is_multiplayer_authority():
-		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		_actualizar_transparencia_propia()
+		input_synchronizer.interfaz_cambiada.connect(_al_cambiar_la_interfaz)
+		_acomodar_el_puntero()
 		sync_timer.start()
 
 # Mientras el jugador camina, la cámara va a pocos centímetros de la cabeza y el propio
@@ -171,38 +229,56 @@ func _ready() -> void:
 # El proyecto renderiza en Compatibility, donde la propiedad transparency de
 # GeometryInstance3D no tiene efecto, así que el alfa va en una copia del material de
 # cada superficie. La copia es solo de esta instancia y no toca el material importado.
-func _actualizar_transparencia_propia() -> void:
-	if not is_multiplayer_authority():
-		return
-	var camara_en_la_cabeza: bool = spring_arm_3d.spring_length <= _largo_de_camara_al_caminar() + 0.01
-	var translucido: bool = camara_en_la_cabeza and not is_zero_approx(transparencia_del_propio_gato)
-	var opacidad: float = 1.0 - transparencia_del_propio_gato
+func _actualizar_materiales() -> void:
+	var translucido: bool = false
+	var opacidad: float = 1.0
+	if is_multiplayer_authority():
+		var camara_en_la_cabeza: bool = spring_arm_3d.spring_length <= _largo_de_camara_al_caminar() + 0.01
+		translucido = camara_en_la_cabeza and not is_zero_approx(transparencia_del_propio_gato)
+		opacidad = 1.0 - transparencia_del_propio_gato
+	var tela: Node = capa.get_node_or_null(RUTA_DE_LA_TELA)
 	for malla: MeshInstance3D in _mallas_de(model):
+		var tinte: Color = COLOR_DEL_ABRIGO if malla == tela else _pelaje
+		var hay_que_pintar: bool = tinte != PELAJES[0]
 		for superficie: int in range(malla.get_surface_override_material_count()):
 			# Se saca primero la copia anterior para volver a leer el material original.
 			malla.set_surface_override_material(superficie, null)
-			if not translucido:
+			if not translucido and not hay_que_pintar:
 				continue
-			malla.set_surface_override_material(superficie, _material_traslucido(malla.get_active_material(superficie), opacidad))
+			malla.set_surface_override_material(superficie, _material_pintado(
+				malla.get_active_material(superficie), tinte, hay_que_pintar,
+				opacidad if translucido else 1.0, translucido))
 
 
 # Las mallas del abrigo no traen material y se dibujan con el blanco por defecto, así que
 # para esas hay que crear uno. Devuelve null si el material no admite alfa de albedo.
-func _material_traslucido(original: Material, opacidad: float) -> BaseMaterial3D:
-	var traslucido: BaseMaterial3D = null
+func _material_pintado(original: Material, tinte: Color, pintar: bool, opacidad: float,
+		translucido: bool) -> BaseMaterial3D:
+	var copia: BaseMaterial3D = null
 	if original == null:
-		traslucido = StandardMaterial3D.new()
+		copia = StandardMaterial3D.new()
 	elif original is BaseMaterial3D:
-		traslucido = (original as BaseMaterial3D).duplicate()
+		copia = (original as BaseMaterial3D).duplicate()
 	else:
 		return null
-	traslucido.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	traslucido.albedo_color.a = opacidad
-	# El material del gato viene a dos caras, así que al bajarle el alfa también se
-	# dibujaba la cara del otro lado de la cabeza y el jugador se veía la cara a sí mismo.
-	# Dibujando solo las caras que miran a la cámara queda la silueta con su pelaje.
-	traslucido.cull_mode = BaseMaterial3D.CULL_BACK
-	return traslucido
+	if pintar:
+		# El tinte multiplica la textura del modelo, así que el dibujo del pelaje y las
+		# sombras propias se mantienen y solo cambia el color.
+		var alfa: float = copia.albedo_color.a
+		copia.albedo_color = tinte
+		copia.albedo_color.a = alfa
+		# Debajo del tinte va la textura con más contraste. El abrigo no trae ninguna,
+		# así que se queda con su color plano.
+		if copia.albedo_texture != null:
+			copia.albedo_texture = TEXTURA_CON_CONTRASTE
+	if translucido:
+		copia.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		copia.albedo_color.a = opacidad
+		# El material del gato viene a dos caras, así que al bajarle el alfa también se
+		# dibujaba la cara del otro lado de la cabeza y el jugador se veía la cara a sí mismo.
+		# Dibujando solo las caras que miran a la cámara queda la silueta con su pelaje.
+		copia.cull_mode = BaseMaterial3D.CULL_BACK
+	return copia
 
 
 # El largo que le toca al brazo de cámara cuando el gato solo camina, sin ninguna animación
@@ -221,7 +297,7 @@ func _acomodar_la_camara_del_jinete() -> void:
 	var va_arriba: bool = posicion_actual == Posicion.ARRIBA_DE
 	spring_arm_3d.spring_length = _largo_de_camara_al_caminar()
 	spring_arm_3d.position.y = _alto_normal_de_camara + (CAMARA_ARRIBA_ALTO if va_arriba else 0.0)
-	_actualizar_transparencia_propia()
+	_actualizar_materiales()
 
 
 func _mallas_de(nodo: Node) -> Array[MeshInstance3D]:
@@ -255,6 +331,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			tomar_objeto()
 
+	if event.is_action_pressed("alternar_cursor"):
+		_puntero_suelto = not _puntero_suelto
+		_acomodar_el_puntero()
+
 	var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if mouse_motion:
 		var sensibilidad: float = _sensibilidad_del_mouse()
@@ -265,10 +345,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			deg_to_rad(camera_max_pitch)
 		)
 
-# Los gatos de los demás llegan diez veces por segundo. En vez de pegarlos de un salto a
-# la posición que avisó su dueño, se arrastra la diferencia de a poco mientras el gato
-# sigue caminando por su cuenta. Así el cuerpo, y con él lo que lleve en la mano, se ve
-# andando y no dando tirones.
 # La sensibilidad sale de los ajustes del jugador. Mientras no haya ajustes cargados se
 # usa la del inspector, que es la que trae la escena.
 func _sensibilidad_del_mouse() -> float:
@@ -277,12 +353,33 @@ func _sensibilidad_del_mouse() -> float:
 	return mouse_sensitivy
 
 
+# Los gatos de los demás llegan veinte veces por segundo. En vez de pegarlos de un salto a
+# donde avisó su dueño, se arrastra la diferencia de a poco mientras el gato sigue
+# caminando y girando por su cuenta. Así el cuerpo, y con él lo que lleve en la mano, se ve
+# andando y no dando tirones.
 func _process(delta: float) -> void:
-	if is_multiplayer_authority() or _error_de_red.is_zero_approx():
+	if is_multiplayer_authority():
+		return
+	_acomodar_el_rumbo(delta)
+	if _error_de_red.is_zero_approx():
 		return
 	var paso: Vector3 = _error_de_red * clampf(delta * VELOCIDAD_DE_CORRECCION, 0.0, 1.0)
 	global_position += paso
 	_error_de_red -= paso
+
+
+# Arrastra la cámara del gato de otra máquina hacia el último rumbo que avisó su dueño. El
+# giro se toma por el lado corto, así que pasar por detrás no manda al gato dando la vuelta
+# entera.
+func _acomodar_el_rumbo(delta: float) -> void:
+	if not _tiene_rumbo_de_red:
+		return
+	var paso: float = clampf(delta * VELOCIDAD_DE_GIRO, 0.0, 1.0)
+	spring_arm_3d.rotation = Vector3(
+		lerp_angle(spring_arm_3d.rotation.x, _rumbo_de_red.x, paso),
+		lerp_angle(spring_arm_3d.rotation.y, _rumbo_de_red.y, paso),
+		lerp_angle(spring_arm_3d.rotation.z, _rumbo_de_red.z, paso)
+	)
 	
 func handle_animation(delta: float) -> void:
 	match curAnim:
@@ -319,6 +416,55 @@ func _physics_process(delta: float) -> void:
 			comportamiento_arriba(delta)
 		Posicion.ABAJO_D:
 			comportamiento_abajo(delta)
+	_sonar_los_pasos(delta)
+	_sonar_la_ropa(delta)
+
+
+func _sonar_los_pasos(delta: float) -> void:
+	var vel_horizontal: float = 0.0
+	var en_suelo: bool = false
+	if is_multiplayer_authority():
+		_tiempo_en_aire = 0.0 if is_on_floor() else _tiempo_en_aire + delta
+		vel_horizontal = Vector2(velocity.x, velocity.z).length()
+		en_suelo = _tiempo_en_aire < 0.12
+	else:
+		var desplazamiento: Vector3 = global_position - _pos_anterior
+		var dt: float = maxf(delta, 0.001)
+		vel_horizontal = Vector2(desplazamiento.x, desplazamiento.z).length() / dt
+		en_suelo = absf(desplazamiento.y / dt) < 0.35
+	_pos_anterior = global_position
+
+	var en_movimiento: bool = posicion_actual == Posicion.LIBRE or posicion_actual == Posicion.ABAJO_D
+	esta_caminando = en_movimiento and vel_horizontal > 0.15 and en_suelo and not is_emoteando
+	if not esta_caminando:
+		_cooldown_paso = 0.0
+		return
+
+	_cooldown_paso -= delta
+	if _cooldown_paso <= 0.0:
+		$SfxPasos.pitch_scale = randf_range(1.15, 1.45)
+		$SfxPasos.play()
+		_cooldown_paso = 0.36 if vel_horizontal >= 2.4 else 0.70
+
+
+# Al que va arriba se le oye la ropa cada tanto mientras el de abajo camina.
+func _sonar_la_ropa(delta: float) -> void:
+	var sfx_cuero: AudioStreamPlayer3D = get_node_or_null("SfxCuero")
+	if sfx_cuero == null:
+		return
+	var va_arriba: bool = posicion_actual == Posicion.ARRIBA_DE and is_instance_valid(gato_base)
+	var va_arriba_caminando: bool = va_arriba and gato_base.esta_caminando
+	if not va_arriba_caminando:
+		_cooldown_cuero = 0.0
+		if sfx_cuero.playing:
+			sfx_cuero.stop()
+		return
+
+	_cooldown_cuero -= delta
+	if _cooldown_cuero <= 0.0 and not sfx_cuero.playing:
+		sfx_cuero.pitch_scale = randf_range(0.76, 0.98)
+		sfx_cuero.play()
+		_cooldown_cuero = randf_range(1.6, 2.3)
 
 
 # El aguante lo cuenta cada máquina por su cuenta, igual que la paciencia del cliente: así
@@ -471,6 +617,8 @@ func comportamiento_normal(delta: float) -> void:
 		if is_on_floor():
 			curAnim = IDLE
 			velocity.y = jump_speed
+			$SfxSalto.pitch_scale = randf_range(1.3, 1.4)
+			$SfxSalto.play()
 		input_synchronizer.jump = false
 		
 	handle_animation(delta)
@@ -661,17 +809,57 @@ func intentar_subir(otro_gato: Player) -> void:
 		return
 	if self.posicion_actual != Posicion.LIBRE or otro_gato.posicion_actual != Posicion.LIBRE:
 		return
+	# La torre solo se arma al lado del perchero, que es donde está el abrigo. Lo que hace
+	# pasar por persona es el abrigo y no la altura, así que lejos del perchero subirse
+	# encima de otro gato no serviría de nada.
+	#
+	# Se mide desde el gato de abajo, que es el que se queda plantado en el sitio mientras
+	# dura la torre.
+	var perchero: Perchero = _perchero_con_abrigo_cerca(otro_gato.global_position)
+	if perchero == null:
+		return
 	# Mientras la barra del otro esté roja no se le puede subir nadie encima: tiene que
 	# recuperar hasta salir del rojo. Esto no bota torres armadas, solo impide armar una
 	# nueva. Al gato que ya va cargando no le pasa nada al entrar en rojo: aguanta hasta
 	# que la barra se vacía del todo.
 	if otro_gato.fraccion_de_aguante() <= AGUANTE_MINIMO_PARA_CARGAR:
 		return
-	rpc("rpc_sincronizar_apilamiento", otro_gato.get_path())
-		
+	# La última palabra la tiene el servidor y no esta máquina, porque el abrigo es uno
+	# solo para toda la partida: dos parejas que se suban en el mismo instante en dos
+	# computadores distintos verían las dos el abrigo colgado y armarían dos torres.
+	rpc_id(1, "rpc_pedir_apilamiento", otro_gato.get_path(), perchero.get_path())
+
+
+# El perchero que tenga el punto dentro de su radio y que todavía conserve su abrigo, o
+# null si no hay ninguno a mano. Una escena que no traiga perchero no deja armar torres:
+# no es un olvido, es la misma regla.
+func _perchero_con_abrigo_cerca(punto: Vector3) -> Perchero:
+	for nodo: Node in get_tree().get_nodes_in_group(Perchero.GRUPO):
+		var perchero: Perchero = nodo as Perchero
+		if perchero and perchero.abrigo_colgado and perchero.tiene_cerca(punto):
+			return perchero
+	return null
+
+
+# Llega solo al servidor. Vuelve a mirar lo mismo que miró quien pidió subirse, porque
+# entremedio puede haberse armado otra torre con el mismo abrigo.
+@rpc("any_peer", "call_local", "reliable")
+func rpc_pedir_apilamiento(ruta_gato_base: NodePath, ruta_perchero: NodePath) -> void:
+	if not multiplayer.is_server():
+		return
+	var base: Player = get_node_or_null(ruta_gato_base)
+	var perchero: Perchero = get_node_or_null(ruta_perchero) as Perchero
+	if base == null or perchero == null:
+		return
+	if posicion_actual != Posicion.LIBRE or base.posicion_actual != Posicion.LIBRE:
+		return
+	if not perchero.abrigo_colgado:
+		return
+	rpc("rpc_sincronizar_apilamiento", ruta_gato_base, ruta_perchero)
+
 
 @rpc("any_peer", "call_local", "reliable")
-func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
+func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath, ruta_perchero: NodePath) -> void:
 	var base:Player= get_node_or_null(ruta_gato_base)
 	if not base:
 		return
@@ -683,9 +871,8 @@ func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
 	# máquinas no se dibuja.
 	#
 	# Al de abajo le cuelga justo delante de la cámara y le llena de beige los pocos
-	# círculos que el velo le abre. Al de arriba le tapa su propio gato: el modelo del
-	# abrigo no trae solo la tela, trae además un cuerpo de gato entero que queda sin
-	# animar, en pose de reposo y encima del suyo, y eso es lo que le estorbaba la vista.
+	# círculos que el velo le abre, y al de arriba le queda la tela colgando sobre su
+	# propio gato, tapándole la vista.
 	#
 	# Es una decisión local: cada quien decide qué muestra, y por eso no se replica.
 	self.capa.visible = not (is_multiplayer_authority() or base.is_multiplayer_authority())
@@ -695,6 +882,12 @@ func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
 	base.gato_jinete = self
 	base.visible = false
 	
+	# El abrigo sale del perchero mientras lo lleva puesto esta torre. Es uno solo, así que
+	# mientras alguien lo use no hay con qué armar otra.
+	_perchero_del_abrigo = get_node_or_null(ruta_perchero) as Perchero
+	if _perchero_del_abrigo:
+		_perchero_del_abrigo.descolgar_el_abrigo()
+
 	#collision_shape_3d.set_deferred("disabled", true)
 	arriba_de.set_deferred("monitoring", false)
 			
@@ -718,20 +911,26 @@ func rpc_sincronizar_desmonte() -> void:
 	self.posicion_actual = Posicion.LIBRE
 	self.gato_base = null
 	self.capa.visible = false
+	if is_instance_valid(_perchero_del_abrigo):
+		_perchero_del_abrigo.colgar_el_abrigo()
+	_perchero_del_abrigo = null
 	_acomodar_la_camara_del_jinete()
 	
 	
 	#collision_shape_3d.set_deferred("disabled", false)
 	arriba_de.set_deferred("monitoring", true)
+	$SfxSubirGato.pitch_scale = randf_range(0.95, 1.1)
+	$SfxSubirGato.play()
 
 	if is_multiplayer_authority():
 		velocity.y = jump_speed
 		velocity.z = -4.0
+	$SfxBajarGato.play()
 
 func _ajustar_camara(largo: float, alto:float) -> void:
 	spring_arm_3d.spring_length += largo
 	spring_arm_3d.position.y += alto
-	_actualizar_transparencia_propia()
+	_actualizar_materiales()
 	
 # Punto de entrada único para lanzar un emote. Lo usan la rueda y los atajos K y L.
 func lanzar_emote(id: StringName) -> void:
@@ -756,6 +955,8 @@ func mostrar_emote(id: StringName) -> void:
 	burbuja_emote.mostrar(emote.icono, emote.duracion_burbuja)
 	if emote.tiene_animacion():
 		_reproducir_emote_animado(emote.animacion_oneshot, emote.animacion_duracion)
+	$SfxMaullido.pitch_scale = randf_range(0.9, 1.15)
+	$SfxMaullido.play()
 
 @rpc("any_peer","call_local","reliable")
 func trigger_emotiza1() -> void:
@@ -796,12 +997,14 @@ func _ejecutar_animacion_emotiza(duracion: float) -> void:
 	_ajustar_camara(3,1)
 	var t_desarrollo: float = max(0.0, duracion - t_inicio *2)
 	action_state_machine.travel("Inicio")
+	$SfxTrabajo.play()
 
 	var tween_in: Tween = create_tween()
 	tween_in.tween_property(animation_tree, "parameters/Accion/blend_amount", 1.0, 0.15)
 	
 	await get_tree().create_timer(t_inicio + t_desarrollo).timeout
 	action_state_machine.travel("Fin")
+	$SfxTrabajo.stop()
 	await get_tree().create_timer(t_inicio-0.2).timeout
 	_ajustar_camara(-3,-1)
 	var tween_out: Tween = create_tween()
@@ -825,8 +1028,11 @@ func _sync(pos: Vector3, vel: Vector3) -> void:
 	velocity = vel
 
 @rpc("call_local","unreliable")
-func _sync2(rot:Vector3) -> void:
-	spring_arm_3d.rotation = spring_arm_3d.rotation.lerp(rot, 1)
+func _sync2(rot: Vector3) -> void:
+	if is_multiplayer_authority():
+		return
+	_rumbo_de_red = rot
+	_tiene_rumbo_de_red = true
 	
 # funciones auxiliares tomar objetos
 ## El ingrediente que el gato tiene al frente y podría tomar, o null si no hay ninguno
@@ -838,7 +1044,11 @@ func _sync2(rot:Vector3) -> void:
 func ingrediente_apuntado() -> Ingrediente:
 	if not shape_cast.is_colliding():
 		return null
-	var punta: Vector2 = _punto_de_mira()
+	# Para levantar cosas manda siempre el centro de la pantalla y no el cursor. Con
+	# el puntero suelto, que es como se anda cuando alguien abre la tienda, el cursor
+	# se queda donde lo dejaron y el gato apuntaba a cualquier lado: el cartel se
+	# apagaba solo y la tecla no hacia nada aunque el gato estuviera justo al frente.
+	var punta: Vector2 = get_viewport().get_visible_rect().size * 0.5
 	var origen: Vector3 = camera_3d.project_ray_origin(punta)
 	var mirada: Vector3 = camera_3d.project_ray_normal(punta)
 	var elegido: Ingrediente = null
@@ -872,6 +1082,40 @@ func _punto_de_mira() -> Vector2:
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		return get_viewport().get_visible_rect().size * 0.5
 	return get_viewport().get_mouse_position()
+
+
+# Deja el puntero como corresponde al momento. Mientras se cocina el mouse queda tomado
+# por la ventana: no se sale de la pantalla y lo que se apunta es el centro, que es como
+# se juega en primera persona. Alt lo suelta para poder darle a los botones del HUD, y
+# apretarlo de nuevo lo vuelve a tomar.
+#
+# Con un panel abierto se suelta sí o sí, porque la tienda, el árbol y la pausa se
+# manejan con el mouse. Al cerrarlo vuelve a como lo tenía el jugador.
+#
+# Solo manda el gato de esta máquina: los otros tres no deciden nada sobre este mouse.
+func _acomodar_el_puntero() -> void:
+	if not is_multiplayer_authority():
+		return
+	if _puntero_suelto or input_synchronizer.interfaz_abierta:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _al_cambiar_la_interfaz(_abierta: bool) -> void:
+	_acomodar_el_puntero()
+
+
+# Al salir de la partida el puntero se devuelve, porque los menús se manejan con el
+# mouse y la ventana se lo quedaría tomado.
+func _exit_tree() -> void:
+	# Si el gato se va de la partida con el abrigo puesto, el abrigo vuelve al perchero.
+	# Si no, quedaría perdido por el resto de la jornada y nadie más podría armar una torre.
+	if is_instance_valid(_perchero_del_abrigo):
+		_perchero_del_abrigo.colgar_el_abrigo()
+		_perchero_del_abrigo = null
+	if is_multiplayer_authority():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func tomar_objeto() -> void:
 	var apuntado: Ingrediente = ingrediente_apuntado()

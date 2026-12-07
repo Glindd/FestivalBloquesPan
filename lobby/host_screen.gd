@@ -9,6 +9,7 @@ extends Control
 
 
 func _ready() -> void:
+	AudioManager.play_music(AudioManager.music_lobby)
 	player_name.text = OS.get_environment("USERNAME") + (str(randi() % 1000) if OS.has_feature("editor")
  else "")
 	player_name.caret_column = player_name.text.length()

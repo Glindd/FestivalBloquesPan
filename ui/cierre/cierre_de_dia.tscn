@@ -29,6 +29,19 @@ dibujo_clientes = ExtResource("9_cliente")
 dibujo_panes = ExtResource("10_pan")
 dibujo_clientes_perdidos = ExtResource("11_enojado")
 
+[node name="Fondo" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Oscurecer" type="Panel" parent="." unique_id=1629960237]
 layout_mode = 1
 anchors_preset = 15
@@ -40,18 +53,21 @@ theme_type_variation = &"Darker"
 
 [node name="Marco" type="Panel" parent="." unique_id=1298309738]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 230.0
-offset_top = 90.0
-offset_right = -230.0
-offset_bottom = -36.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -297.0
+offset_right = 410.0
+offset_bottom = 297.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Estrellas" type="HBoxContainer" parent="Marco" unique_id=1345979717]
 unique_name_in_owner = true
+z_index = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -126,21 +142,39 @@ layout_mode = 2
 [node name="Perdidos" parent="Marco/Filas" unique_id=936497283 instance=ExtResource("2_fila")]
 layout_mode = 2
 
-[node name="BotonSeguir" type="Button" parent="Marco" unique_id=926816971]
-unique_name_in_owner = true
+[node name="Botones" type="HBoxContainer" parent="Marco"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 305.0
+offset_left = 60.0
 offset_top = -94.0
-offset_right = -305.0
+offset_right = -60.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="BotonSeguir" type="Button" parent="Marco/Botones" unique_id=926816971]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
 theme_type_variation = &"BotonPrincipal"
 text = "Seguir"
+
+[node name="BotonReiniciar" type="Button" parent="Marco/Botones"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+text = "Empezar de nuevo"
+
+[node name="BotonMenu" type="Button" parent="Marco/Botones"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+text = "Volver al menú"
 
 [node name="Sello" type="TextureRect" parent="Marco" unique_id=244086357]
 unique_name_in_owner = true

@@ -4,8 +4,5 @@
 
 [node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_l2gaj")]
 
-[node name="MeshInstance3D" parent="." index="0" unique_id=2021670818]
-visible = false
-
 [node name="Label3D" parent="." index="3" unique_id=859107585]
 visible = false

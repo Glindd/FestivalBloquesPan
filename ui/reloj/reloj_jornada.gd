@@ -1,15 +1,17 @@
 class_name RelojJornada
 extends Control
 
-# Reloj de la jornada. La esfera tiene el día arriba y la noche abajo, y la aguja recorre
-# el arco del amanecer al anochecer a medida que baja el tiempo del GameManager.
+# Reloj de la jornada. Una sola manecilla parte arriba, en las doce, y da una vuelta
+# entera a medida que baja el tiempo del GameManager: la vuelta completa es el día.
+# Atrás va dejando un rastro, que es lo que deja ver de una pasada cuánto se gastó.
 #
 # El mismo componente se usa en el HUD y dentro de la tienda, por eso las piezas van
 # ancladas en proporciones y el tamaño de los dígitos se ajusta desde el inspector.
 
-# Grados que recorre la aguja a lo largo de una jornada. Salen de reloj_medidas.json.
-const RELOJ_AMANECER: float = -118.3
-const RELOJ_ANOCHECER: float = 65.8
+# Grados que recorre la manecilla a lo largo de una jornada. Empieza y termina mirando
+# a las doce, que es como la cara trae dibujadas sus marcas.
+const RELOJ_PARTIDA: float = 0.0
+const RELOJ_LLEGADA: float = 360.0
 
 # La aguja gira sobre su punta de abajo, que en el dibujo está casi en el borde inferior.
 const PIVOTE_AGUJA: Vector2 = Vector2(0.5, 0.958)
@@ -21,6 +23,7 @@ const PIVOTE_AGUJA: Vector2 = Vector2(0.5, 0.958)
 @export var tamano_digitos: int = 26
 
 @onready var aguja: TextureRect = %Aguja
+@onready var rastro: RastroDeJornada = %Rastro
 @onready var placa: TextureRect = %Placa
 @onready var digitos: Label = %Digitos
 
@@ -28,6 +31,7 @@ const PIVOTE_AGUJA: Vector2 = Vector2(0.5, 0.958)
 # toma del primer valor útil que llega. Mientras no haya uno, la aguja se queda en el
 # amanecer en vez de quedar trabada en una duración falsa.
 var _tiempo_total: int = 0
+static var _ultimo_segundo_sonado: int = -1
 
 
 func _ready() -> void:
@@ -61,7 +65,14 @@ func mostrar_tiempo(segundos_restantes: int) -> void:
 	var avance: float = 0.0
 	if _tiempo_total > 0:
 		avance = clampf(1.0 - float(segundos_restantes) / float(_tiempo_total), 0.0, 1.0)
-	aguja.rotation_degrees = lerpf(RELOJ_AMANECER, RELOJ_ANOCHECER, avance)
+	aguja.rotation_degrees = lerpf(RELOJ_PARTIDA, RELOJ_LLEGADA, avance)
+	rastro.mostrar_avance(avance)
+
+	if segundos_restantes > 10:
+		_ultimo_segundo_sonado = -1
+	elif segundos_restantes > 0 and segundos_restantes != _ultimo_segundo_sonado:
+		_ultimo_segundo_sonado = segundos_restantes
+		AudioManager.play_ui(AudioManager.sfx_tick)
 
 
 func _acomodar_pivote() -> void:

@@ -11,8 +11,6 @@ extends Control
 @onready var role_container: PanelContainer = %RoleContainer
 @onready var role_list: VBoxContainer = %RoleList
 @onready var start_timer: Timer = $StartTimer
-@onready var game_start_container: PanelContainer = %GameStartContainer
-@onready var game_start_counter: Label = %GameStartCounter
 
 
 
@@ -20,6 +18,7 @@ var LOBBY_PLAYER_SCENE: PackedScene = preload("res://lobby/lobby_player.tscn")
 
 
 func _ready() -> void:
+	AudioManager.play_music(AudioManager.music_lobby)
 	player_name.text = Game.instance.get_current_player().name
 	ready_button.pressed.connect(_toggle_ready)
 	Game.instance.players_updated.connect(_handle_players_updated)
@@ -32,7 +31,6 @@ func _ready() -> void:
 	back_button.pressed.connect(_handle_back_pressed)
 	role_button.pressed.connect(_handle_role_pressed)
 	role_container.hide()
-	game_start_container.hide()
 	
 	_update_ready_button()
 	
@@ -42,10 +40,6 @@ func _ready() -> void:
 		role_button.text = Statics.get_role_name(role)
 		if role == Statics.Role.NONE:
 			role_button.text = "Role?"
-
-
-func _process(_delta: float) -> void:
-	game_start_counter.text = str(int(ceil(start_timer.time_left)))
 
 
 func _toggle_ready() -> void:
@@ -113,14 +107,12 @@ func _handle_vote_updated() -> void:
 @rpc("reliable", "call_local")
 func _start_timer() -> void:
 	start_timer.start()
-	game_start_container.show()
 	role_button.disabled = true
 
 
 @rpc("reliable", "call_local")
 func _stop_timer() -> void:
 	start_timer.stop()
-	game_start_container.hide()
 	role_button.disabled = false
 	
 

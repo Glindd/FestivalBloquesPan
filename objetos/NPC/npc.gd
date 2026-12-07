@@ -9,6 +9,9 @@ extends ObjetoInteractuable
 			if interaccion_area:
 				interaccion_area.activar_interaccion(ocupado)
 var receta_actual: String = ""
+## En qué lugar de la lista de fotos está la que lleva puesta el cliente que espera
+## ahora, o -1 si el puesto está vacío o el cliente llegó con la figura de siempre.
+var cara_actual: int = -1
 
 @onready var globo: GloboPedido = $GloboPedido
 var pedido_revelado: bool = false
@@ -20,7 +23,18 @@ var pedido_revelado: bool = false
 # decide que el cliente se fue es el servidor.
 var paciencia_restante: float = 0.0
 
+## Las fotos con que se puede presentar un cliente. Cada uno llega con una sacada al azar
+## de esta lista. Mientras la lista esté vacía el cliente se muestra con su figura de
+## siempre, así que agregar o sacar fotos no deja a nadie sin cuerpo.
+@export var caras: Array[Texture2D] = []
+
+## Cuánto mide un cliente de pie, para que todas las fotos queden del mismo alto sin
+## importar de qué tamaño vengan.
+const ALTO_DEL_CLIENTE: float = 1.77
+
 @onready var modelo: Node3D = $modelo
+@onready var foto: Sprite3D = $modelo/Foto
+@onready var figura: Node3D = $modelo/Figura
 var pos_visible: Vector3
 var pos_oculta: Vector3
 
@@ -66,12 +80,43 @@ func _process(delta: float) -> void:
 	configurar_pedido_rpc.rpc(false, "")
 
 
+## Saca una foto al azar de la lista, salteando las que le pasen como ya puestas. La
+## llama el servidor justo antes de mandar al cliente, porque el número viaja con el
+## aviso y así todas las máquinas pintan la misma.
+func cara_al_azar(ya_puestas: Array[int] = []) -> int:
+	if caras.is_empty():
+		return -1
+	var libres: Array[int] = []
+	for indice: int in caras.size():
+		if not indice in ya_puestas:
+			libres.push_back(indice)
+	# Con más clientes a la vez que fotos en la lista alguna se repite igual, que es
+	# mejor que dejar al que llega sin cara.
+	if libres.is_empty():
+		return randi() % caras.size()
+	return libres.pick_random()
+
+
+## Las fotos que están ahora mismo esperando en el mostrador, para que el que llega no
+## repita ninguna.
+static func caras_en_uso(puestos: Array[PuestoCliente]) -> Array[int]:
+	var usadas: Array[int] = []
+	for puesto: PuestoCliente in puestos:
+		if puesto.ocupado and puesto.cara_actual >= 0:
+			usadas.push_back(puesto.cara_actual)
+	return usadas
+
+
 # El parámetro atendido distingue al cliente que se va contento con su pan del que se
 # va porque se cansó de esperar, para que el globo muestre la carita que corresponde.
 @rpc("call_local", "reliable")
-func configurar_pedido_rpc(estado: bool, receta: String = "", atendido: bool = false) -> void:
+func configurar_pedido_rpc(estado: bool, receta: String = "", atendido: bool = false, cara: int = -1) -> void:
+	var estaba_ocupado: bool = ocupado
 	receta_actual = receta
 	pedido_revelado = false
+	cara_actual = -1
+	if estado:
+		_ponerse_la_cara(cara)
 	ocupado = estado
 	
 	paciencia_restante = paciencia_maxima() if estado else 0.0
@@ -79,8 +124,33 @@ func configurar_pedido_rpc(estado: bool, receta: String = "", atendido: bool = f
 		globo.mostrar_incognita()
 		globo.mostrar_paciencia(1.0)
 		print("Puesto actualizó su receta a: ", receta_actual)
+		$SfxClienteLlega.pitch_scale = randf_range(0.95, 1.05)
+		$SfxClienteLlega.play()
 	elif atendido:
 		globo.celebrar()
+		$SfxClienteFeliz.play()
+	elif estaba_ocupado:
+		$SfxClienteEnojado.play()
+
+# Deja al cliente con la foto que le tocó. Si no le tocó ninguna, o la lista no llega a
+# ese número, se queda con la figura de siempre.
+func _ponerse_la_cara(indice: int) -> void:
+	var textura: Texture2D = caras[indice] if indice >= 0 and indice < caras.size() else null
+	cara_actual = indice if textura != null else -1
+	foto.texture = textura
+	foto.visible = textura != null
+	figura.visible = textura == null
+	if textura == null:
+		return
+	# La foto se escala al alto de un cliente, venga del tamaño que venga.
+	foto.pixel_size = ALTO_DEL_CLIENTE / float(maxi(textura.get_height(), 1))
+
+
+# Sin cliente esperando el mostrador no hace nada con la tecla, así que queda para
+# el gato y se pueden dejar cosas en el suelo ahí mismo.
+func usa_e(_jugador: Player) -> bool:
+	return ocupado
+
 
 func texto_de_ayuda(_jugador: Player) -> String:
 	if not ocupado:
@@ -98,6 +168,8 @@ func revelar_pedido_rpc() -> void:
 	var receta: RecetaDef = Recetario.instance.recetas.buscar_por_id(StringName(receta_actual))
 	globo.mostrar_receta(receta.icono if receta else null)
 	print("PuestoCliente: ¡Pedido revelado! Quiere: ", receta_actual)
+	$SfxPedidoRevelado.pitch_scale = randf_range(0.95, 1.05)
+	$SfxPedidoRevelado.play()
 
 @rpc("any_peer", "call_local", "reliable")
 func _execute_interaction() -> void:

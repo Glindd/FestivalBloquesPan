@@ -13,7 +13,7 @@ nombre_ingrediente = "harina"
 transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5776367e-05, 0.015678406, -0.001953125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5776367e-05, 0.15584564, -0.001953125)
 shape = SubResource("BoxShape3D_sq57i")
 
 [node name="Label3D" parent="." index="3" unique_id=859107585]

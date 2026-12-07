@@ -25,17 +25,6 @@ var dummy_ing: PackedScene = preload("res://objetos/ingredientes/dummy_ing.tscn"
 
 var ingrediente_listo: Ingrediente = null
 
-# Cuánto dura el aviso de receta bloqueada sobre la mesa antes de volver al texto normal.
-const SEGUNDOS_DE_AVISO: float = 2.0
-
-# El texto que trae la etiqueta de la mesa en la escena, para poder devolverlo después
-# de un aviso sin escribirlo a mano en dos lugares.
-var _texto_de_la_etiqueta: String = ""
-
-# Cuántos avisos se han mostrado. Si llega uno nuevo antes de que termine el anterior,
-# solo el último devuelve la etiqueta a su texto normal.
-var _avisos_mostrados: int = 0
-
 # quizas seria bueno hacer un tipo receta y manejar los pasos (recetas desbloqueadas)
 # desde el game manager
 # key: String, val: PackedScene (ingrediente para que se pueda tomar)
@@ -44,14 +33,16 @@ var pasos: Dictionary = {
 	"agua+harina": preload("res://objetos/ingredientes/amasado_crudo.tscn") as PackedScene,
 	"amasado_crudo": dummy_ing,
 	"agua+harina+levadura": preload("res://objetos/ingredientes/masa_madre_cruda.tscn") as PackedScene,
-	"masa_madre_cruda": dummy_ing
+	"masa_madre_cruda": dummy_ing,
+	"harina+levadura+mantequilla": preload("res://objetos/ingredientes/croissant-crudo.tscn") as PackedScene,
+	"croissant_crudo": dummy_ing,
+	"agua+harina+mantequilla": preload("res://objetos/ingredientes/tarta-arandano-cruda.tscn") as PackedScene,
+	"tarta_cruda": dummy_ing
 }
 
 
 func _ready() -> void:
 	super()
-	if interaccion_area.label:
-		_texto_de_la_etiqueta = interaccion_area.label.text
 	nodos_pos.push_back(nodo_ing_1)
 	nodos_pos.push_back(nodo_ing_2)
 	nodos_pos.push_back(nodo_ing_3)
@@ -62,20 +53,39 @@ func _ready() -> void:
 func _execute_interaction_q() -> void:
 	if not multiplayer.is_server():
 		return
-	if not recibe_ingredientes:
-		return
 
 	var jugador: Player = _get_player_by_peer_id(_quien_apreto())
-	if jugador == null or jugador.objeto_en_mano == null:
-		return
-	if ingredientes.size() >= max_ingredientes:
+	if jugador == null or not puede_recibir(jugador):
 		return
 
 	var traido: Ingrediente = jugador.objeto_en_mano
-	if traido.nombre_ingrediente in nom_ingredientes:
-		return
-
 	_poner_en_la_mesa.rpc(traido.get_path(), nodos_pos[ingredientes.size()].global_position)
+
+
+## Si la mesa puede recibir ahora lo que el gato trae en las manos. Hace falta que
+## traiga algo, que quede sitio y que no sea un ingrediente que ya está encima,
+## porque la receta se arma con tres distintos.
+func puede_recibir(jugador: Player) -> bool:
+	if not recibe_ingredientes or ingredientes.size() >= max_ingredientes:
+		return false
+	var traido: Ingrediente = jugador.objeto_en_mano
+	if not is_instance_valid(traido):
+		return false
+	return not traido.nombre_ingrediente in nom_ingredientes
+
+
+func usa_q(jugador: Player) -> bool:
+	return puede_recibir(jugador)
+
+
+# Las mismas tres cosas que ofrece el cartel: preparar lo que está armado, llevarse
+# lo que quedó listo o recuperar lo último que alguien dejó.
+func usa_e(jugador: Player) -> bool:
+	if pasos.get(_llave_de_la_mesa(), dummy_ing) != dummy_ing and _receta_sin_comprar() == null:
+		return true
+	if is_instance_valid(jugador.objeto_en_mano):
+		return false
+	return is_instance_valid(ingrediente_listo) or not ingredientes.is_empty()
 
 
 # con e se cocina, se saca lo que quedó listo, o se recupera lo que uno mismo dejó
@@ -88,11 +98,10 @@ func _execute_interaction() -> void:
 	var jugador: Player = _get_player_by_peer_id(quien)
 	var siguiente: PackedScene = _buscar_en_pasos()
 
-	if siguiente != null and siguiente != dummy_ing:
-		var bloqueada: RecetaDef = _receta_sin_comprar()
-		if bloqueada != null:
-			_avisar_receta_bloqueada.rpc_id(quien, bloqueada.nombre)
-			return
+	# Solo se prepara lo que ya se compró. Con la receta todavía bajo llave la mesa
+	# no se queda trabada: E sigue sirviendo para recuperar lo que hay encima y armar
+	# algo que sí se pueda preparar.
+	if siguiente != null and siguiente != dummy_ing and _receta_sin_comprar() == null:
 		var rutas_a_borrar: Array = []
 		for ing: Ingrediente in ingredientes:
 			if is_instance_valid(ing):
@@ -158,6 +167,8 @@ func _cocinar_en_todos(rutas_a_borrar: Array, ruta_escena: String, nombre_unico:
 			viejo.queue_free()
 	ingredientes.clear()
 	nom_ingredientes.clear()
+	$SfxPreparar.pitch_scale = randf_range(0.95, 1.05)
+	$SfxPreparar.play()
 
 	var escena: PackedScene = load(ruta_escena) as PackedScene
 	if escena == null:
@@ -184,21 +195,6 @@ func _receta_sin_comprar() -> RecetaDef:
 	return Recetario.instance.recetas.buscar_por_ingredientes(nom_ingredientes)
 
 
-# Le avisa al jugador que apretó que esa receta todavía tiene candado. Va solo a su
-# máquina porque la etiqueta de la mesa la ve únicamente quien está parado al lado.
-@rpc("authority", "reliable")
-func _avisar_receta_bloqueada(nombre_receta: String) -> void:
-	var etiqueta: Label3D = interaccion_area.label
-	if etiqueta == null:
-		return
-	_avisos_mostrados += 1
-	var este_aviso: int = _avisos_mostrados
-	etiqueta.text = "Falta comprar\n" + nombre_receta
-	await get_tree().create_timer(SEGUNDOS_DE_AVISO).timeout
-	if este_aviso == _avisos_mostrados and is_instance_valid(etiqueta):
-		etiqueta.text = _texto_de_la_etiqueta
-
-
 func _buscar_en_pasos() -> PackedScene:
 	var llave: String = _llave_de_la_mesa()
 	if llave in pasos.keys():
@@ -217,15 +213,21 @@ func _llave_de_la_mesa() -> String:
 
 func texto_de_ayuda(jugador: Player) -> String:
 	var lineas: Array[String] = []
-	if jugador.objeto_en_mano and recibe_ingredientes and ingredientes.size() < max_ingredientes:
+	if puede_recibir(jugador):
 		lineas.push_back("Presionar Q para dejar")
-	if pasos.get(_llave_de_la_mesa(), dummy_ing) != dummy_ing:
+	var bloqueada: RecetaDef = _receta_sin_comprar()
+	var manos_libres: bool = not is_instance_valid(jugador.objeto_en_mano)
+	if bloqueada == null and pasos.get(_llave_de_la_mesa(), dummy_ing) != dummy_ing:
 		lineas.push_back("Presionar E para preparar")
 	elif is_instance_valid(ingrediente_listo):
-		if not is_instance_valid(jugador.objeto_en_mano):
+		if manos_libres:
 			lineas.push_back("Presionar E para tomar")
-	elif ingredientes.size() > 0:
-		if not is_instance_valid(jugador.objeto_en_mano):
+	else:
+		# Con la receta sin comprar el cartel dice las dos cosas: qué falta en la
+		# tienda y que los ingredientes se pueden recuperar.
+		if bloqueada != null:
+			lineas.push_back("Falta comprar " + bloqueada.nombre)
+		if manos_libres and not ingredientes.is_empty():
 			lineas.push_back("Presionar E para recuperar")
 	if lineas.is_empty():
 		return "Mesa de preparación"

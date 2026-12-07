@@ -9,6 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://dkuc0soo23708" path="res://assets/ui/hud/ing_levadura.png" id="7_levadura"]
 [ext_resource type="PackedScene" uid="uid://b06gq7brfr2ov" path="res://objetos/ingredientes/amasado.tscn" id="8_pan_amasado"]
 [ext_resource type="PackedScene" uid="uid://b7edxtiyopshf" path="res://objetos/ingredientes/masa_madre.tscn" id="9_pan_masa_madre"]
+[ext_resource type="Texture2D" uid="uid://cur0wa4mswrgx" path="res://assets/ui/menus/icono_croissant.png" id="10_croissant"]
+[ext_resource type="Texture2D" uid="uid://cswk8qa4x58mi" path="res://assets/ui/menus/icono_torta.png" id="11_tarta"]
+[ext_resource type="Texture2D" uid="uid://ctoamvaegm0d5" path="res://assets/ui/hud/ing_mantequilla.png" id="12_mantequilla"]
+[ext_resource type="PackedScene" uid="uid://bvjp81ux5byj0" path="res://objetos/ingredientes/croissant.tscn" id="13_croissant"]
+[ext_resource type="PackedScene" uid="uid://pssns4ukn1jc" path="res://objetos/ingredientes/tarta-arandano.tscn" id="14_tarta"]
 
 [sub_resource type="Resource" id="Resource_oh3hi"]
 script = ExtResource("1_j85sn")
@@ -31,11 +36,34 @@ precio_venta = 25
 precio_compra = 100
 segundos_preparacion = 5.0
 
+[sub_resource type="Resource" id="Resource_croissant"]
+script = ExtResource("1_j85sn")
+id = &"croissant"
+nombre = "Croissant"
+ingredientes = Array[String](["harina", "levadura", "mantequilla"])
+icono = ExtResource("10_croissant")
+resultado = ExtResource("13_croissant")
+precio_venta = 45
+precio_compra = 200
+segundos_preparacion = 6.0
+
+[sub_resource type="Resource" id="Resource_tarta"]
+script = ExtResource("1_j85sn")
+id = &"tarta_arandano"
+nombre = "Tarta de arándanos"
+ingredientes = Array[String](["agua", "harina", "mantequilla"])
+icono = ExtResource("11_tarta")
+resultado = ExtResource("14_tarta")
+precio_venta = 70
+precio_compra = 350
+segundos_preparacion = 7.0
+
 [resource]
 script = ExtResource("4_q6kq6")
-recetas = Array[ExtResource("1_j85sn")]([SubResource("Resource_oh3hi"), SubResource("Resource_r1rmp")])
+recetas = Array[ExtResource("1_j85sn")]([SubResource("Resource_oh3hi"), SubResource("Resource_r1rmp"), SubResource("Resource_croissant"), SubResource("Resource_tarta")])
 iconos_ingredientes = Dictionary[String, Texture2D]({
 "agua": ExtResource("6_agua"),
 "harina": ExtResource("5_harina"),
-"levadura": ExtResource("7_levadura")
+"levadura": ExtResource("7_levadura"),
+"mantequilla": ExtResource("12_mantequilla")
 })

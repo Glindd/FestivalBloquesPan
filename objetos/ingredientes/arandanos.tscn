@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://be5386t456qcx"]
+
+[ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_xysty"]
+[ext_resource type="PackedScene" uid="uid://dj1g4k1fjxs53" path="res://Models/ingredientes/arandano.glb" id="2_gnmp6"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i3w8k"]
+height = 0.12
+radius = 0.1
+
+[node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_xysty")]
+
+[node name="arandano" parent="." index="0" unique_id=1228259433 instance=ExtResource("2_gnmp6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05705872, 0)
+shape = SubResource("CylinderShape3D_i3w8k")

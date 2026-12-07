@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bmng82ys0g0x7" path="res://Models/GatoV5_Bone.glb" id="3_5vjbb"]
 [ext_resource type="PackedScene" uid="uid://di6skkic6oys7" path="res://hud/hud.tscn" id="4_a86pc"]
 [ext_resource type="Resource" uid="uid://0jt1wniw86x3" path="res://ui/emotes/emotes_base.tres" id="5_emotes"]
-[ext_resource type="PackedScene" uid="uid://bcvgt0g4rgq5d" path="res://Models/ChaquetaTemporal.blend" id="5_u3vet"]
+[ext_resource type="PackedScene" uid="uid://ddj18scr5xw1d" path="res://Models/ChaquetaTemporal.glb" id="5_u3vet"]
 [ext_resource type="PackedScene" path="res://ui/emotes/rueda_emotes.tscn" id="6_rueda"]
 [ext_resource type="PackedScene" path="res://ui/emotes/burbuja_emote.tscn" id="7_burbuja"]
 [ext_resource type="PackedScene" path="res://ui/cansancio/globo_cansancio.tscn" id="12_globo_cansancio"]
@@ -15,6 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://xand64yanv2c" path="res://ui/cierre/cierre_de_dia.tscn" id="9_cierre"]
 [ext_resource type="PackedScene" path="res://ui/arbol/panel_arbol.tscn" id="11_arbol"]
 [ext_resource type="PackedScene" path="res://ui/pausa/menu_pausa.tscn" id="10_pausa"]
+[ext_resource type="AudioStream" uid="uid://cji3aat32e5rw" path="res://audio/sfx/handleSmallLeather2.ogg" id="15_sfxpasos"]
+[ext_resource type="AudioStream" uid="uid://busedyl3v56vx" path="res://audio/sfx/cloth2.ogg" id="16_sfxtela"]
+[ext_resource type="AudioStream" uid="uid://bniedcgmcw2ga" path="res://audio/sfx/412017__skymary__cat-meow-short (1).wav" id="17_sfxmaullido"]
+[ext_resource type="AudioStream" uid="uid://dpaltvk2lms1q" path="res://audio/sfx/chop.ogg" id="18_sfxtrabajo"]
+[ext_resource type="AudioStream" uid="uid://da7xg42y5ta6g" path="res://audio/sfx/Ropa.wav" id="19_sfxropa"]
+[ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
+[ext_resource type="PackedScene" path="res://ui/cutscene/cutscene.tscn" id="21_cutscene"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(2.176, 0.17325294, 4.199)
@@ -23,7 +30,7 @@ size = Vector3(2.176, 0.17325294, 4.199)
 size = Vector3(2.1755986, 2.6276693, 4.1993713)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0jhi"]
-size = Vector3(1.1, 1.5, 1.5)
+size = Vector3(1.45, 1.8, 1.8)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_nxguc"]
 properties/0/path = NodePath("SpringArm3D:rotation")
@@ -181,8 +188,13 @@ bones/28/rotation = Quaternion(0.565182, 0.58557755, -0.548993, 0.1904603)
 [node name="Label3D" type="Label3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 877950971) index="0" unique_id=282183671]
 transform = Transform3D(2.7599998, 0, -1.4210855e-14, 0, 2.7599998, 0, 1.4210855e-14, 0, 2.7599998, 3.8063977, 2.936767, 0.117203265)
 visible = false
+texture_filter = 4
+modulate = Color(1, 0.972549, 0.9254902, 1)
+outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
 billboard = 2
 text = "miau"
+font = ExtResource("20_fuente")
+outline_size = 9
 
 [node name="Capa" type="Node3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 877950971) index="1" unique_id=1954437118]
 transform = Transform3D(-4.3711392e-08, 0, -1, 0, 1, 0, 1, 0, -4.3711392e-08, 1.1474845, 3.3067675, 0.0006908691)
@@ -217,10 +229,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
 
 [node name="VeloDelRumbo" parent="InGameUI" instance=ExtResource("13_velo")]
 
-[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "pausa", "arbol", "velo") instance=ExtResource("4_a86pc")]
+[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "cutscene", "pausa", "arbol", "velo") instance=ExtResource("4_a86pc")]
 jugador = NodePath("../..")
 tienda = NodePath("../Tienda")
 cierre = NodePath("../CierreDeDia")
+cutscene = NodePath("../Cutscene")
 pausa = NodePath("../MenuPausa")
 arbol = NodePath("../PanelArbol")
 velo = NodePath("../VeloDelRumbo")
@@ -232,6 +245,49 @@ jugador = NodePath("../..")
 
 [node name="CierreDeDia" parent="InGameUI" unique_id=843419722 instance=ExtResource("9_cierre")]
 
+[node name="Cutscene" parent="InGameUI" instance=ExtResource("21_cutscene")]
+
 [editable path="GatoV5_Bone"]
 
 [node name="PanelArbol" parent="InGameUI" instance=ExtResource("11_arbol")]
+
+[node name="SfxPasos" type="AudioStreamPlayer3D" parent="." unique_id=814526546]
+stream = ExtResource("15_sfxpasos")
+volume_db = -4.0
+pitch_scale = 1.3
+max_distance = 30.0
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="SfxSalto" type="AudioStreamPlayer3D" parent="." unique_id=8320174]
+stream = ExtResource("16_sfxtela")
+pitch_scale = 1.4
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxSubirGato" type="AudioStreamPlayer3D" parent="." unique_id=1967601623]
+stream = ExtResource("16_sfxtela")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxBajarGato" type="AudioStreamPlayer3D" parent="." unique_id=1521387847]
+stream = ExtResource("16_sfxtela")
+pitch_scale = 0.6
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxMaullido" type="AudioStreamPlayer3D" parent="." unique_id=720095538]
+stream = ExtResource("17_sfxmaullido")
+volume_db = -10.0
+max_distance = 35.0
+bus = &"SFX"
+
+[node name="SfxTrabajo" type="AudioStreamPlayer3D" parent="." unique_id=1487196568]
+stream = ExtResource("18_sfxtrabajo")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxCuero" type="AudioStreamPlayer3D" parent="." unique_id=76322765]
+stream = ExtResource("19_sfxropa")
+volume_db = -18.0
+bus = &"SFX"
