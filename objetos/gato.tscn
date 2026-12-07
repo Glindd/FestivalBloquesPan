@@ -14,7 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://busedyl3v56vx" path="res://audio/sfx/cloth2.ogg" id="12_quath"]
 [ext_resource type="AudioStream" uid="uid://bniedcgmcw2ga" path="res://audio/sfx/412017__skymary__cat-meow-short (1).wav" id="13_8kx2e"]
 [ext_resource type="AudioStream" uid="uid://dpaltvk2lms1q" path="res://audio/sfx/chop.ogg" id="14_715yf"]
-[ext_resource type="AudioStream" uid="uid://bxdxmbmxd4bvf" path="res://audio/sfx/clothBelt2.ogg" id="15_gkk5v"]
+[ext_resource type="AudioStream" uid="uid://da7xg42y5ta6g" path="res://audio/sfx/Ropa.wav" id="15_gkk5v"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(2.176, 0.17325294, 4.199)
@@ -240,6 +240,7 @@ jugador = NodePath("../..")
 
 [node name="SfxPasos" type="AudioStreamPlayer3D" parent="." unique_id=814526546]
 stream = ExtResource("11_quath")
+volume_db = -4.0
 pitch_scale = 1.3
 max_distance = 30.0
 max_polyphony = 4
@@ -275,6 +276,7 @@ bus = &"SFX"
 
 [node name="SfxCuero" type="AudioStreamPlayer3D" parent="." unique_id=76322765]
 stream = ExtResource("15_gkk5v")
-volume_db = -4.0
+volume_db = -18.0
+bus = &"SFX"
 
 [editable path="GatoV5_Bone"]

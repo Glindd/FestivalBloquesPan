@@ -46,6 +46,9 @@ var _tiempo_en_aire: float = 0.0
 var _pos_anterior: Vector3 = Vector3.ZERO
 var _estaba_arriba: bool = false
 var _cooldown_cuero: float = 0.0
+var esta_caminando: bool = false
+
+
 
 @onready var label_3d: Label3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Label3D
 
@@ -233,7 +236,7 @@ func _physics_process(delta: float) -> void:
 			comportamiento_arriba(delta)	
 		Posicion.ABAJO_D:
 			comportamiento_abajo(delta)	
-	_actualizar_sonido_cuero(delta)
+
 	var vel_horizontal: float = 0.0
 	var en_suelo_efectivo: bool = false
 
@@ -251,6 +254,21 @@ func _physics_process(delta: float) -> void:
 		en_suelo_efectivo = absf(desplazamiento.y / dt) < 0.35
 
 	_pos_anterior = global_position
+
+	esta_caminando = (posicion_actual == Posicion.LIBRE or posicion_actual == Posicion.ABAJO_D) \
+		and vel_horizontal > 0.15 and en_suelo_efectivo and not is_emoteando
+
+	if esta_caminando:
+		_cooldown_paso -= delta
+		if _cooldown_paso <= 0.0:
+			var corriendo: bool = vel_horizontal >= 2.4
+			$SfxPasos.pitch_scale = randf_range(1.15, 1.45)
+			$SfxPasos.play()
+			_cooldown_paso = 0.36 if corriendo else 0.70
+	else:
+		_cooldown_paso = 0.0
+
+	_actualizar_sonido_cuero(delta)
 
 	var esta_caminando: bool = (posicion_actual == Posicion.LIBRE or posicion_actual == Posicion.ABAJO_D) \
 		and vel_horizontal > 0.15 and en_suelo_efectivo and not is_emoteando
@@ -270,21 +288,22 @@ func _actualizar_sonido_cuero(delta: float) -> void:
 	if sfx_cuero == null:
 		return
 
-	if posicion_actual == Posicion.ARRIBA_DE:
-		if not _estaba_arriba:
-			_estaba_arriba = true
-			sfx_cuero.pitch_scale = randf_range(0.95, 1.08)
+	var caminando_arriba: bool = (
+		posicion_actual == Posicion.ARRIBA_DE
+		and is_instance_valid(gato_base)
+		and gato_base.esta_caminando
+	)
+
+	if caminando_arriba:
+		_cooldown_cuero -= delta
+		if _cooldown_cuero <= 0.0 and not sfx_cuero.playing:
+			sfx_cuero.pitch_scale = randf_range(0.76, 0.98)
 			sfx_cuero.play()
 			_cooldown_cuero = randf_range(1.6, 2.3)
-		else:
-			_cooldown_cuero -= delta
-			if _cooldown_cuero <= 0.0:
-				sfx_cuero.pitch_scale = randf_range(0.90, 1.12)
-				sfx_cuero.play()
-				_cooldown_cuero = randf_range(1.8, 2.6)
 	else:
-		_estaba_arriba = false
 		_cooldown_cuero = 0.0
+		if sfx_cuero.playing:
+			sfx_cuero.stop()
 
 func comportamiento_normal(delta: float) -> void:
 	camera_3d.fov = lerpf(camera_3d.fov,fov_base,0.05)

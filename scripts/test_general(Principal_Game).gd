@@ -7,6 +7,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	AudioManager.play_music(AudioManager.music_game)
 	player_spawner.spawn_function = _spawn_player
 	if not multiplayer.is_server():
 		return

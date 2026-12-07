@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dthx1em20r6f" path="res://ui/pedidos/globo_pedido.tscn" id="3_globo"]
 [ext_resource type="AudioStream" uid="uid://dq12tbyeumhpd" path="res://audio/sfx/331676__nicola_ariutti__brass_bell_01_take7.wav" id="5_2h587"]
 [ext_resource type="AudioStream" uid="uid://d0u1omrvhr2mm" path="res://audio/sfx/335519__newagesoup__writing-short-9.wav" id="6_2h587"]
+[ext_resource type="AudioStream" uid="uid://d1tp41mdteeu1" path="res://audio/sfx/Wow.wav" id="7_dgm7g"]
 [ext_resource type="AudioStream" uid="uid://d2ivks00wmx18" path="res://audio/sfx/Gruñido.wav" id="7_onrle"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="9_fuente"]
 
@@ -66,11 +67,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 
 [node name="SfxClienteLlega" type="AudioStreamPlayer3D" parent="." unique_id=29912998]
 stream = ExtResource("5_2h587")
+volume_db = -8.0
+max_distance = 30.0
 
 [node name="SfxPedidoRevelado" type="AudioStreamPlayer3D" parent="." unique_id=168906709]
 stream = ExtResource("6_2h587")
 
 [node name="SfxClienteFeliz" type="AudioStreamPlayer3D" parent="." unique_id=380396927]
+stream = ExtResource("7_dgm7g")
 
 [node name="SfxClienteEnojado" type="AudioStreamPlayer3D" parent="." unique_id=821885680]
 stream = ExtResource("7_onrle")
