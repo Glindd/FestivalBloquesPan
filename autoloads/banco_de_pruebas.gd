@@ -138,7 +138,7 @@ func _llenar_los_mostradores() -> int:
 			var receta: StringName = _receta_para_pedir()
 			if receta == &"":
 				break
-			puesto.configurar_pedido_rpc.rpc(true, String(receta))
+			puesto.configurar_pedido_rpc.rpc(true, String(receta), false, puesto.cara_al_azar())
 			puesto.revelar_pedido_rpc.rpc()
 			listos += 1
 		elif not puesto.pedido_revelado:

@@ -30,7 +30,7 @@ func _spawnear_cliente() -> void:
 		var receta_elegida = Recetario.instance.desbloqueadas().pick_random()
 		var puesto_elegido: PuestoCliente = puestos_libres.pick_random()
 		
-		puesto_elegido.configurar_pedido_rpc.rpc(true, receta_elegida)
+		puesto_elegido.configurar_pedido_rpc.rpc(true, receta_elegida, false, puesto_elegido.cara_al_azar())
 		print("Servidor: NPC apareció en ", puesto_elegido.name)
 	
 	_iniciar_proximo_cliente()

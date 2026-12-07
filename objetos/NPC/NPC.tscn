@@ -4,6 +4,36 @@
 [ext_resource type="Script" uid="uid://kipgdvofwfov" path="res://objetos/NPC/interaccionRecepcion.gd" id="2_bjo4k"]
 [ext_resource type="PackedScene" uid="uid://dthx1em20r6f" path="res://ui/pedidos/globo_pedido.tscn" id="3_globo"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="9_fuente"]
+[ext_resource type="AudioStream" uid="uid://dq12tbyeumhpd" path="res://audio/sfx/331676__nicola_ariutti__brass_bell_01_take7.wav" id="4_sfxcampana"]
+[ext_resource type="AudioStream" uid="uid://d0u1omrvhr2mm" path="res://audio/sfx/335519__newagesoup__writing-short-9.wav" id="5_sfxpedido"]
+[ext_resource type="AudioStream" uid="uid://d1tp41mdteeu1" path="res://audio/sfx/Wow.wav" id="6_sfxfeliz"]
+[ext_resource type="AudioStream" uid="uid://d2ivks00wmx18" path="res://audio/sfx/Gruñido.wav" id="7_sfxenojado"]
+[ext_resource type="Texture2D" uid="uid://27mt8mq0lklj" path="res://Texturas/clientes/cliente_01.png" id="11_cara01"]
+[ext_resource type="Texture2D" uid="uid://cijg6elc6pgm5" path="res://Texturas/clientes/cliente_02.png" id="12_cara02"]
+[ext_resource type="Texture2D" uid="uid://btya4cjlwbg2v" path="res://Texturas/clientes/cliente_03.png" id="13_cara03"]
+[ext_resource type="Texture2D" uid="uid://dkrcq8oqf482k" path="res://Texturas/clientes/cliente_04.png" id="14_cara04"]
+[ext_resource type="Texture2D" uid="uid://bq78gdaqblddq" path="res://Texturas/clientes/cliente_05.png" id="15_cara05"]
+[ext_resource type="Texture2D" uid="uid://dlpqopy13rbx4" path="res://Texturas/clientes/cliente_06.png" id="16_cara06"]
+[ext_resource type="Texture2D" uid="uid://bo0ahdrfok54s" path="res://Texturas/clientes/cliente_07.png" id="17_cara07"]
+[ext_resource type="Texture2D" uid="uid://c1sfdwrikffb6" path="res://Texturas/clientes/cliente_08.png" id="18_cara08"]
+[ext_resource type="Texture2D" uid="uid://b2pg61yjgqsnw" path="res://Texturas/clientes/cliente_09.png" id="19_cara09"]
+[ext_resource type="Texture2D" uid="uid://bbnucryh4f6ld" path="res://Texturas/clientes/cliente_10.png" id="20_cara10"]
+[ext_resource type="Texture2D" uid="uid://c36qyoqy3jsh1" path="res://Texturas/clientes/cliente_11.png" id="21_cara11"]
+[ext_resource type="Texture2D" uid="uid://d0l4jsocnydsf" path="res://Texturas/clientes/cliente_12.png" id="22_cara12"]
+[ext_resource type="Texture2D" uid="uid://7d73qdmsm6g0" path="res://Texturas/clientes/cliente_13.png" id="23_cara13"]
+[ext_resource type="Texture2D" uid="uid://b4cnuljegk782" path="res://Texturas/clientes/cliente_14.png" id="24_cara14"]
+[ext_resource type="Texture2D" uid="uid://b1cdv3d1sqdag" path="res://Texturas/clientes/cliente_15.png" id="25_cara15"]
+[ext_resource type="Texture2D" uid="uid://b3qtd7yxexqe4" path="res://Texturas/clientes/cliente_16.png" id="26_cara16"]
+[ext_resource type="Texture2D" uid="uid://dsc82umitqcwd" path="res://Texturas/clientes/cliente_17.png" id="27_cara17"]
+[ext_resource type="Texture2D" uid="uid://ox22a1c83c4i" path="res://Texturas/clientes/cliente_18.png" id="28_cara18"]
+[ext_resource type="Texture2D" uid="uid://c68g74yddsk0l" path="res://Texturas/clientes/cliente_19.png" id="29_cara19"]
+[ext_resource type="Texture2D" uid="uid://crm1k4xfn51uv" path="res://Texturas/clientes/cliente_20.png" id="30_cara20"]
+[ext_resource type="Texture2D" uid="uid://b327g54e212of" path="res://Texturas/clientes/cliente_21.png" id="31_cara21"]
+[ext_resource type="Texture2D" uid="uid://rx7pdmdkuc31" path="res://Texturas/clientes/cliente_22.png" id="32_cara22"]
+[ext_resource type="Texture2D" uid="uid://dj7yqd3oy0um2" path="res://Texturas/clientes/cliente_23.png" id="33_cara23"]
+[ext_resource type="Texture2D" uid="uid://w28csodgn1ku" path="res://Texturas/clientes/cliente_24.png" id="34_cara24"]
+[ext_resource type="Texture2D" uid="uid://qst4fu0w3rxr" path="res://Texturas/clientes/cliente_25.png" id="35_cara25"]
+[ext_resource type="Texture2D" uid="uid://nxnb4tfa5tj0" path="res://Texturas/clientes/cliente_26.png" id="36_cara26"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s2vrj"]
 size = Vector3(1, 1.8686523, 1.6444092)
@@ -22,10 +52,11 @@ albedo_color = Color(1, 0.12156863, 0.2, 1)
 
 [node name="Npc" type="Node3D" unique_id=870382099]
 script = ExtResource("1_3as64")
+caras = Array[Texture2D]([ExtResource("11_cara01"), ExtResource("12_cara02"), ExtResource("13_cara03"), ExtResource("14_cara04"), ExtResource("15_cara05"), ExtResource("16_cara06"), ExtResource("17_cara07"), ExtResource("18_cara08"), ExtResource("19_cara09"), ExtResource("20_cara10"), ExtResource("21_cara11"), ExtResource("22_cara12"), ExtResource("23_cara13"), ExtResource("24_cara14"), ExtResource("25_cara15"), ExtResource("26_cara16"), ExtResource("27_cara17"), ExtResource("28_cara18"), ExtResource("29_cara19"), ExtResource("30_cara20"), ExtResource("31_cara21"), ExtResource("32_cara22"), ExtResource("33_cara23"), ExtResource("34_cara24"), ExtResource("35_cara25"), ExtResource("36_cara26")])
 
 [node name="Interaccion_area" type="Area3D" parent="." unique_id=681790193 node_paths=PackedStringArray("meshInstance", "label", "Objeto_Interactuable")]
 script = ExtResource("2_bjo4k")
-meshInstance = NodePath("../modelo/MeshInstance3D")
+meshInstance = NodePath("../modelo/Figura/MeshInstance3D")
 label = NodePath("Label3D")
 Objeto_Interactuable = NodePath("..")
 metadata/_custom_type_script = "uid://c01d6h4imayju"
@@ -47,16 +78,39 @@ outline_size = 18
 
 [node name="modelo" type="Node3D" parent="." unique_id=887362425]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="modelo" unique_id=1325654394]
+[node name="Figura" type="Node3D" parent="modelo" unique_id=1092447631]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="modelo/Figura" unique_id=1325654394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11352539, 0)
 material_override = SubResource("StandardMaterial3D_yf5fn")
 mesh = SubResource("CapsuleMesh_g4v7s")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="modelo" unique_id=475158939]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="modelo/Figura" unique_id=475158939]
 transform = Transform3D(0.18035, 0, 0, 0, 0.16446093, 0, 0, 0, 0.2804947, 0, 0.37160277, 0.41908425)
 material_override = SubResource("StandardMaterial3D_57qmd")
 mesh = SubResource("PrismMesh_g4v7s")
 
+[node name="Foto" type="Sprite3D" parent="modelo" unique_id=1786005342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11352539, 0)
+visible = false
+billboard = 2
+texture_filter = 4
+alpha_cut = 1
+
 [node name="GloboPedido" parent="." instance=ExtResource("3_globo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+
+[node name="SfxClienteLlega" type="AudioStreamPlayer3D" parent="." unique_id=29912998]
+stream = ExtResource("4_sfxcampana")
+volume_db = -8.0
+max_distance = 30.0
+
+[node name="SfxPedidoRevelado" type="AudioStreamPlayer3D" parent="." unique_id=168906709]
+stream = ExtResource("5_sfxpedido")
+
+[node name="SfxClienteFeliz" type="AudioStreamPlayer3D" parent="." unique_id=380396927]
+stream = ExtResource("6_sfxfeliz")
+
+[node name="SfxClienteEnojado" type="AudioStreamPlayer3D" parent="." unique_id=821885680]
+stream = ExtResource("7_sfxenojado")
