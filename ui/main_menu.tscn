@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://buxla4a3c3k2"]
+[gd_scene load_steps=28 format=3 uid="uid://buxla4a3c3k2"]
 
 [ext_resource type="Theme" uid="uid://c1h8f62iw8uqo" path="res://ui/Theme/panacats_theme.tres" id="1_tema"]
 [ext_resource type="Script" uid="uid://cnbk17iq1x68f" path="res://ui/main_menu.gd" id="2_p6ygj"]
@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://cim7od87jqfmh" path="res://assets/ui/hud/flecha_abajo.png" id="12_abajo"]
 [ext_resource type="Texture2D" uid="uid://dri0a4ew2ry07" path="res://assets/ui/hud/tecla_espacio.png" id="13_espacio"]
 [ext_resource type="PackedScene" path="res://ui/puntero_foco.tscn" id="14_puntero"]
+[ext_resource type="Texture2D" uid="uid://bbnpem1lhw3qp" path="res://assets/ui/menus/boton_largo_opciones.png" id="15_opciones"]
+[ext_resource type="PackedScene" path="res://ui/ajustes/menu_ajustes.tscn" id="16_ajustes"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
 bg_color = Color(0, 0, 0, 0)
@@ -164,6 +166,41 @@ texture_margin_top = 18.0
 texture_margin_right = 18.0
 texture_margin_bottom = 24.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opciones_normal"]
+content_margin_left = 116.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("15_opciones")
+texture_margin_left = 94.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opciones_realce"]
+content_margin_left = 116.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("15_opciones")
+modulate_color = Color(1.3, 1.17, 1.06, 1)
+texture_margin_left = 94.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opciones_presionado"]
+content_margin_left = 116.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("15_opciones")
+modulate_color = Color(0.86, 0.81, 0.78, 1)
+texture_margin_left = 94.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 24.0
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -262,6 +299,16 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_pan_realce")
 theme_override_styles/normal = SubResource("StyleBoxTexture_pan_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pan_presionado")
 text = "Unirse a una partida"
+alignment = 0
+
+[node name="Ajustes" type="Button" parent="Columna/Botones"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_opciones_realce")
+theme_override_styles/normal = SubResource("StyleBoxTexture_opciones_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_opciones_presionado")
+text = "Ajustes"
 alignment = 0
 
 [node name="Credits" type="Button" parent="Columna/Botones"]
@@ -369,3 +416,7 @@ horizontal_alignment = 1
 
 [node name="Puntero" parent="." instance=ExtResource("14_puntero")]
 layout_mode = 0
+
+[node name="MenuAjustes" parent="." instance=ExtResource("16_ajustes")]
+unique_name_in_owner = true
+layout_mode = 1
