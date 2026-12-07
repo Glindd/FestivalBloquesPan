@@ -33,8 +33,22 @@ var _initial_window_scale_aspect: Window.ContentScaleAspect
 
 @onready var player_id: Label = %PlayerId
 
+## La flecha del mouse dibujada a mano, para que el puntero no desentone con el resto.
+## La punta del dibujo cae en su esquina de arriba a la izquierda, así que el punto que
+## manda es el (0, 0): es el que apunta a lo que el jugador cree que está apuntando, y en
+## la cocina es además el que elige el ingrediente que se va a tomar.
+const CURSOR: Texture2D = preload("res://assets/ui/cursor/cursor_flecha.png")
+const PUNTA_DEL_CURSOR: Vector2 = Vector2.ZERO
+
 func _enter_tree() -> void:
 	instance = self
+
+
+# El puntero propio queda tomado por el sistema de entrada mientras el juego corre. Al
+# cerrar se devuelve la flecha del sistema, porque si no la ventana se va reclamando una
+# textura que ya no tiene quién la suelte.
+func _exit_tree() -> void:
+	Input.set_custom_mouse_cursor(null, Input.CURSOR_ARROW)
 
 func _ready() -> void:
 	_initial_window_scale_mode = get_window().content_scale_mode
@@ -43,6 +57,7 @@ func _ready() -> void:
 	get_window().size_changed.connect(_handle_size_changed)
 	_update_window_scale()
 	get_tree().node_added.connect(_handle_node_added)
+	Input.set_custom_mouse_cursor(CURSOR, Input.CURSOR_ARROW, PUNTA_DEL_CURSOR)
 	
 	if not OS.is_debug_build():
 		multiplayer_test = false
