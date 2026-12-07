@@ -7,6 +7,7 @@
 size = Vector3(0.7, 0.1, 0.6)
 
 [node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_7kt3a")]
+nombre_ingrediente = "croissant_crudo"
 
 [node name="croissant-crudo" parent="." index="0" unique_id=675727127 instance=ExtResource("2_oj2nv")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)

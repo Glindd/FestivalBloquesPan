@@ -9,6 +9,9 @@ extends ObjetoInteractuable
 			if interaccion_area:
 				interaccion_area.activar_interaccion(ocupado)
 var receta_actual: String = ""
+## En qué lugar de la lista de fotos está la que lleva puesta el cliente que espera
+## ahora, o -1 si el puesto está vacío o el cliente llegó con la figura de siempre.
+var cara_actual: int = -1
 
 @onready var globo: GloboPedido = $GloboPedido
 var pedido_revelado: bool = false
@@ -77,12 +80,31 @@ func _process(delta: float) -> void:
 	configurar_pedido_rpc.rpc(false, "")
 
 
-## Saca una foto al azar de la lista. La llama el servidor justo antes de mandar al
-## cliente, porque el número viaja con el aviso y así todas las máquinas pintan la misma.
-func cara_al_azar() -> int:
+## Saca una foto al azar de la lista, salteando las que le pasen como ya puestas. La
+## llama el servidor justo antes de mandar al cliente, porque el número viaja con el
+## aviso y así todas las máquinas pintan la misma.
+func cara_al_azar(ya_puestas: Array[int] = []) -> int:
 	if caras.is_empty():
 		return -1
-	return randi() % caras.size()
+	var libres: Array[int] = []
+	for indice: int in caras.size():
+		if not indice in ya_puestas:
+			libres.push_back(indice)
+	# Con más clientes a la vez que fotos en la lista alguna se repite igual, que es
+	# mejor que dejar al que llega sin cara.
+	if libres.is_empty():
+		return randi() % caras.size()
+	return libres.pick_random()
+
+
+## Las fotos que están ahora mismo esperando en el mostrador, para que el que llega no
+## repita ninguna.
+static func caras_en_uso(puestos: Array[PuestoCliente]) -> Array[int]:
+	var usadas: Array[int] = []
+	for puesto: PuestoCliente in puestos:
+		if puesto.ocupado and puesto.cara_actual >= 0:
+			usadas.push_back(puesto.cara_actual)
+	return usadas
 
 
 # El parámetro atendido distingue al cliente que se va contento con su pan del que se
@@ -92,6 +114,7 @@ func configurar_pedido_rpc(estado: bool, receta: String = "", atendido: bool = f
 	var estaba_ocupado: bool = ocupado
 	receta_actual = receta
 	pedido_revelado = false
+	cara_actual = -1
 	if estado:
 		_ponerse_la_cara(cara)
 	ocupado = estado
@@ -113,6 +136,7 @@ func configurar_pedido_rpc(estado: bool, receta: String = "", atendido: bool = f
 # ese número, se queda con la figura de siempre.
 func _ponerse_la_cara(indice: int) -> void:
 	var textura: Texture2D = caras[indice] if indice >= 0 and indice < caras.size() else null
+	cara_actual = indice if textura != null else -1
 	foto.texture = textura
 	foto.visible = textura != null
 	figura.visible = textura == null
@@ -120,6 +144,12 @@ func _ponerse_la_cara(indice: int) -> void:
 		return
 	# La foto se escala al alto de un cliente, venga del tamaño que venga.
 	foto.pixel_size = ALTO_DEL_CLIENTE / float(maxi(textura.get_height(), 1))
+
+
+# Sin cliente esperando el mostrador no hace nada con la tecla, así que queda para
+# el gato y se pueden dejar cosas en el suelo ahí mismo.
+func usa_e(_jugador: Player) -> bool:
+	return ocupado
 
 
 func texto_de_ayuda(_jugador: Player) -> String:

@@ -11,6 +11,9 @@ extends Control
 ## El panel que resume la jornada cuando se acaba el día. También vive fuera del HUD
 ## porque tapa la pantalla entera.
 @export var cierre: CierreDeDia
+## El cuento que cierra la historia al pasar el último día. Vive fuera del HUD por lo
+## mismo que los demás paneles: tapa la pantalla entera.
+@export var cutscene: Cutscene
 ## El menú de pausa, que también tapa la pantalla entera y vive fuera del HUD.
 @export var pausa: MenuPausa
 ## El árbol de mejoras, que tapa la pantalla igual que la tienda.
@@ -26,6 +29,12 @@ extends Control
 
 # Para que la moneda suene solo cuando el dinero sube, no cada vez que se refresca.
 var _dinero_anterior: int = -1
+
+# En qué día quedó la panadería al abrirse la pantalla de cierre, y cómo terminó ese
+# día. Se guardan porque los botones del panel llegan después, cuando el jugador decide
+# qué hacer, y para entonces la jornada ya puede estar en otra cosa.
+var _dia_del_cierre: int = 0
+var _desenlace_del_cierre: Jornada.Desenlace = Jornada.Desenlace.SIGUE
 
 func _ready() -> void:
 	if GameManager.instance:
@@ -125,7 +134,11 @@ func _preparar_jornada() -> void:
 	if cierre == null:
 		return
 	Jornada.instance.dia_terminado.connect(_al_terminar_el_dia)
+	Jornada.instance.dia_empezado.connect(_al_empezar_el_dia)
+	Jornada.instance.listos_cambiados.connect(_al_cambiar_los_listos)
 	cierre.continuado.connect(_al_empezar_otro_dia)
+	cierre.reiniciado.connect(_al_empezar_de_nuevo)
+	cierre.salido.connect(_al_volver_al_menu)
 
 func _al_cambiar_el_avance(monedas: int, meta: int) -> void:
 	if meta <= 0:
@@ -135,16 +148,64 @@ func _al_cambiar_el_avance(monedas: int, meta: int) -> void:
 
 # El HUD se esconde igual que con la tienda, porque el panel de cierre tapa todo.
 func _al_terminar_el_dia(numero_de_dia: int, monedas: int, clientes: int, panes: int, perdidos: int, meta: int) -> void:
-	AudioManager.play_ui(AudioManager.sfx_win)
-	cierre.mostrar(numero_de_dia, monedas, clientes, panes, perdidos, meta)
+	_dia_del_cierre = numero_de_dia
+	_desenlace_del_cierre = Jornada.instance.desenlace(numero_de_dia, monedas)
+	var perdio: bool = _desenlace_del_cierre == Jornada.Desenlace.DERROTA
+	AudioManager.play_ui(AudioManager.sfx_lose if perdio else AudioManager.sfx_win)
 	_cambiar_marca_de_interfaz(true)
 	hud.hide()
+	# Pasado el último día de la historia primero se cuenta el final y después se muestran
+	# los números, que es el orden en que el jugador los quiere.
+	if _desenlace_del_cierre == Jornada.Desenlace.VICTORIA and cutscene:
+		cutscene.reproducir(Cutscene.CIERRE, Cutscene.TITULO_CIERRE, null, true)
+		await cutscene.terminada
+	cierre.mostrar(numero_de_dia, monedas, clientes, panes, perdidos, meta, _desenlace_del_cierre)
 
+# Apretar seguir solo avisa que este jugador ya está. El resumen se cierra cuando la
+# jornada arranca el día, que es cuando apretaron todos.
 func _al_empezar_otro_dia() -> void:
+	if Jornada.instance:
+		Jornada.instance.pedir_siguiente_dia()
+
+
+# El día arranca en todas las máquinas a la vez, así que el resumen se cierra en todas
+# aunque el botón lo haya apretado otro jugador.
+func _al_empezar_el_dia(_numero_de_dia: int) -> void:
+	if not cierre.visible:
+		return
+	cierre.cerrar()
+	_cambiar_marca_de_interfaz(false)
+	hud.visible = is_multiplayer_authority()
+
+
+func _al_cambiar_los_listos(listos: int, total: int) -> void:
+	cierre.mostrar_listos(listos, total)
+
+
+# La corrida termina acá, así que se anota antes de volver a empezar.
+func _al_empezar_de_nuevo() -> void:
+	_anotar_la_corrida()
 	_cambiar_marca_de_interfaz(false)
 	hud.visible = is_multiplayer_authority()
 	if Jornada.instance:
-		Jornada.instance.pedir_siguiente_dia()
+		Jornada.instance.pedir_reinicio()
+
+
+func _al_volver_al_menu() -> void:
+	_anotar_la_corrida()
+	if Lobby.instance:
+		Lobby.instance.go_to_menu()
+
+
+# El día en que se pierde no cuenta, porque no se alcanzó a cerrar con la meta cumplida.
+# La plata que queda en la caja es la que desempata entre dos corridas que llegaron al
+# mismo día.
+func _anotar_la_corrida() -> void:
+	var dias: int = _dia_del_cierre
+	if _desenlace_del_cierre == Jornada.Desenlace.DERROTA:
+		dias -= 1
+	var monedas: int = GameManager.instance.dinero_recaudado if GameManager.instance else 0
+	Puntajes.anotar(dias, monedas)
 
 func _cambiar_marca_de_interfaz(abierta: bool) -> void:
 	if jugador and jugador.input_synchronizer:

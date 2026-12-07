@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://b3hl4x1udfc6l" path="res://audio/music/partida_intro.mp3" id="4_musintro"]
 [ext_resource type="AudioStream" uid="uid://cqe810nsba6un" path="res://audio/music/partida_loop.mp3" id="5_musloop"]
 [ext_resource type="AudioStream" uid="uid://bggh203j3inhq" path="res://audio/music/partida_final.mp3" id="6_musfinal"]
+[ext_resource type="AudioStream" uid="uid://cgdclgutfbnek" path="res://audio/music/cutscene_intro.mp3" id="7_muscut"]
 [ext_resource type="AudioStream" uid="uid://b0a0ax5qje3bo" path="res://audio/ui/click_001.ogg" id="2_mhfhn"]
 [ext_resource type="AudioStream" uid="uid://berev7pfe6mnw" path="res://audio/ui/confirmation_003.ogg" id="3_i1k7u"]
 [ext_resource type="AudioStream" uid="uid://bmw7dod831ch3" path="res://audio/ui/drop_003.ogg" id="4_8j4p3"]
@@ -40,6 +41,7 @@ music_lobby = ExtResource("3_muslobby")
 music_game_intro = ExtResource("4_musintro")
 music_game_loop = ExtResource("5_musloop")
 music_game_final = ExtResource("6_musfinal")
+music_cutscene_intro = ExtResource("7_muscut")
 sfx_hover = ExtResource("2_mhfhn")
 sfx_click = ExtResource("3_i1k7u")
 sfx_back = ExtResource("4_8j4p3")

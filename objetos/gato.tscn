@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://dpaltvk2lms1q" path="res://audio/sfx/chop.ogg" id="18_sfxtrabajo"]
 [ext_resource type="AudioStream" uid="uid://da7xg42y5ta6g" path="res://audio/sfx/Ropa.wav" id="19_sfxropa"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
+[ext_resource type="PackedScene" path="res://ui/cutscene/cutscene.tscn" id="21_cutscene"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(2.176, 0.17325294, 4.199)
@@ -29,7 +30,7 @@ size = Vector3(2.176, 0.17325294, 4.199)
 size = Vector3(2.1755986, 2.6276693, 4.1993713)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0jhi"]
-size = Vector3(1.1, 1.5, 1.5)
+size = Vector3(1.45, 1.8, 1.8)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_nxguc"]
 properties/0/path = NodePath("SpringArm3D:rotation")
@@ -228,10 +229,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
 
 [node name="VeloDelRumbo" parent="InGameUI" instance=ExtResource("13_velo")]
 
-[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "pausa", "arbol", "velo") instance=ExtResource("4_a86pc")]
+[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "cutscene", "pausa", "arbol", "velo") instance=ExtResource("4_a86pc")]
 jugador = NodePath("../..")
 tienda = NodePath("../Tienda")
 cierre = NodePath("../CierreDeDia")
+cutscene = NodePath("../Cutscene")
 pausa = NodePath("../MenuPausa")
 arbol = NodePath("../PanelArbol")
 velo = NodePath("../VeloDelRumbo")
@@ -242,6 +244,8 @@ jugador = NodePath("../..")
 [node name="Tienda" parent="InGameUI" unique_id=1882827025 instance=ExtResource("8_tienda")]
 
 [node name="CierreDeDia" parent="InGameUI" unique_id=843419722 instance=ExtResource("9_cierre")]
+
+[node name="Cutscene" parent="InGameUI" instance=ExtResource("21_cutscene")]
 
 [editable path="GatoV5_Bone"]
 

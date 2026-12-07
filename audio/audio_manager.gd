@@ -31,6 +31,7 @@ const VOLUMEN_APAGADO_DB: float = -60.0
 @export var music_game_intro: AudioStream
 @export var music_game_loop: AudioStream
 @export var music_game_final: AudioStream
+@export var music_cutscene_intro: AudioStream
 
 @export_group("Efectos UI y Lobby")
 @export var sfx_hover: AudioStream

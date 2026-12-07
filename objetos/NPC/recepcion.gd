@@ -30,7 +30,10 @@ func _spawnear_cliente() -> void:
 		var receta_elegida = Recetario.instance.desbloqueadas().pick_random()
 		var puesto_elegido: PuestoCliente = puestos_libres.pick_random()
 		
-		puesto_elegido.configurar_pedido_rpc.rpc(true, receta_elegida, false, puesto_elegido.cara_al_azar())
+		# La foto sale de las que no estén ya esperando en otro mostrador, porque dos
+		# clientes iguales a la vez se ven como la misma persona repetida.
+		var cara: int = puesto_elegido.cara_al_azar(PuestoCliente.caras_en_uso(puestos_clientes))
+		puesto_elegido.configurar_pedido_rpc.rpc(true, receta_elegida, false, cara)
 		print("Servidor: NPC apareció en ", puesto_elegido.name)
 	
 	_iniciar_proximo_cliente()

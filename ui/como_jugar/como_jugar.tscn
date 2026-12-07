@@ -1,0 +1,230 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/como_jugar/como_jugar.gd" id="1_como"]
+[ext_resource type="Theme" uid="uid://c1h8f62iw8uqo" path="res://ui/Theme/panacats_theme.tres" id="2_tema"]
+[ext_resource type="Texture2D" uid="uid://dcategtouhxb6" path="res://assets/ui/tienda_y_cierre/cinta_titulo.png" id="3_cinta"]
+
+[node name="ComoJugar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_como")
+
+[node name="Oscurecer" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Darker"
+
+[node name="Marco" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -285.0
+offset_right = 360.0
+offset_bottom = 285.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pagina" type="VBoxContainer" parent="Marco"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 76.0
+offset_right = -48.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Hoja" type="ScrollContainer" parent="Marco/Pagina"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Texto" type="VBoxContainer" parent="Marco/Pagina/Hoja"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Titulo1" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "La idea"
+
+[node name="Cuerpo1" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "El dueño amaneció con una fiebre que no baja y el remedio cuesta plata. Ustedes atienden la panadería mientras tanto. Hay cinco días para juntar lo que falta, y cada día pide más que el anterior. Un día que cierre sin la meta termina la partida."
+autowrap_mode = 3
+
+[node name="Aire1" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Titulo2" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "Moverse"
+
+[node name="Cuerpo2" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "WASD o las flechas para caminar. Shift para correr. Espacio para saltar. El mouse mira alrededor, y con Alt se suelta y se vuelve a tomar el puntero para poder apretar los botones de la pantalla. Escape abre la pausa."
+autowrap_mode = 3
+
+[node name="Aire2" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Titulo3" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "Hacer el pan"
+
+[node name="Cuerpo3" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "E en los estantes para tomar harina, agua, levadura y mantequilla. Q en la mesa para dejar cada ingrediente y E para preparar la masa. Q para meter la bandeja al horno, E para encenderlo y E otra vez para sacar el pan cuando esté listo."
+autowrap_mode = 3
+
+[node name="Aire3" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Titulo4" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "Atender el mostrador"
+
+[node name="Cuerpo4" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "E para preguntarle al cliente qué quiere y E otra vez para entregárselo. Los clientes se van si esperan demasiado. Entregar sin pausas encadena una racha que multiplica lo que paga cada pan, pero la racha se corta sola si se demoran."
+autowrap_mode = 3
+
+[node name="Aire4" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Titulo5" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "El abrigo"
+
+[node name="Cuerpo5" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "Nadie le compra pan a un gato. Al lado del perchero un gato se puede subir encima de otro, y los dos juntos dentro del abrigo pasan por persona: solo así se puede atender el mostrador. Espacio para bajarse. Hay un solo abrigo, así que mientras una torre lo lleva puesta nadie más puede armar otra. El de abajo casi no ve, y el de arriba le va marcando el rumbo."
+autowrap_mode = 3
+
+[node name="Aire5" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Titulo6" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "Marcar el rumbo"
+
+[node name="Cuerpo6" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "El abrigo le tapa la vista al de abajo. Para guiarlo, el de arriba apunta al suelo y marca con F o con el botón derecho del mouse: donde apunte queda una marca que le alumbra ese trozo de piso por unos segundos. Caben tres a la vez, así que al poner una cuarta se apaga la más vieja. No sirve marcar el destino una vez y soltar, hay que ir guiándolo todo el rato y esquivarle los muebles."
+autowrap_mode = 3
+
+[node name="Aire6" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Titulo7" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "Gastar lo que se junta"
+
+[node name="Cuerpo7" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "Los dos botones de la esquina abren la tienda y el árbol de mejoras. La tienda vende recetas nuevas, que pagan más por pan. El árbol compra mejoras que duran toda la partida. Lo que se gasta se descuenta de la meta del día, así que conviene comprar con el día ya resuelto."
+autowrap_mode = 3
+
+[node name="Aire7" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+
+[node name="Titulo8" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "Hablar con los otros"
+
+[node name="Cuerpo8" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "Manteniendo T se abre la rueda de emotes. Se apunta con el mouse y al soltar sale el del gajo marcado, y soltando en el centro no sale ninguno. Son seis: hola, ven, listo, espera, ayuda y no. K manda el saludo y L manda el no sin abrir la rueda, que es lo que sirve con las manos ocupadas. El emote sale en un globo sobre la cabeza y lo ven todos."
+autowrap_mode = 3
+
+[node name="Aire8" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Titulo9" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+theme_type_variation = &"Kicker"
+text = "Todos los controles"
+
+[node name="Cuerpo9" type="Label" parent="Marco/Pagina/Hoja/Texto"]
+layout_mode = 2
+text = "Caminar: W, A, S, D o las flechas\nCorrer: Shift\nSaltar, y bajarse de la torre: Espacio\nMirar alrededor: el mouse\nTomar, usar y entregar: E\nDejar o meter lo que se lleva: Q\nMarcar el rumbo: F o el clic derecho\nRueda de emotes: mantener T\nEmotes rápidos: K y L\nSoltar el puntero: Alt\nPausa: Escape"
+autowrap_mode = 3
+
+[node name="Aire9" type="Control" parent="Marco/Pagina/Hoja/Texto"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="BotonVolver" type="Button" parent="Marco/Pagina"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_type_variation = &"BotonPrincipal"
+text = "Volver"
+
+[node name="Cinta" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -335.0
+offset_right = 230.0
+offset_bottom = -235.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_cinta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titulo" type="Label" parent="Cinta"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1287
+anchor_top = 0.1163
+anchor_right = 0.8759
+anchor_bottom = 0.6379
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Titulo"
+theme_override_colors/font_color = Color(0.9647059, 0.9411765, 0.8941176, 1)
+theme_override_font_sizes/font_size = 34
+text = "Cómo jugar"
+horizontal_alignment = 1
+vertical_alignment = 1

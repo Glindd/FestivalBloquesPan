@@ -25,8 +25,15 @@ const TOLERANCIA_DE_PUNTERIA: float = 0.14
 const PELAJES: Array[Color] = [
 	Color(1.0, 1.0, 1.0),
 	Color(1.0, 0.58, 0.26),
-	Color(0.2, 0.19, 0.22),
+	Color(0.3, 0.28, 0.33),
 ]
+
+## La misma textura del modelo, con más contraste alrededor del tono del pelaje. El
+## tinte multiplica lo que hay debajo, así que sobre el naranjo y sobre el oscuro
+## los ojos, el hocico y las rayas se confundían con el resto de la cara. Con esta
+## copia el pelaje queda en el mismo tono y lo que se separa son los rasgos.
+const TEXTURA_CON_CONTRASTE: Texture2D = preload(
+	"res://Models/GatoV5_Bone_GatoBento_contraste.png")
 
 ## El modelo del abrigo se dibuja casi blanco y se confunde con el gato claro.
 const COLOR_DEL_ABRIGO: Color = Color(0.42, 0.25, 0.14)
@@ -260,6 +267,10 @@ func _material_pintado(original: Material, tinte: Color, pintar: bool, opacidad:
 		var alfa: float = copia.albedo_color.a
 		copia.albedo_color = tinte
 		copia.albedo_color.a = alfa
+		# Debajo del tinte va la textura con más contraste. El abrigo no trae ninguna,
+		# así que se queda con su color plano.
+		if copia.albedo_texture != null:
+			copia.albedo_texture = TEXTURA_CON_CONTRASTE
 	if translucido:
 		copia.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		copia.albedo_color.a = opacidad
@@ -1033,7 +1044,11 @@ func _sync2(rot: Vector3) -> void:
 func ingrediente_apuntado() -> Ingrediente:
 	if not shape_cast.is_colliding():
 		return null
-	var punta: Vector2 = _punto_de_mira()
+	# Para levantar cosas manda siempre el centro de la pantalla y no el cursor. Con
+	# el puntero suelto, que es como se anda cuando alguien abre la tienda, el cursor
+	# se queda donde lo dejaron y el gato apuntaba a cualquier lado: el cartel se
+	# apagaba solo y la tecla no hacia nada aunque el gato estuviera justo al frente.
+	var punta: Vector2 = get_viewport().get_visible_rect().size * 0.5
 	var origen: Vector3 = camera_3d.project_ray_origin(punta)
 	var mirada: Vector3 = camera_3d.project_ray_normal(punta)
 	var elegido: Ingrediente = null

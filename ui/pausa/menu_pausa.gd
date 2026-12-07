@@ -24,6 +24,11 @@ signal cerrado
 
 func _ready() -> void:
 	hide()
+	# Cada gato de la partida trae su propia copia de este menú, también los de los
+	# otros jugadores. Solo escucha la tecla el del gato de esta máquina: si no,
+	# Escape podía abrir el menú de un gato ajeno, que tapaba la pantalla sin soltar
+	# el puntero ni frenar al gato de quien la apretó.
+	set_process_unhandled_input(is_multiplayer_authority())
 	boton_continuar.pressed.connect(cerrar)
 	boton_ajustes.pressed.connect(_abrir_ajustes)
 	boton_salir.pressed.connect(_salir_al_menu)

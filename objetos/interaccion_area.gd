@@ -39,6 +39,13 @@ func _preparar_cartel() -> void:
 	_posicion_del_cartel = label.position
 	label.top_level = true
 	label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	# El cartel dice lo que se puede hacer en ese momento, así que no lo puede tapar
+	# nada de la escena. Los globos de los clientes se le ponían por delante y le
+	# partían el texto en dos. Se dibuja sin mirar la profundidad y después de los
+	# globos, que van en prioridad 2, con el contorno justo debajo de la letra.
+	label.no_depth_test = true
+	label.render_priority = 4
+	label.outline_render_priority = 3
 	label.hide()
 
 func _input(event: InputEvent) -> void:
@@ -51,6 +58,10 @@ func _input(event: InputEvent) -> void:
 			if player and player.get_multiplayer_authority() == multiplayer.get_unique_id():
 				if not manda_sobre(player):
 					return
+				# Si el mueble no va a hacer nada con la tecla se le deja al gato, que
+				# la usa para tomar y para soltar lo que trae en las manos.
+				if not Objeto_Interactuable.usa_e(player):
+					return
 				get_viewport().set_input_as_handled() # ¡CLAVE! Evita que el Player ejecute soltar_objeto()
 				interact.emit()
 				return
@@ -62,6 +73,10 @@ func _input(event: InputEvent) -> void:
 			var player = body as Player
 			if player and player.get_multiplayer_authority() == multiplayer.get_unique_id():
 				if not manda_sobre(player):
+					return
+				# Si el mueble no va a hacer nada con la tecla se le deja al gato, que
+				# la usa para soltar lo que trae en las manos.
+				if not Objeto_Interactuable.usa_q(player):
 					return
 				get_viewport().set_input_as_handled()
 				interact_q.emit()

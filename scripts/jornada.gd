@@ -18,14 +18,35 @@ static var instance: Jornada
 ## la dificultad.
 @export var duracion_del_dia: int = 240
 
-## Cuántas monedas hay que juntar para cumplir el día. También es de relleno.
-@export var meta_de_monedas: int = 50
+## Cuántas monedas pide cada día. El primero es suave y de ahí los saltos crecen, así
+## que cada día cuesta más que el anterior y no solo un poco más.
+const METAS_POR_DIA: Array[int] = [50, 85, 135, 200, 280]
+
+## Cuántos días dura la historia. Si la panadería llega al último habiendo cumplido
+## todas las metas, el dueño se mejora y de ahí en adelante ya no se puede perder: lo
+## que se siga juntando es de propina.
+const DIAS_DE_LA_HISTORIA: int = 5
+
+## En qué quedó el día que recién se cerró.
+enum Desenlace {SIGUE, DERROTA, VICTORIA}
+
+## Cuántas monedas hay que juntar en el día que se está jugando. Sale de METAS_POR_DIA
+## y se acomoda sola cada vez que empieza un día.
+var meta_de_monedas: int = METAS_POR_DIA[0]
 
 ## Se emite en todas las máquinas cuando termina el día, con las cifras ya calculadas.
 signal dia_terminado(numero_de_dia: int, monedas: int, clientes: int, panes: int, perdidos: int, meta: int)
 
 ## Se emite cada vez que cambia lo juntado, para que el HUD mueva su barra de meta.
 signal avance_cambiado(monedas: int, meta: int)
+
+## Se emite en todas las máquinas cuando arranca un día, para que la interfaz cierre el
+## resumen del día anterior aunque el botón lo haya apretado otro jugador.
+signal dia_empezado(numero_de_dia: int)
+
+## Se emite en todas las máquinas cuando cambia cuántos jugadores ya apretaron seguir
+## en la pantalla de cierre, para que el botón diga a cuántos se está esperando.
+signal listos_cambiados(listos: int, total: int)
 
 ## Por cuánto se multiplica lo que paga cada pan según el largo de la racha. La primera
 ## entrega paga normal y de ahí sube, hasta quedarse en el último valor de la lista.
@@ -56,6 +77,10 @@ var _panes_entregados: int = 0
 var _clientes_perdidos: int = 0
 var _dia_cerrado: bool = false
 
+# Quiénes ya apretaron seguir en la pantalla de cierre. La lista la lleva el servidor,
+# que es el que decide cuándo arranca el día siguiente.
+var _listos_para_el_dia: Array[int] = []
+
 # Cuántas entregas seguidas lleva la panadería sin que se le enfríe la racha.
 var _racha: int = 0
 
@@ -71,6 +96,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	if GameManager.instance:
 		_conectar_game_manager()
 	else:
@@ -81,10 +107,21 @@ func _ready() -> void:
 func _on_peer_connected(id: int) -> void:
 	if multiplayer.is_server():
 		_sincronizar_jornada.rpc_id(id, numero_de_dia, _caja_al_empezar, _clientes_atendidos, _panes_entregados, _clientes_perdidos, _dia_cerrado)
+		# Entrando con el resumen del día abierto, el que llega también tiene que ver a
+		# cuántos se está esperando.
+		if _dia_cerrado:
+			_fijar_listos.rpc_id(id, _listos_para_el_dia.size())
+
+# Quien se va deja de contar entre los que ya apretaron seguir, porque si no la
+# cuenta del cierre quedaría arrastrando a alguien que no está.
+func _on_peer_disconnected(id: int) -> void:
+	if multiplayer.is_server():
+		_listos_para_el_dia.erase(id)
 
 @rpc("authority", "call_local", "reliable")
 func _sincronizar_jornada(dia: int, caja: int, clientes: int, panes: int, perdidos: int, cerrado: bool) -> void:
 	numero_de_dia = dia
+	meta_de_monedas = meta_del_dia(dia)
 	_caja_al_empezar = caja
 	_clientes_atendidos = clientes
 	_panes_entregados = panes
@@ -96,6 +133,29 @@ func _sincronizar_jornada(dia: int, caja: int, clientes: int, panes: int, perdid
 	# para que su interfaz abra la pantalla de resumen.
 	if _dia_cerrado:
 		dia_terminado.emit(numero_de_dia, monedas_del_dia(), _clientes_atendidos, _panes_entregados, _clientes_perdidos, meta_de_monedas)
+## Cuántas monedas pide ese día. Pasado el último día de la historia la meta sigue
+## subiendo con el mismo salto con que venía creciendo, para que la barra del HUD siga
+## queriendo decir algo aunque ya no se pueda perder.
+func meta_del_dia(numero: int) -> int:
+	if numero <= METAS_POR_DIA.size():
+		return METAS_POR_DIA[maxi(numero, 1) - 1]
+	var ultima: int = METAS_POR_DIA[METAS_POR_DIA.size() - 1]
+	var salto: int = ultima - METAS_POR_DIA[METAS_POR_DIA.size() - 2]
+	return ultima + salto * (numero - METAS_POR_DIA.size())
+
+
+## En qué quedó el día que se acaba de cerrar. Lo pregunta la interfaz para saber qué
+## pantalla abrir, y lo responde la jornada porque es la que sabe en qué día va.
+func desenlace(numero: int, monedas: int) -> Desenlace:
+	if numero > DIAS_DE_LA_HISTORIA:
+		return Desenlace.SIGUE
+	if monedas < meta_del_dia(numero):
+		return Desenlace.DERROTA
+	if numero == DIAS_DE_LA_HISTORIA:
+		return Desenlace.VICTORIA
+	return Desenlace.SIGUE
+
+
 ## Cuántas monedas lleva juntadas el día, descontando lo que se haya gastado.
 func monedas_del_dia() -> int:
 	if GameManager.instance == null:
@@ -132,9 +192,16 @@ func anotar_cliente_perdido() -> void:
 	_anotar.rpc(0, 0, 1)
 
 
-## Lo llama la interfaz cuando el jugador aprieta seguir en la pantalla de cierre.
+## Lo llama la interfaz cuando el jugador aprieta seguir en la pantalla de cierre. El
+## día siguiente arranca recién cuando lo apretaron todos.
 func pedir_siguiente_dia() -> void:
 	_pedir_siguiente_dia.rpc()
+
+
+## Lo llama la interfaz cuando el jugador aprieta reiniciar después de perder. La
+## panadería vuelve al primer día con la caja en cero, en todas las máquinas a la vez.
+func pedir_reinicio() -> void:
+	_pedir_reinicio.rpc()
 
 
 ## Lo llama el puesto justo antes de cobrar un pan. Suma esa entrega a la racha y
@@ -220,10 +287,32 @@ func _sumar(clientes: int, panes: int, perdidos: int) -> void:
 
 
 @rpc("any_peer", "call_local", "reliable")
+func _pedir_reinicio() -> void:
+	if not multiplayer.is_server():
+		return
+	if GameManager.instance:
+		GameManager.instance.update_money_rpc.rpc(0)
+	_empezar_dia.rpc(1)
+	if GameManager.instance:
+		GameManager.instance.update_time_rpc.rpc(duracion_del_dia)
+
+
+@rpc("any_peer", "call_local", "reliable")
 func _pedir_siguiente_dia() -> void:
 	if not multiplayer.is_server():
 		return
 	if not _dia_cerrado:
+		return
+	# El día siguiente arranca cuando apretaron seguir todos, así que a nadie le cierran
+	# el resumen en la cara por ser más lento leyendo.
+	var quien: int = multiplayer.get_remote_sender_id()
+	if quien == 0:
+		quien = 1
+	if quien in _listos_para_el_dia:
+		return
+	_listos_para_el_dia.push_back(quien)
+	_fijar_listos.rpc(_listos_para_el_dia.size())
+	if _listos_para_el_dia.size() < _cuantos_jugadores():
 		return
 	_empezar_dia.rpc(numero_de_dia + 1)
 	if GameManager.instance:
@@ -231,8 +320,23 @@ func _pedir_siguiente_dia() -> void:
 
 
 @rpc("authority", "call_local", "reliable")
+func _fijar_listos(cuantos: int) -> void:
+	listos_cambiados.emit(cuantos, _cuantos_jugadores())
+
+
+# Cuántos jugadores hay en la partida. Una escena de prueba corrida sola no trae lista
+# de jugadores, y ahí la panadería la atiende uno solo.
+func _cuantos_jugadores() -> int:
+	if Game.instance == null or Game.instance.players.is_empty():
+		return 1
+	return Game.instance.players.size()
+
+
+@rpc("authority", "call_local", "reliable")
 func _empezar_dia(numero: int) -> void:
 	numero_de_dia = numero
+	_listos_para_el_dia.clear()
+	meta_de_monedas = meta_del_dia(numero)
 	_clientes_atendidos = 0
 	_panes_entregados = 0
 	_clientes_perdidos = 0
@@ -242,6 +346,7 @@ func _empezar_dia(numero: int) -> void:
 	if GameManager.instance:
 		_caja_al_empezar = GameManager.instance.dinero_recaudado
 	avance_cambiado.emit(0, meta_de_monedas)
+	dia_empezado.emit(numero)
 
 
 func _al_cambiar_el_reloj(segundos_restantes: int) -> void:
@@ -255,7 +360,9 @@ func _al_cambiar_el_reloj(segundos_restantes: int) -> void:
 @rpc("authority", "call_local", "reliable")
 func _cerrar_dia(numero: int, monedas: int, clientes: int, panes: int, perdidos: int) -> void:
 	_dia_cerrado = true
+	_listos_para_el_dia.clear()
 	dia_terminado.emit(numero, monedas, clientes, panes, perdidos, meta_de_monedas)
+	listos_cambiados.emit(0, _cuantos_jugadores())
 
 
 func _al_cambiar_la_caja(_cantidad: int) -> void:

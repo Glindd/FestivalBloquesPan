@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cmr7ditqitybl" path="res://objetos/mesa_cocina.tscn" id="11_pg8uc"]
 [ext_resource type="PackedScene" uid="uid://c1ii0yoyavka" path="res://objetos/NPC/Recepcion.tscn" id="12_1wwit"]
 [ext_resource type="PackedScene" uid="uid://cnjflu5k247wb" path="res://objetos/ingredientes/levadura.tscn" id="13_lvdra"]
+[ext_resource type="PackedScene" uid="uid://bq338bq2qus3f" path="res://objetos/ingredientes/mantequilla.tscn" id="214_mantequilla"]
 [ext_resource type="PackedScene" uid="uid://wpbny152rtsb" path="res://objetos/horno.tscn" id="14_horno"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
 [ext_resource type="Texture2D" path="res://Texturas/cocina/piso_baldosa_panaderia.png" id="21_piso"]
@@ -200,6 +201,24 @@ size = Vector3(8.41, 3.27, 4.47)
 
 [sub_resource type="BoxShape3D" id="Choque_mesa"]
 size = Vector3(2, 0.8, 1)
+
+[sub_resource type="BoxShape3D" id="Choque_banqueta"]
+size = Vector3(2.654, 4.35, 2.299)
+
+[sub_resource type="BoxShape3D" id="Choque_silla"]
+size = Vector3(2, 4.55, 2)
+
+[sub_resource type="BoxShape3D" id="Choque_macetero"]
+size = Vector3(1.6, 2.6, 1.6)
+
+[sub_resource type="BoxShape3D" id="Choque_estanteria"]
+size = Vector3(4, 8.8, 2.5)
+
+[sub_resource type="BoxShape3D" id="Choque_mueble_alto"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Choque_estante_pared"]
+size = Vector3(2, 0.5, 0.7)
 
 [sub_resource type="BoxShape3D" id="Choque_estante"]
 size = Vector3(1.65, 1.025, 1)
@@ -637,6 +656,22 @@ font = ExtResource("20_fuente")
 font_size = 64
 outline_size = 18
 
+[node name="EstanteMantequilla" parent="." instance=ExtResource("8_uwlw6")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.5, 0.055, -2.8)
+tipo_de_ingrediente = ExtResource("214_mantequilla")
+
+[node name="LabelMantequilla" type="Label3D" parent="EstanteMantequilla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+pixel_size = 0.0022
+billboard = 1
+texture_filter = 4
+modulate = Color(1, 0.972549, 0.9254902, 1)
+outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
+text = "Mantequilla"
+font = ExtResource("20_fuente")
+font_size = 64
+outline_size = 18
+
 [node name="Horno" parent="." unique_id=357074113 instance=ExtResource("14_horno")]
 transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, 3.4, 0.3, -2.6)
 
@@ -914,25 +949,45 @@ transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -2.8, 1.3, -5)
 
 [node name="Malla" parent="Cocina/MuebleAlto1" instance=ExtResource("52_wallcabine")]
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MuebleAlto1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
+shape = SubResource("Choque_mueble_alto")
+
 [node name="MuebleAlto2" type="StaticBody3D" parent="Cocina"]
 transform = Transform3D(0.4, 0, -0, 0, 0.4, 0, 0, 0, 0.4, -1.2, 1.3, -5)
 
 [node name="Malla" parent="Cocina/MuebleAlto2" instance=ExtResource("52_wallcabine")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/MuebleAlto2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
+shape = SubResource("Choque_mueble_alto")
 
 [node name="GanchosDePared" type="StaticBody3D" parent="Cocina"]
 transform = Transform3D(-0.4, 0, -0, 0, 0.4, 0, 0, 0, -0.4, -1.5, 0.95, 0.12)
 
 [node name="Malla" parent="Cocina/GanchosDePared" instance=ExtResource("54_wallshelfk")]
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/GanchosDePared"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.35)
+shape = SubResource("Choque_estante_pared")
+
 [node name="EstantePared1" type="StaticBody3D" parent="Cocina"]
 transform = Transform3D(-0, 0, 0.4, 0, 0.4, 0, -0.4, 0, -0, -4, 0.95, -2.6)
 
 [node name="Malla" parent="Cocina/EstantePared1" instance=ExtResource("53_wallshelfk")]
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/EstantePared1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.35)
+shape = SubResource("Choque_estante_pared")
+
 [node name="EstantePared2" type="StaticBody3D" parent="Cocina"]
 transform = Transform3D(0, 0, -0.4, 0, 0.4, 0, 0.4, 0, 0, 4, 0.95, 3.2)
 
 [node name="Malla" parent="Cocina/EstantePared2" instance=ExtResource("53_wallshelfk")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cocina/EstantePared2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.35)
+shape = SubResource("Choque_estante_pared")
 
 [node name="Trastos" type="Node3D" parent="."]
 
@@ -1174,29 +1229,59 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.76, 0.02, -4.73)
 [node name="Aviso" parent="Mobiliario/Perchero" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.4, -0.4)
 
-[node name="PlantaSalon" type="MeshInstance3D" parent="Mobiliario"]
+[node name="PlantaSalon" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0.090631, 0, -0.042262, 0, 0.1, 0, 0.042262, 0, 0.090631, -0.5, 0.02, 0.72)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/PlantaSalon"]
 mesh = ExtResource("66_pottedplan")
 
-[node name="PlantaTienda" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/PlantaSalon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8575, 1.3, 0.9905)
+shape = SubResource("Choque_macetero")
+
+[node name="PlantaTienda" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0.1, 0, -0, 0, 0.1, 0, 0, 0, 0.1, -3.78, 0.02, 2.65)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/PlantaTienda"]
 mesh = ExtResource("66_pottedplan")
 
-[node name="EstanteTienda" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/PlantaTienda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8575, 1.3, 0.9905)
+shape = SubResource("Choque_macetero")
+
+[node name="EstanteTienda" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(-0.1, 0, -0, 0, 0.1, 0, 0, 0, -0.1, -1.2, 0.02, 0.75)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/EstanteTienda"]
 mesh = ExtResource("70_bookcaseop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/EstanteTienda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.4, 1.25)
+shape = SubResource("Choque_estanteria")
 
 [node name="AlfombraEntrada" type="MeshInstance3D" parent="Mobiliario"]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -1.11, 0.014, 4.49)
 mesh = ExtResource("69_rugrectang")
 
-[node name="BanquetaTienda" type="MeshInstance3D" parent="Mobiliario"]
+[node name="BanquetaTienda" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -3.2, 0.02, 2.5)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/BanquetaTienda"]
 mesh = ExtResource("64_stoolbar")
 
-[node name="SillaSalon1" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/BanquetaTienda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.327, 2.175, 1.1495)
+shape = SubResource("Choque_banqueta")
+
+[node name="SillaSalon1" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, 0.1, 0, 0.1, 0, -0.1, 0, 0, -2.82, 0.02, 1.4)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/SillaSalon1"]
 mesh = ExtResource("65_chairround")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/SillaSalon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.275, 1)
+shape = SubResource("Choque_silla")
 
 [node name="MacetaMesaLarga" type="MeshInstance3D" parent="Mobiliario"]
 transform = Transform3D(0.22, 0, -0, 0, 0.22, 0, 0, 0, 0.22, 0.9, 0.4, -1.6)
@@ -1515,17 +1600,35 @@ transform = Transform3D(-0.75, 0, -0, 0, 0.75, 0, 0, 0, -0.1, 1.3, 0, 0.065)
 [node name="PanelAzulejoTienda4" parent="Azulejos" instance=ExtResource("71_walltilesk")]
 transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.1, 1.3, 0, 0.485)
 
-[node name="EstanteriaLibros1" type="MeshInstance3D" parent="Mobiliario"]
+[node name="EstanteriaLibros1" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, 0.13, 0, 0.13, 0, -0.13, 0, 0, -4, 0.02, 1.15)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/EstanteriaLibros1"]
 mesh = ExtResource("70_bookcaseop")
 
-[node name="EstanteriaLibros2" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/EstanteriaLibros1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.4, 1.25)
+shape = SubResource("Choque_estanteria")
+
+[node name="EstanteriaLibros2" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, 0.13, 0, 0.13, 0, -0.13, 0, 0, -4, 0.02, 1.78)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/EstanteriaLibros2"]
 mesh = ExtResource("70_bookcaseop")
 
-[node name="SillonLectura" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/EstanteriaLibros2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.4, 1.25)
+shape = SubResource("Choque_estanteria")
+
+[node name="SillonLectura" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, -0.1, 0, 0.1, 0, 0.1, 0, 0, -3.3, 0.02, 2)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/SillonLectura"]
 mesh = ExtResource("65_chairround")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/SillonLectura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.275, 1)
+shape = SubResource("Choque_silla")
 
 [node name="LibrosSalon1" type="MeshInstance3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, 0.13, 0, 0.13, 0, -0.13, 0, 0, -3.93, 0.189, 1.21)
@@ -1583,25 +1686,55 @@ mesh = ExtResource("72_books")
 transform = Transform3D(-0.1, 0, -0, 0, 0.1, 0, 0, 0, -0.1, -1.14, 0.39, 0.7)
 mesh = ExtResource("72_books")
 
-[node name="SillaSalon2" type="MeshInstance3D" parent="Mobiliario"]
+[node name="SillaSalon2" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, -0.1, 0, 0.1, 0, 0.1, 0, 0, -1.58, 0.02, 1.6)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/SillaSalon2"]
 mesh = ExtResource("65_chairround")
 
-[node name="SillaSalon3" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/SillaSalon2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.275, 1)
+shape = SubResource("Choque_silla")
+
+[node name="SillaSalon3" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, 0.1, 0, 0.1, 0, -0.1, 0, 0, -2.82, 0.02, 3)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/SillaSalon3"]
 mesh = ExtResource("65_chairround")
 
-[node name="SillaSalon4" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/SillaSalon3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.275, 1)
+shape = SubResource("Choque_silla")
+
+[node name="SillaSalon4" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0, 0, -0.1, 0, 0.1, 0, 0.1, 0, 0, -1.58, 0.02, 3.2)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/SillaSalon4"]
 mesh = ExtResource("65_chairround")
 
-[node name="MaceteroPuerta1" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/SillaSalon4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.275, 1)
+shape = SubResource("Choque_silla")
+
+[node name="MaceteroPuerta1" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0.11, 0, -0, 0, 0.11, 0, 0, 0, 0.11, -2.5, 0, 5.5)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/MaceteroPuerta1"]
 mesh = ExtResource("66_pottedplan")
 
-[node name="MaceteroPuerta2" type="MeshInstance3D" parent="Mobiliario"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/MaceteroPuerta1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8575, 1.3, 0.9905)
+shape = SubResource("Choque_macetero")
+
+[node name="MaceteroPuerta2" type="StaticBody3D" parent="Mobiliario"]
 transform = Transform3D(0.11, 0, -0, 0, 0.11, 0, 0, 0, 0.11, -0.45, 0, 5.5)
+
+[node name="Malla" type="MeshInstance3D" parent="Mobiliario/MaceteroPuerta2"]
 mesh = ExtResource("66_pottedplan")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mobiliario/MaceteroPuerta2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8575, 1.3, 0.9905)
+shape = SubResource("Choque_macetero")
 
 [node name="FelpudoEntrada" type="MeshInstance3D" parent="Mobiliario"]
 transform = Transform3D(0.055, 0, 0, 0, 0.055, 0, 0, 0, 0.055, -1.068, 0.005, 5.37)

@@ -8,7 +8,7 @@
 size = Vector3(1, 0.65, 0.62)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jlw84"]
-size = Vector3(1.3, 0.8, 1.2)
+size = Vector3(1.5, 1, 1.5)
 
 [node name="Estante" unique_id=1986920888 instance=ExtResource("1_7euff")]
 script = ExtResource("2_tlkn5")

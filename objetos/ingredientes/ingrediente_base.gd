@@ -110,6 +110,16 @@ func _encender_sincronizador(encendido: bool) -> void:
 		sincronizador.process_mode = Node.PROCESS_MODE_INHERIT if encendido else Node.PROCESS_MODE_DISABLED
 
 
+## El objeto queda guardado dentro de un mueble, como el horno, y deja de verse
+## hasta que alguien lo saca. También se le apagan las colisiones y el cartel,
+## porque adentro no se puede apuntar ni levantar.
+func guardar_adentro() -> void:
+	visible = false
+	_apagar_colisiones()
+	if label:
+		label.hide()
+
+
 func _apagar_colisiones() -> void:
 	collision_layer = 0
 	collision_mask = 0
@@ -134,6 +144,7 @@ func sync_tomar(player_id: int) -> void:
 	_fijar_portador(player_id)
 	_congelar_en_la_mano()
 	_apagar_colisiones()
+	visible = true
 	_encender_sincronizador(false)
 	var player = _get_player_by_peer_id(player_id)
 	if player:
@@ -184,6 +195,7 @@ func dejar_en_mueble(pos: Vector3) -> void:
 	freeze = true
 	_encender_colisiones()
 	_encender_sincronizador(true)
+	visible = true
 	global_position = pos
 	if is_inside_tree():
 		$SfxSoltar.pitch_scale = randf_range(0.95, 1.05)

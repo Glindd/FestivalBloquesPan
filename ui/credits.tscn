@@ -10,17 +10,14 @@ script = ExtResource("2_hvxmk")
 text = "Créditos"
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="0"]
+anchor_top = 0.02
+anchor_bottom = 0.02
+offset_bottom = 400.0
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0"]
+custom_minimum_size = Vector2(0, 372)
 layout_mode = 2
 bbcode_enabled = true
-fit_content = true
-scroll_active = false
-text = "[center][b]PROYECTO ECLIPSE[/b]
-Matías Galindo  ·  Magdalena Paredes  ·  Pablo Reyes
-
-[b]CC5409 Taller de Videojuegos Multijugador[/b]
-Profesor: Elías Zelada  ·  Ayudante: Diego Soto
-
-[b]Base de lobby y red[/b]
-Elías Zelada[/center]"
+fit_content = false
+scroll_active = true
+text = "[center][b]PANACATS[/b]\nProyecto Eclipse\nCC5409 Taller de Videojuegos Multijugador\n\n[b]Diseño y programación[/b]\nMatías Galindo\nMagdalena Paredes\nPablo Reyes\n\n[b]Modelos de los panes y los ingredientes[/b]\nMagdalena Paredes\n\n[b]Interfaz, ilustraciones y láminas de la historia[/b]\nPablo Reyes\nJosefina Sepúlveda\nCon apoyo de IA generativa\n\n[b]Música[/b]\nKL Production, menú principal y sala de espera\nArt Roseman, música de la partida\nMusic by Pedro, cuento de entrada\n\n[b]Ramo[/b]\nProfesor Elías Zelada\nAyudante Diego Soto\n\n[b]Base de lobby y red[/b]\nElías Zelada\n\n[b]Modelos de la cocina, los horneados y el parque[/b]\nIsa Lousberg, sets Tiny Treats, CC0\n\n[b]Mobiliario[/b]\nKenney, Furniture Kit, CC0\n\n[b]Texturas[/b]\nScreaming Brain Studios, Tiny Texture Pack 1 y 2, CC0\n\n[b]Tipografías[/b]\nJersey 25, The Soft Type Project Authors, SIL OFL\nNunito, The Nunito Project Authors, SIL OFL\nPixelify Sans, The Pixelify Sans Project Authors, SIL OFL\nMarcellus, Astigmatic, SIL OFL\n\n[b]Efectos de sonido[/b]\nKenney, RPG Audio, Impact Sounds e Interface Sounds, CC0\nFreesound: sethlind, nicola_ariutti, newagesoup, skymary, xkeril, themusicalnomad y fupicat\nGruñido, Ropa y Wow, también de Freesound\n\n[b]Fotos de los clientes[/b]\nVistas previas de bancos de imágenes. El detalle de cada archivo está en\nTexturas/clientes/LICENCIA.md\n\n[b]Motor[/b]\nGodot Engine 4.7[/center]"
