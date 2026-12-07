@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://40blj7oqmhu5" path="res://audio/audio_manager.gd" id="1_5jhky"]
 [ext_resource type="AudioStream" uid="uid://uqox4ke3dgkx" path="res://audio/music/520554__deleted_user_11009121__lofi-loop-9.mp3" id="2_gnfy0"]
+[ext_resource type="AudioStream" uid="uid://bjipobvui4qio" path="res://audio/music/708776__thewandermiles__lofi-hip-hop-loop.wav" id="2_ji21h"]
 [ext_resource type="AudioStream" uid="uid://b0a0ax5qje3bo" path="res://audio/ui/click_001.ogg" id="2_mhfhn"]
 [ext_resource type="AudioStream" uid="uid://berev7pfe6mnw" path="res://audio/ui/confirmation_003.ogg" id="3_i1k7u"]
 [ext_resource type="AudioStream" uid="uid://bmw7dod831ch3" path="res://audio/ui/drop_003.ogg" id="4_8j4p3"]
@@ -30,7 +31,7 @@ tags = {
 
 [node name="AudioManager" type="Node" unique_id=2005025586]
 script = ExtResource("1_5jhky")
-music_menu = ExtResource("2_gnfy0")
+music_menu = ExtResource("2_ji21h")
 music_game = ExtResource("2_gnfy0")
 sfx_hover = ExtResource("2_mhfhn")
 sfx_click = ExtResource("3_i1k7u")
