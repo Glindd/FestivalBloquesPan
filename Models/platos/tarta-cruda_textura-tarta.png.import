@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbcmhi8fgvaur"
-path.s3tc="res://.godot/imported/horno2_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-7ffee3536aeb3d066ff3ad91567a51ef.s3tc.ctex"
-path.etc2="res://.godot/imported/horno2_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-7ffee3536aeb3d066ff3ad91567a51ef.etc2.ctex"
+uid="uid://8dcv7m6e3u44"
+path.s3tc="res://.godot/imported/tarta-cruda_textura-tarta.png-4b9d6fdd8f2828026e3efad07a463a9d.s3tc.ctex"
+path.etc2="res://.godot/imported/tarta-cruda_textura-tarta.png-4b9d6fdd8f2828026e3efad07a463a9d.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "68936c6f241cedc2c2309ab10ae182ef"
+"md5": "f07ba5ee246882efdce1dde66370a030"
 }
 
 [deps]
 
-source_file="res://Models/horno/horno2_PaintedMetal03_1K_BaseColor_Rojo_Liso.png"
-dest_files=["res://.godot/imported/horno2_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-7ffee3536aeb3d066ff3ad91567a51ef.s3tc.ctex", "res://.godot/imported/horno2_PaintedMetal03_1K_BaseColor_Rojo_Liso.png-7ffee3536aeb3d066ff3ad91567a51ef.etc2.ctex"]
+source_file="res://Models/platos/tarta-cruda_textura-tarta.png"
+dest_files=["res://.godot/imported/tarta-cruda_textura-tarta.png-4b9d6fdd8f2828026e3efad07a463a9d.s3tc.ctex", "res://.godot/imported/tarta-cruda_textura-tarta.png-4b9d6fdd8f2828026e3efad07a463a9d.etc2.ctex"]
 
 [params]
 

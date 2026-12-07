@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://pssns4ukn1jc"]
+
+[ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_110c4"]
+[ext_resource type="PackedScene" uid="uid://ba2rtlthxjnrl" path="res://Models/platos/tarta.glb" id="2_d6a3h"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_km4aq"]
+height = 0.05
+radius = 0.12
+
+[node name="IngredienteBase" unique_id=344026824 instance=ExtResource("1_110c4")]
+
+[node name="tarta" parent="." index="0" unique_id=2049333940 instance=ExtResource("2_d6a3h")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003952563, 0)
+shape = SubResource("CylinderShape3D_km4aq")

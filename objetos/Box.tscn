@@ -8,7 +8,7 @@
 size = Vector3(0.4198761, 0.34899902, 0.42004395)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_13pef"]
-size = Vector3(0.70666504, 0.5909729, 0.7312622)
+size = Vector3(1, 0.591, 0.731)
 
 [node name="Caja_Interactuable" type="Node3D" unique_id=1986920888]
 script = ExtResource("1_2rc46")

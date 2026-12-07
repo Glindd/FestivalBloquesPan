@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bq338bq2qus3f"]
+
+[ext_resource type="PackedScene" uid="uid://l2af6dmxdm7e" path="res://objetos/ingredientes/ingrediente_base.tscn" id="1_bcbkp"]
+[ext_resource type="PackedScene" uid="uid://c3g43lxhuw1ru" path="res://Models/ingredientes/mantequilla.glb" id="2_7v3tp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a853d"]
+size = Vector3(0.5, 0.15, 0.25)
+
+[node name="mantequilla" unique_id=344026824 instance=ExtResource("1_bcbkp")]
+
+[node name="mantequilla" parent="." index="0" unique_id=96943663 instance=ExtResource("2_7v3tp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=502487091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054626524, 0)
+shape = SubResource("BoxShape3D_a853d")

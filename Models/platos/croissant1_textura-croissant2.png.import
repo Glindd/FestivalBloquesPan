@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccwy8jw6ygn5p"
-path.s3tc="res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.s3tc.ctex"
-path.etc2="res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.etc2.ctex"
+uid="uid://cv7cwrwm8mp8"
+path.s3tc="res://.godot/imported/croissant1_textura-croissant2.png-d9466b8308c8ae5b3174570e15b7e718.s3tc.ctex"
+path.etc2="res://.godot/imported/croissant1_textura-croissant2.png-d9466b8308c8ae5b3174570e15b7e718.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "7bf546ac2b72b51408ed7a91b57cd276"
+"md5": "2c707dfaabf599e068dd0b6c21efdac6"
 }
 
 [deps]
 
-source_file="res://Models/horno/horno2_PaintedMetal03_1K_Metallic.png"
-dest_files=["res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.s3tc.ctex", "res://.godot/imported/horno2_PaintedMetal03_1K_Metallic.png-0c5f287716440a6685568a6fc803c827.etc2.ctex"]
+source_file="res://Models/platos/croissant1_textura-croissant2.png"
+dest_files=["res://.godot/imported/croissant1_textura-croissant2.png-d9466b8308c8ae5b3174570e15b7e718.s3tc.ctex", "res://.godot/imported/croissant1_textura-croissant2.png-d9466b8308c8ae5b3174570e15b7e718.etc2.ctex"]
 
 [params]
 

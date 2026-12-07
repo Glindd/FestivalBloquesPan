@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxq132up6jomo"
-path="res://.godot/imported/amasado.glb-187e34bd6d663ca66b73a7728c0b5e62.scn"
+uid="uid://cm3fqyjc0mprm"
+path="res://.godot/imported/masa-madre-cocido.glb-727497293a243574c238dec15a7452da.scn"
 
 [deps]
 
-source_file="res://Models/platos/amasado.glb"
-dest_files=["res://.godot/imported/amasado.glb-187e34bd6d663ca66b73a7728c0b5e62.scn"]
+source_file="res://Models/platos/masa-madre-cocido.glb"
+dest_files=["res://.godot/imported/masa-madre-cocido.glb-727497293a243574c238dec15a7452da.scn"]
 
 [params]
 

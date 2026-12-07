@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwi8qvm8hbv5g"
-path.s3tc="res://.godot/imported/amasado_half-cut-french-baguette-marble-surface.jpg-669ab4e2d9414bff5c9bb81b4949aede.s3tc.ctex"
-path.etc2="res://.godot/imported/amasado_half-cut-french-baguette-marble-surface.jpg-669ab4e2d9414bff5c9bb81b4949aede.etc2.ctex"
+uid="uid://d4ccgf1rfr1e5"
+path.s3tc="res://.godot/imported/horno-cuad_textura-timer.png-fe422cb10eb761373f0be56e829b87e1.s3tc.ctex"
+path.etc2="res://.godot/imported/horno-cuad_textura-timer.png-fe422cb10eb761373f0be56e829b87e1.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "3c524783532884fe724281dbb1092e99"
+"md5": "ef6d30e483c1f79eb041b60a3c920417"
 }
 
 [deps]
 
-source_file="res://Models/platos/amasado_half-cut-french-baguette-marble-surface.jpg"
-dest_files=["res://.godot/imported/amasado_half-cut-french-baguette-marble-surface.jpg-669ab4e2d9414bff5c9bb81b4949aede.s3tc.ctex", "res://.godot/imported/amasado_half-cut-french-baguette-marble-surface.jpg-669ab4e2d9414bff5c9bb81b4949aede.etc2.ctex"]
+source_file="res://Models/horno/horno-cuad_textura-timer.png"
+dest_files=["res://.godot/imported/horno-cuad_textura-timer.png-fe422cb10eb761373f0be56e829b87e1.s3tc.ctex", "res://.godot/imported/horno-cuad_textura-timer.png-fe422cb10eb761373f0be56e829b87e1.etc2.ctex"]
 
 [params]
 

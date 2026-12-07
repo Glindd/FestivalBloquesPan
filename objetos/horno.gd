@@ -8,7 +8,7 @@ extends ObjetoInteractuable
 # ya no estaba.
 
 @onready var nodo_ing: Marker3D = $Ingrediente
-@onready var animation_tree: AnimationTree = $AnimatableBody3D/horno2/AnimationTree
+@onready var animation_tree: AnimationTree = $AnimatableBody3D/horno/AnimationTree
 
 var ingrediente: Ingrediente
 var dummy_ing: PackedScene = preload("res://objetos/ingredientes/dummy_ing.tscn") as PackedScene
@@ -18,11 +18,19 @@ var pasos: Dictionary = {
 	"pan_masa_madre": dummy_ing,
 	"pan_amasado": dummy_ing
 }
+var animando: bool = false
+
+func _ready() -> void:
+	super._ready()
+	if animation_tree:
+		animation_tree.animation_finished.connect(_on_animation_finished)
 
 # con q se mete lo que se trae en la mano
 @rpc("any_peer", "call_local", "reliable")
 func _execute_interaction_q() -> void:
 	if not multiplayer.is_server():
+		return
+	if animando:
 		return
 	if is_instance_valid(ingrediente):
 		return
@@ -43,6 +51,8 @@ func _execute_interaction_q() -> void:
 func _execute_interaction() -> void:
 	if not multiplayer.is_server():
 		return
+	if animando:
+		return
 	if not is_instance_valid(ingrediente):
 		return
 
@@ -60,6 +70,7 @@ func _execute_interaction() -> void:
 		return
 
 	# Sacar del horno
+	animando = true
 	var listo: Ingrediente = ingrediente
 	_sacar_del_horno.rpc()
 	listo.request_tomar(quien)
@@ -70,6 +81,7 @@ func _meter_en_el_horno(ruta: NodePath, pos: Vector3) -> void:
 	var ing: Ingrediente = get_node_or_null(ruta) as Ingrediente
 	if ing == null:
 		return
+	animando = true
 	ingrediente = ing
 	ing.dejar_en_mueble(pos)
 	animation_tree.set("parameters/Transition/transition_request", "meter")
@@ -77,6 +89,7 @@ func _meter_en_el_horno(ruta: NodePath, pos: Vector3) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _sacar_del_horno() -> void:
+	animando = true
 	ingrediente = null
 	animation_tree.set("parameters/Transition/transition_request", "sacar")
 
@@ -90,8 +103,12 @@ func _hornear_en_todos(ruta_a_borrar: NodePath, ruta_escena: String, nombre_unic
 
 	var escena: PackedScene = load(ruta_escena) as PackedScene
 	if escena == null:
+		animando = false
 		return
-	animation_tree.set("parameters/Transition/transition_request", "hornear")
+	
+	animando = true
+	animation_tree.set("parameters/Transition/transition_request", "horneando")
+	await animation_tree.animation_finished
 	var nuevo: Ingrediente = escena.instantiate() as Ingrediente
 	nuevo.name = nombre_unico
 	get_tree().current_scene.add_child(nuevo)
@@ -103,6 +120,8 @@ func _hornear_en_todos(ruta_a_borrar: NodePath, ruta_escena: String, nombre_unic
 # ---- consultas ----
 
 func texto_de_ayuda(jugador: Player) -> String:
+	if animando:
+		return "Horno ocupado"
 	if not is_instance_valid(ingrediente):
 		if is_instance_valid(jugador.objeto_en_mano):
 			return "Presionar Q para meter al horno"
@@ -133,3 +152,6 @@ func _get_player_by_peer_id(peer_id: int) -> Player:
 		if p.get_multiplayer_authority() == peer_id:
 			return p as Player
 	return null
+
+func _on_animation_finished(anim_name: StringName):
+	animando = false
