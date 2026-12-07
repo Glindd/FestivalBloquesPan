@@ -48,6 +48,9 @@ enum Posicion {LIBRE, ARRIBA_DE, ABAJO_D}
 var posicion_actual : Posicion = Posicion.LIBRE
 var gato_base: Player = null
 var gato_jinete: Player = null
+# El perchero del que salió el abrigo que lleva puesta esta torre. Lo guarda el gato de
+# arriba, que es el que lo pidió, para devolverlo al mismo sitio al deshacerse.
+var _perchero_del_abrigo: Perchero = null
 ## Cuánto sube el de arriba al armarse la torre. Un gato mide 0,81 de alto, así que esto
 ## es la mayor parte de su cuerpo: queda parado sobre el otro y no hundido en su lomo,
 ## como pasaba con medio cuerpo. Lo que falta para el cuerpo entero es a propósito, para
@@ -177,6 +180,12 @@ const VELOCIDAD_DE_GIRO: float = 18.0
 # animación lo aleja para mostrar al gato entero, este número sirve para notarlo.
 var _largo_normal_de_camara: float = 0.0
 var _alto_normal_de_camara: float = 0.0
+
+# Si el jugador pidió el puntero suelto con Alt. Mientras está en false el mouse queda
+# tomado por la ventana y no se sale de la pantalla, como en un juego en primera persona,
+# y lo que se apunta es el centro. Con un panel abierto el puntero se suelta igual, sin
+# tocar esta marca, así que al cerrar el panel vuelve a quedar como lo dejó el jugador.
+var _puntero_suelto: bool = false
 #var was_colliding: Ingrediente = null
 
 func _ready() -> void:
@@ -200,7 +209,8 @@ func _ready() -> void:
 	_alto_normal_de_camara = spring_arm_3d.position.y
 	_actualizar_materiales()
 	if is_multiplayer_authority():
-		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		input_synchronizer.interfaz_cambiada.connect(_al_cambiar_la_interfaz)
+		_acomodar_el_puntero()
 		sync_timer.start()
 
 # Mientras el jugador camina, la cámara va a pocos centímetros de la cabeza y el propio
@@ -309,6 +319,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			soltar_objeto()
 		else:
 			tomar_objeto()
+
+	if event.is_action_pressed("alternar_cursor"):
+		_puntero_suelto = not _puntero_suelto
+		_acomodar_el_puntero()
 
 	var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if mouse_motion:
@@ -784,17 +798,57 @@ func intentar_subir(otro_gato: Player) -> void:
 		return
 	if self.posicion_actual != Posicion.LIBRE or otro_gato.posicion_actual != Posicion.LIBRE:
 		return
+	# La torre solo se arma al lado del perchero, que es donde está el abrigo. Lo que hace
+	# pasar por persona es el abrigo y no la altura, así que lejos del perchero subirse
+	# encima de otro gato no serviría de nada.
+	#
+	# Se mide desde el gato de abajo, que es el que se queda plantado en el sitio mientras
+	# dura la torre.
+	var perchero: Perchero = _perchero_con_abrigo_cerca(otro_gato.global_position)
+	if perchero == null:
+		return
 	# Mientras la barra del otro esté roja no se le puede subir nadie encima: tiene que
 	# recuperar hasta salir del rojo. Esto no bota torres armadas, solo impide armar una
 	# nueva. Al gato que ya va cargando no le pasa nada al entrar en rojo: aguanta hasta
 	# que la barra se vacía del todo.
 	if otro_gato.fraccion_de_aguante() <= AGUANTE_MINIMO_PARA_CARGAR:
 		return
-	rpc("rpc_sincronizar_apilamiento", otro_gato.get_path())
-		
+	# La última palabra la tiene el servidor y no esta máquina, porque el abrigo es uno
+	# solo para toda la partida: dos parejas que se suban en el mismo instante en dos
+	# computadores distintos verían las dos el abrigo colgado y armarían dos torres.
+	rpc_id(1, "rpc_pedir_apilamiento", otro_gato.get_path(), perchero.get_path())
+
+
+# El perchero que tenga el punto dentro de su radio y que todavía conserve su abrigo, o
+# null si no hay ninguno a mano. Una escena que no traiga perchero no deja armar torres:
+# no es un olvido, es la misma regla.
+func _perchero_con_abrigo_cerca(punto: Vector3) -> Perchero:
+	for nodo: Node in get_tree().get_nodes_in_group(Perchero.GRUPO):
+		var perchero: Perchero = nodo as Perchero
+		if perchero and perchero.abrigo_colgado and perchero.tiene_cerca(punto):
+			return perchero
+	return null
+
+
+# Llega solo al servidor. Vuelve a mirar lo mismo que miró quien pidió subirse, porque
+# entremedio puede haberse armado otra torre con el mismo abrigo.
+@rpc("any_peer", "call_local", "reliable")
+func rpc_pedir_apilamiento(ruta_gato_base: NodePath, ruta_perchero: NodePath) -> void:
+	if not multiplayer.is_server():
+		return
+	var base: Player = get_node_or_null(ruta_gato_base)
+	var perchero: Perchero = get_node_or_null(ruta_perchero) as Perchero
+	if base == null or perchero == null:
+		return
+	if posicion_actual != Posicion.LIBRE or base.posicion_actual != Posicion.LIBRE:
+		return
+	if not perchero.abrigo_colgado:
+		return
+	rpc("rpc_sincronizar_apilamiento", ruta_gato_base, ruta_perchero)
+
 
 @rpc("any_peer", "call_local", "reliable")
-func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
+func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath, ruta_perchero: NodePath) -> void:
 	var base:Player= get_node_or_null(ruta_gato_base)
 	if not base:
 		return
@@ -817,6 +871,12 @@ func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
 	base.gato_jinete = self
 	base.visible = false
 	
+	# El abrigo sale del perchero mientras lo lleva puesto esta torre. Es uno solo, así que
+	# mientras alguien lo use no hay con qué armar otra.
+	_perchero_del_abrigo = get_node_or_null(ruta_perchero) as Perchero
+	if _perchero_del_abrigo:
+		_perchero_del_abrigo.descolgar_el_abrigo()
+
 	#collision_shape_3d.set_deferred("disabled", true)
 	arriba_de.set_deferred("monitoring", false)
 			
@@ -840,6 +900,9 @@ func rpc_sincronizar_desmonte() -> void:
 	self.posicion_actual = Posicion.LIBRE
 	self.gato_base = null
 	self.capa.visible = false
+	if is_instance_valid(_perchero_del_abrigo):
+		_perchero_del_abrigo.colgar_el_abrigo()
+	_perchero_del_abrigo = null
 	_acomodar_la_camara_del_jinete()
 	
 	
@@ -1004,6 +1067,40 @@ func _punto_de_mira() -> Vector2:
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		return get_viewport().get_visible_rect().size * 0.5
 	return get_viewport().get_mouse_position()
+
+
+# Deja el puntero como corresponde al momento. Mientras se cocina el mouse queda tomado
+# por la ventana: no se sale de la pantalla y lo que se apunta es el centro, que es como
+# se juega en primera persona. Alt lo suelta para poder darle a los botones del HUD, y
+# apretarlo de nuevo lo vuelve a tomar.
+#
+# Con un panel abierto se suelta sí o sí, porque la tienda, el árbol y la pausa se
+# manejan con el mouse. Al cerrarlo vuelve a como lo tenía el jugador.
+#
+# Solo manda el gato de esta máquina: los otros tres no deciden nada sobre este mouse.
+func _acomodar_el_puntero() -> void:
+	if not is_multiplayer_authority():
+		return
+	if _puntero_suelto or input_synchronizer.interfaz_abierta:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _al_cambiar_la_interfaz(_abierta: bool) -> void:
+	_acomodar_el_puntero()
+
+
+# Al salir de la partida el puntero se devuelve, porque los menús se manejan con el
+# mouse y la ventana se lo quedaría tomado.
+func _exit_tree() -> void:
+	# Si el gato se va de la partida con el abrigo puesto, el abrigo vuelve al perchero.
+	# Si no, quedaría perdido por el resto de la jornada y nadie más podría armar una torre.
+	if is_instance_valid(_perchero_del_abrigo):
+		_perchero_del_abrigo.colgar_el_abrigo()
+		_perchero_del_abrigo = null
+	if is_multiplayer_authority():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func tomar_objeto() -> void:
 	var apuntado: Ingrediente = ingrediente_apuntado()

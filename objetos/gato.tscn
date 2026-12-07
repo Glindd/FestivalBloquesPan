@@ -20,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://bniedcgmcw2ga" path="res://audio/sfx/412017__skymary__cat-meow-short (1).wav" id="17_sfxmaullido"]
 [ext_resource type="AudioStream" uid="uid://dpaltvk2lms1q" path="res://audio/sfx/chop.ogg" id="18_sfxtrabajo"]
 [ext_resource type="AudioStream" uid="uid://da7xg42y5ta6g" path="res://audio/sfx/Ropa.wav" id="19_sfxropa"]
+[ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(2.176, 0.17325294, 4.199)
@@ -186,8 +187,13 @@ bones/28/rotation = Quaternion(0.565182, 0.58557755, -0.548993, 0.1904603)
 [node name="Label3D" type="Label3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 877950971) index="0" unique_id=282183671]
 transform = Transform3D(2.7599998, 0, -1.4210855e-14, 0, 2.7599998, 0, 1.4210855e-14, 0, 2.7599998, 3.8063977, 2.936767, 0.117203265)
 visible = false
+texture_filter = 4
+modulate = Color(1, 0.972549, 0.9254902, 1)
+outline_modulate = Color(0.2901961, 0.1960784, 0.1490196, 1)
 billboard = 2
 text = "miau"
+font = ExtResource("20_fuente")
+outline_size = 9
 
 [node name="Capa" type="Node3D" parent="GatoV5_Bone/Esqueleto/Skeleton3D/Cube" parent_id_path=PackedInt32Array(596813472, 877950971) index="1" unique_id=1954437118]
 transform = Transform3D(-4.3711392e-08, 0, -1, 0, 1, 0, 1, 0, -4.3711392e-08, 1.1474845, 3.3067675, 0.0006908691)

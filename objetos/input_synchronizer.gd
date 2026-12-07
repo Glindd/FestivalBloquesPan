@@ -12,9 +12,18 @@ extends MultiplayerSynchronizer
 @export var correr: bool = false
 @export var move_speed: float = 1
 
+## Avisa cuando se abre y cuando se cierra un panel. El gato lo escucha para soltar el
+## puntero del mouse mientras hay algo que apuntar con él y volver a tomarlo después.
+signal interfaz_cambiada(abierta: bool)
+
 ## Mientras hay un panel de interfaz abierto el gato deja de leer el teclado, para que
 ## no camine a ciegas mientras el jugador está mirando la pantalla.
-var interfaz_abierta: bool = false
+var interfaz_abierta: bool = false:
+	set(value):
+		if interfaz_abierta == value:
+			return
+		interfaz_abierta = value
+		interfaz_cambiada.emit(interfaz_abierta)
 
 
 
