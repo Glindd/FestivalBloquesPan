@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dtyaejpfjc5qh" path="res://objetos/Box.tscn" id="1_ayiuj"]
 [ext_resource type="Script" uid="uid://dqoe18ecql8p2" path="res://objetos/mesa_cocina.gd" id="2_ppp1j"]
 [ext_resource type="PackedScene" uid="uid://dldbs83cry8nm" path="res://Models/muebles/mesa.glb" id="3_ppp1j"]
+[ext_resource type="AudioStream" uid="uid://dpaltvk2lms1q" path="res://audio/sfx/chop.ogg" id="4_sfxmesa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oeyor"]
 size = Vector3(0.6, 0.25, 0.3)
@@ -31,3 +32,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.121358216, 0.5234796)
 
 [node name="Ingrediente3" type="Marker3D" parent="." index="5" unique_id=684968699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11442125, 0.1359235)
+
+[node name="SfxPreparar" type="AudioStreamPlayer3D" parent="." index="6" unique_id=224313895]
+stream = ExtResource("4_sfxmesa")
+max_distance = 20.0
+bus = &"SFX"

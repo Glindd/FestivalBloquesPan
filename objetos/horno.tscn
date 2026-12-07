@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dtyaejpfjc5qh" path="res://objetos/Box.tscn" id="1_obf72"]
 [ext_resource type="Script" uid="uid://bxhsn2y3rkao5" path="res://objetos/horno.gd" id="2_i3468"]
 [ext_resource type="PackedScene" uid="uid://bu8s7jxgb60n7" path="res://Models/horno/horno2.glb" id="3_weayk"]
+[ext_resource type="AudioStream" uid="uid://c80u7ffinunry" path="res://audio/sfx/265012__sethlind__toaster-oven-ding.wav" id="4_sfxhorno"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fh7lc"]
 animation = &"puerta-cerrada"
@@ -179,5 +180,10 @@ shape = SubResource("BoxShape3D_fh7lc")
 
 [node name="Ingrediente" type="Marker3D" parent="." index="2" unique_id=1500070912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07800293, 0.098211706, 0)
+
+[node name="SfxHornoListo" type="AudioStreamPlayer3D" parent="." index="3" unique_id=1852575248]
+stream = ExtResource("4_sfxhorno")
+max_distance = 25.0
+bus = &"SFX"
 
 [editable path="AnimatableBody3D/horno2"]

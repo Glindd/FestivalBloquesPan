@@ -11,7 +11,20 @@ extends Node
 const RUTA: String = "user://configuracion.cfg"
 const SECCION: String = "juego"
 
+## Las capas de sonido que se pueden subir y bajar por separado, cada una con el canal de
+## la mesa de mezcla al que manda. El orden es el que muestra el menú.
+const CAPAS_DE_SONIDO: Dictionary[String, String] = {
+	"general": "Master",
+	"musica": "Music",
+	"efectos": "SFX",
+	"interfaz": "UI",
+}
+
 const VOLUMEN_POR_DEFECTO: float = 0.8
+
+## Las capas parten arriba del todo porque el equilibrio entre ellas ya viene dado por la
+## mesa de mezcla del proyecto. Cada una se baja solo si a quien juega le molesta.
+const VOLUMEN_DE_CAPA_POR_DEFECTO: float = 1.0
 const SENSIBILIDAD_POR_DEFECTO: float = 0.005
 ## Entre qué valores se mueve la sensibilidad del mouse. El número que usa el gato es
 ## chico, así que el menú muestra un porcentaje dentro de este rango y no el número.
@@ -24,9 +37,20 @@ static var instance: Configuracion
 ## entere sin tener que preguntar en cada cuadro.
 signal cambiada
 
-var volumen: float = VOLUMEN_POR_DEFECTO
+## Cuánto está puesta cada capa, de 0 a 1, con las claves de CAPAS_DE_SONIDO.
+var volumenes: Dictionary[String, float] = {
+	"general": VOLUMEN_POR_DEFECTO,
+	"musica": VOLUMEN_DE_CAPA_POR_DEFECTO,
+	"efectos": VOLUMEN_DE_CAPA_POR_DEFECTO,
+	"interfaz": VOLUMEN_DE_CAPA_POR_DEFECTO,
+}
 var sensibilidad_del_mouse: float = SENSIBILIDAD_POR_DEFECTO
 var pantalla_completa: bool = false
+
+# Lo que la mesa de mezcla del proyecto le dio a cada canal. Ese es el equilibrio entre
+# capas que dejó armado el proyecto, y lo que elige quien juega se aplica encima y no en su
+# lugar, para no deshacerlo.
+var _volumen_base_db: Dictionary[String, float] = {}
 
 
 func _ready() -> void:
@@ -36,6 +60,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	_cargar()
+	_leer_la_mezcla_del_proyecto()
 	_aplicar_volumen()
 	# Al arrancar desde el editor la ventana no se toca. Las pruebas se corren con tres
 	# ventanas repartidas en la pantalla, y una que se va a pantalla completa tapa a las
@@ -55,8 +80,15 @@ func sensibilidad_en_fraccion() -> float:
 	return clampf((sensibilidad_del_mouse - SENSIBILIDAD_MINIMA) / ancho, 0.0, 1.0)
 
 
-func fijar_volumen(nuevo: float) -> void:
-	volumen = clampf(nuevo, 0.0, 1.0)
+## Cuánto está puesta una capa, de 0 a 1.
+func volumen_de(capa: String) -> float:
+	return float(volumenes.get(capa, VOLUMEN_DE_CAPA_POR_DEFECTO))
+
+
+func fijar_volumen_de(capa: String, nuevo: float) -> void:
+	if not CAPAS_DE_SONIDO.has(capa):
+		return
+	volumenes[capa] = clampf(nuevo, 0.0, 1.0)
 	_aplicar()
 	_guardar()
 
@@ -80,12 +112,24 @@ func _aplicar() -> void:
 	cambiada.emit()
 
 
+# El equilibrio del proyecto se lee una sola vez y antes de tocar nada, porque después de
+# aplicar una preferencia el canal ya no muestra el valor con el que venía.
+func _leer_la_mezcla_del_proyecto() -> void:
+	for capa: String in CAPAS_DE_SONIDO:
+		var canal: int = AudioServer.get_bus_index(CAPAS_DE_SONIDO[capa])
+		if canal >= 0:
+			_volumen_base_db[capa] = AudioServer.get_bus_volume_db(canal)
+
+
 func _aplicar_volumen() -> void:
-	var bus: int = AudioServer.get_bus_index("Master")
-	if bus < 0:
-		return
-	AudioServer.set_bus_mute(bus, is_zero_approx(volumen))
-	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(volumen, 0.0001)))
+	for capa: String in CAPAS_DE_SONIDO:
+		var canal: int = AudioServer.get_bus_index(CAPAS_DE_SONIDO[capa])
+		if canal < 0:
+			continue
+		var puesto: float = volumen_de(capa)
+		AudioServer.set_bus_mute(canal, is_zero_approx(puesto))
+		var base: float = float(_volumen_base_db.get(capa, 0.0))
+		AudioServer.set_bus_volume_db(canal, base + linear_to_db(maxf(puesto, 0.0001)))
 
 
 # En headless no hay ventana que cambiar, y pedirlo igual llena la consola de avisos.
@@ -101,7 +145,8 @@ func _cargar() -> void:
 	var archivo: ConfigFile = ConfigFile.new()
 	if archivo.load(RUTA) != OK:
 		return
-	volumen = clampf(float(archivo.get_value(SECCION, "volumen", VOLUMEN_POR_DEFECTO)), 0.0, 1.0)
+	for capa: String in CAPAS_DE_SONIDO:
+		volumenes[capa] = clampf(float(archivo.get_value(SECCION, "volumen_" + capa, volumenes[capa])), 0.0, 1.0)
 	sensibilidad_del_mouse = clampf(
 		float(archivo.get_value(SECCION, "sensibilidad", SENSIBILIDAD_POR_DEFECTO)),
 		SENSIBILIDAD_MINIMA, SENSIBILIDAD_MAXIMA)
@@ -110,7 +155,8 @@ func _cargar() -> void:
 
 func _guardar() -> void:
 	var archivo: ConfigFile = ConfigFile.new()
-	archivo.set_value(SECCION, "volumen", volumen)
+	for capa: String in CAPAS_DE_SONIDO:
+		archivo.set_value(SECCION, "volumen_" + capa, volumenes[capa])
 	archivo.set_value(SECCION, "sensibilidad", sensibilidad_del_mouse)
 	archivo.set_value(SECCION, "pantalla_completa", pantalla_completa)
 	archivo.save(RUTA)

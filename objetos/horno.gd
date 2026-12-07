@@ -97,6 +97,7 @@ func _hornear_en_todos(ruta_a_borrar: NodePath, ruta_escena: String, nombre_unic
 	get_tree().current_scene.add_child(nuevo)
 	nuevo.dejar_en_mueble(nodo_ing.global_position)
 	ingrediente = nuevo
+	$SfxHornoListo.play()
 
 
 # ---- consultas ----

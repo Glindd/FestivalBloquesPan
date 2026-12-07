@@ -28,6 +28,7 @@ const PIVOTE_AGUJA: Vector2 = Vector2(0.5, 0.958)
 # toma del primer valor útil que llega. Mientras no haya uno, la aguja se queda en el
 # amanecer en vez de quedar trabada en una duración falsa.
 var _tiempo_total: int = 0
+static var _ultimo_segundo_sonado: int = -1
 
 
 func _ready() -> void:
@@ -62,6 +63,12 @@ func mostrar_tiempo(segundos_restantes: int) -> void:
 	if _tiempo_total > 0:
 		avance = clampf(1.0 - float(segundos_restantes) / float(_tiempo_total), 0.0, 1.0)
 	aguja.rotation_degrees = lerpf(RELOJ_AMANECER, RELOJ_ANOCHECER, avance)
+
+	if segundos_restantes > 10:
+		_ultimo_segundo_sonado = -1
+	elif segundos_restantes > 0 and segundos_restantes != _ultimo_segundo_sonado:
+		_ultimo_segundo_sonado = segundos_restantes
+		AudioManager.play_ui(AudioManager.sfx_tick)
 
 
 func _acomodar_pivote() -> void:

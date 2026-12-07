@@ -19,6 +19,10 @@ run/main_scene="uid://buxla4a3c3k2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://xpkdgmyk2egx"
+
 [autoload]
 
 Debug="*res://autoloads/debug.gd"
@@ -28,6 +32,7 @@ GameManager="uid://b8a60luep3vjk"
 Recetario="res://objetos/recetas/recetario.tscn"
 Mejoras="res://objetos/mejoras/mejoras.tscn"
 Jornada="res://scripts/jornada.tscn"
+AudioManager="*uid://355853i1kyih"
 Configuracion="res://scripts/configuracion.tscn"
 BancoDePruebas="*res://autoloads/banco_de_pruebas.gd"
 
