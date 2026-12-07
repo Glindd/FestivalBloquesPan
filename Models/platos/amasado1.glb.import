@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxq132up6jomo"
-path="res://.godot/imported/amasado.glb-187e34bd6d663ca66b73a7728c0b5e62.scn"
+uid="uid://cgsi4uv8jxrwp"
+path="res://.godot/imported/amasado1.glb-f68e75d2c41b2750ba70668feb5c6352.scn"
 
 [deps]
 
-source_file="res://Models/platos/amasado.glb"
-dest_files=["res://.godot/imported/amasado.glb-187e34bd6d663ca66b73a7728c0b5e62.scn"]
+source_file="res://Models/platos/amasado1.glb"
+dest_files=["res://.godot/imported/amasado1.glb-f68e75d2c41b2750ba70668feb5c6352.scn"]
 
 [params]
 

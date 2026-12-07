@@ -183,6 +183,6 @@ shape = SubResource("BoxShape3D_fh7lc")
 transform = Transform3D(-0.010647736, 0, 0.9999433, 0, 1, 0, -0.9999433, 0, -0.010647736, 0, 0.7883789, 0)
 
 [node name="Ingrediente" type="Marker3D" parent="." index="2" unique_id=1500070912]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07800293, 0.09354061, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2366333, 0.6836285, 0)
 
 [editable path="AnimatableBody3D/horno"]

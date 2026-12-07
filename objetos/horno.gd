@@ -108,6 +108,7 @@ func _hornear_en_todos(ruta_a_borrar: NodePath, ruta_escena: String, nombre_unic
 	
 	animando = true
 	animation_tree.set("parameters/Transition/transition_request", "horneando")
+	await animation_tree.animation_finished
 	var nuevo: Ingrediente = escena.instantiate() as Ingrediente
 	nuevo.name = nombre_unico
 	get_tree().current_scene.add_child(nuevo)
