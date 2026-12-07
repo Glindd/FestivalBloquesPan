@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bmng82ys0g0x7" path="res://Models/GatoV5_Bone.glb" id="3_5vjbb"]
 [ext_resource type="PackedScene" uid="uid://di6skkic6oys7" path="res://hud/hud.tscn" id="4_a86pc"]
 [ext_resource type="Resource" uid="uid://0jt1wniw86x3" path="res://ui/emotes/emotes_base.tres" id="5_emotes"]
-[ext_resource type="PackedScene" uid="uid://bcvgt0g4rgq5d" path="res://Models/ChaquetaTemporal.blend" id="5_u3vet"]
+[ext_resource type="PackedScene" uid="uid://ddj18scr5xw1d" path="res://Models/ChaquetaTemporal.glb" id="5_u3vet"]
 [ext_resource type="PackedScene" path="res://ui/emotes/rueda_emotes.tscn" id="6_rueda"]
 [ext_resource type="PackedScene" path="res://ui/emotes/burbuja_emote.tscn" id="7_burbuja"]
 [ext_resource type="PackedScene" path="res://ui/cansancio/globo_cansancio.tscn" id="12_globo_cansancio"]
@@ -15,6 +15,11 @@
 [ext_resource type="PackedScene" uid="uid://xand64yanv2c" path="res://ui/cierre/cierre_de_dia.tscn" id="9_cierre"]
 [ext_resource type="PackedScene" path="res://ui/arbol/panel_arbol.tscn" id="11_arbol"]
 [ext_resource type="PackedScene" path="res://ui/pausa/menu_pausa.tscn" id="10_pausa"]
+[ext_resource type="AudioStream" uid="uid://cji3aat32e5rw" path="res://audio/sfx/handleSmallLeather2.ogg" id="15_sfxpasos"]
+[ext_resource type="AudioStream" uid="uid://busedyl3v56vx" path="res://audio/sfx/cloth2.ogg" id="16_sfxtela"]
+[ext_resource type="AudioStream" uid="uid://bniedcgmcw2ga" path="res://audio/sfx/412017__skymary__cat-meow-short (1).wav" id="17_sfxmaullido"]
+[ext_resource type="AudioStream" uid="uid://dpaltvk2lms1q" path="res://audio/sfx/chop.ogg" id="18_sfxtrabajo"]
+[ext_resource type="AudioStream" uid="uid://da7xg42y5ta6g" path="res://audio/sfx/Ropa.wav" id="19_sfxropa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(2.176, 0.17325294, 4.199)
@@ -235,3 +240,44 @@ jugador = NodePath("../..")
 [editable path="GatoV5_Bone"]
 
 [node name="PanelArbol" parent="InGameUI" instance=ExtResource("11_arbol")]
+
+[node name="SfxPasos" type="AudioStreamPlayer3D" parent="." unique_id=814526546]
+stream = ExtResource("15_sfxpasos")
+volume_db = -4.0
+pitch_scale = 1.3
+max_distance = 30.0
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="SfxSalto" type="AudioStreamPlayer3D" parent="." unique_id=8320174]
+stream = ExtResource("16_sfxtela")
+pitch_scale = 1.4
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxSubirGato" type="AudioStreamPlayer3D" parent="." unique_id=1967601623]
+stream = ExtResource("16_sfxtela")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxBajarGato" type="AudioStreamPlayer3D" parent="." unique_id=1521387847]
+stream = ExtResource("16_sfxtela")
+pitch_scale = 0.6
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxMaullido" type="AudioStreamPlayer3D" parent="." unique_id=720095538]
+stream = ExtResource("17_sfxmaullido")
+volume_db = -10.0
+max_distance = 35.0
+bus = &"SFX"
+
+[node name="SfxTrabajo" type="AudioStreamPlayer3D" parent="." unique_id=1487196568]
+stream = ExtResource("18_sfxtrabajo")
+max_distance = 25.0
+bus = &"SFX"
+
+[node name="SfxCuero" type="AudioStreamPlayer3D" parent="." unique_id=76322765]
+stream = ExtResource("19_sfxropa")
+volume_db = -18.0
+bus = &"SFX"

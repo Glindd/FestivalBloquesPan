@@ -115,8 +115,8 @@ var _tope_de_aguante: float = SEGUNDOS_DE_AGUANTE
 
 @onready var arriba_de: Area3D = $ArribaDe
 @onready var globo_cansancio: GloboCansancio = $GloboCansancio
-## Dentro del abrigo viaja además una copia del cuerpo del gato, así que la tela hay que
-## identificarla por su nodo y no por estar colgando del abrigo.
+## El tinte recorre todas las mallas del gato, incluida la del abrigo, así que la tela
+## hay que identificarla por su nodo para no pintarla del color del pelaje.
 const RUTA_DE_LA_TELA: NodePath = ^"ChaquetaTemporal/Cilindro"
 
 @onready var capa: Node3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Capa
@@ -127,6 +127,12 @@ var curAnim: int = IDLE
 @onready var run: float = 0
 @export var idle2: float = 0
 @export var blend_speed: int = 15
+var _cooldown_paso: float = 0.0
+var _tiempo_en_aire: float = 0.0
+var _pos_anterior: Vector3 = Vector3.ZERO
+var _cooldown_cuero: float = 0.0
+# La lee el gato de arriba para saber si el de abajo esta caminando.
+var esta_caminando: bool = false
 
 @onready var label_3d: Label3D = $GatoV5_Bone/Esqueleto/Skeleton3D/Cube/Label3D
 
@@ -156,6 +162,17 @@ var _error_de_red: Vector3 = Vector3.ZERO
 # tirón, más bajo queda suave pero el gato va más atrasado de lo que de verdad está.
 const VELOCIDAD_DE_CORRECCION: float = 10.0
 
+# Hacia dónde mira el gato de otra máquina. El aviso llega veinte veces por segundo, así
+# que en vez de pegar la cámara de un salto se guarda el rumbo y se llega arrastrando,
+# igual que con la posición. El salto se nota sobre todo en lo que el gato lleve en la
+# mano, que cuelga a casi un metro del eje de giro y pega un tirón en cada aviso.
+var _rumbo_de_red: Vector3 = Vector3.ZERO
+var _tiene_rumbo_de_red: bool = false
+
+# Qué tan rápido se alcanza ese rumbo. Está puesto para cubrir casi todo el camino antes
+# de que llegue el aviso siguiente, así que el gato queda suave sin ir girando atrasado.
+const VELOCIDAD_DE_GIRO: float = 18.0
+
 # El largo del brazo de cámara cuando el jugador camina normal. Cada vez que una
 # animación lo aleja para mostrar al gato entero, este número sirve para notarlo.
 var _largo_normal_de_camara: float = 0.0
@@ -163,6 +180,7 @@ var _alto_normal_de_camara: float = 0.0
 #var was_colliding: Ingrediente = null
 
 func _ready() -> void:
+	_pos_anterior = global_position
 	sync_timer.timeout.connect(_on_sync_timeout)
 	
 	arriba_de.body_entered.connect(_on_arriba_de_body_entered)
@@ -302,10 +320,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			deg_to_rad(camera_max_pitch)
 		)
 
-# Los gatos de los demás llegan diez veces por segundo. En vez de pegarlos de un salto a
-# la posición que avisó su dueño, se arrastra la diferencia de a poco mientras el gato
-# sigue caminando por su cuenta. Así el cuerpo, y con él lo que lleve en la mano, se ve
-# andando y no dando tirones.
 # La sensibilidad sale de los ajustes del jugador. Mientras no haya ajustes cargados se
 # usa la del inspector, que es la que trae la escena.
 func _sensibilidad_del_mouse() -> float:
@@ -314,12 +328,33 @@ func _sensibilidad_del_mouse() -> float:
 	return mouse_sensitivy
 
 
+# Los gatos de los demás llegan veinte veces por segundo. En vez de pegarlos de un salto a
+# donde avisó su dueño, se arrastra la diferencia de a poco mientras el gato sigue
+# caminando y girando por su cuenta. Así el cuerpo, y con él lo que lleve en la mano, se ve
+# andando y no dando tirones.
 func _process(delta: float) -> void:
-	if is_multiplayer_authority() or _error_de_red.is_zero_approx():
+	if is_multiplayer_authority():
+		return
+	_acomodar_el_rumbo(delta)
+	if _error_de_red.is_zero_approx():
 		return
 	var paso: Vector3 = _error_de_red * clampf(delta * VELOCIDAD_DE_CORRECCION, 0.0, 1.0)
 	global_position += paso
 	_error_de_red -= paso
+
+
+# Arrastra la cámara del gato de otra máquina hacia el último rumbo que avisó su dueño. El
+# giro se toma por el lado corto, así que pasar por detrás no manda al gato dando la vuelta
+# entera.
+func _acomodar_el_rumbo(delta: float) -> void:
+	if not _tiene_rumbo_de_red:
+		return
+	var paso: float = clampf(delta * VELOCIDAD_DE_GIRO, 0.0, 1.0)
+	spring_arm_3d.rotation = Vector3(
+		lerp_angle(spring_arm_3d.rotation.x, _rumbo_de_red.x, paso),
+		lerp_angle(spring_arm_3d.rotation.y, _rumbo_de_red.y, paso),
+		lerp_angle(spring_arm_3d.rotation.z, _rumbo_de_red.z, paso)
+	)
 	
 func handle_animation(delta: float) -> void:
 	match curAnim:
@@ -356,6 +391,55 @@ func _physics_process(delta: float) -> void:
 			comportamiento_arriba(delta)
 		Posicion.ABAJO_D:
 			comportamiento_abajo(delta)
+	_sonar_los_pasos(delta)
+	_sonar_la_ropa(delta)
+
+
+func _sonar_los_pasos(delta: float) -> void:
+	var vel_horizontal: float = 0.0
+	var en_suelo: bool = false
+	if is_multiplayer_authority():
+		_tiempo_en_aire = 0.0 if is_on_floor() else _tiempo_en_aire + delta
+		vel_horizontal = Vector2(velocity.x, velocity.z).length()
+		en_suelo = _tiempo_en_aire < 0.12
+	else:
+		var desplazamiento: Vector3 = global_position - _pos_anterior
+		var dt: float = maxf(delta, 0.001)
+		vel_horizontal = Vector2(desplazamiento.x, desplazamiento.z).length() / dt
+		en_suelo = absf(desplazamiento.y / dt) < 0.35
+	_pos_anterior = global_position
+
+	var en_movimiento: bool = posicion_actual == Posicion.LIBRE or posicion_actual == Posicion.ABAJO_D
+	esta_caminando = en_movimiento and vel_horizontal > 0.15 and en_suelo and not is_emoteando
+	if not esta_caminando:
+		_cooldown_paso = 0.0
+		return
+
+	_cooldown_paso -= delta
+	if _cooldown_paso <= 0.0:
+		$SfxPasos.pitch_scale = randf_range(1.15, 1.45)
+		$SfxPasos.play()
+		_cooldown_paso = 0.36 if vel_horizontal >= 2.4 else 0.70
+
+
+# Al que va arriba se le oye la ropa cada tanto mientras el de abajo camina.
+func _sonar_la_ropa(delta: float) -> void:
+	var sfx_cuero: AudioStreamPlayer3D = get_node_or_null("SfxCuero")
+	if sfx_cuero == null:
+		return
+	var va_arriba: bool = posicion_actual == Posicion.ARRIBA_DE and is_instance_valid(gato_base)
+	var va_arriba_caminando: bool = va_arriba and gato_base.esta_caminando
+	if not va_arriba_caminando:
+		_cooldown_cuero = 0.0
+		if sfx_cuero.playing:
+			sfx_cuero.stop()
+		return
+
+	_cooldown_cuero -= delta
+	if _cooldown_cuero <= 0.0 and not sfx_cuero.playing:
+		sfx_cuero.pitch_scale = randf_range(0.76, 0.98)
+		sfx_cuero.play()
+		_cooldown_cuero = randf_range(1.6, 2.3)
 
 
 # El aguante lo cuenta cada máquina por su cuenta, igual que la paciencia del cliente: así
@@ -508,6 +592,8 @@ func comportamiento_normal(delta: float) -> void:
 		if is_on_floor():
 			curAnim = IDLE
 			velocity.y = jump_speed
+			$SfxSalto.pitch_scale = randf_range(1.3, 1.4)
+			$SfxSalto.play()
 		input_synchronizer.jump = false
 		
 	handle_animation(delta)
@@ -720,9 +806,8 @@ func rpc_sincronizar_apilamiento(ruta_gato_base: NodePath) -> void:
 	# máquinas no se dibuja.
 	#
 	# Al de abajo le cuelga justo delante de la cámara y le llena de beige los pocos
-	# círculos que el velo le abre. Al de arriba le tapa su propio gato: el modelo del
-	# abrigo no trae solo la tela, trae además un cuerpo de gato entero que queda sin
-	# animar, en pose de reposo y encima del suyo, y eso es lo que le estorbaba la vista.
+	# círculos que el velo le abre, y al de arriba le queda la tela colgando sobre su
+	# propio gato, tapándole la vista.
 	#
 	# Es una decisión local: cada quien decide qué muestra, y por eso no se replica.
 	self.capa.visible = not (is_multiplayer_authority() or base.is_multiplayer_authority())
@@ -760,10 +845,13 @@ func rpc_sincronizar_desmonte() -> void:
 	
 	#collision_shape_3d.set_deferred("disabled", false)
 	arriba_de.set_deferred("monitoring", true)
+	$SfxSubirGato.pitch_scale = randf_range(0.95, 1.1)
+	$SfxSubirGato.play()
 
 	if is_multiplayer_authority():
 		velocity.y = jump_speed
 		velocity.z = -4.0
+	$SfxBajarGato.play()
 
 func _ajustar_camara(largo: float, alto:float) -> void:
 	spring_arm_3d.spring_length += largo
@@ -793,6 +881,8 @@ func mostrar_emote(id: StringName) -> void:
 	burbuja_emote.mostrar(emote.icono, emote.duracion_burbuja)
 	if emote.tiene_animacion():
 		_reproducir_emote_animado(emote.animacion_oneshot, emote.animacion_duracion)
+	$SfxMaullido.pitch_scale = randf_range(0.9, 1.15)
+	$SfxMaullido.play()
 
 @rpc("any_peer","call_local","reliable")
 func trigger_emotiza1() -> void:
@@ -833,12 +923,14 @@ func _ejecutar_animacion_emotiza(duracion: float) -> void:
 	_ajustar_camara(3,1)
 	var t_desarrollo: float = max(0.0, duracion - t_inicio *2)
 	action_state_machine.travel("Inicio")
+	$SfxTrabajo.play()
 
 	var tween_in: Tween = create_tween()
 	tween_in.tween_property(animation_tree, "parameters/Accion/blend_amount", 1.0, 0.15)
 	
 	await get_tree().create_timer(t_inicio + t_desarrollo).timeout
 	action_state_machine.travel("Fin")
+	$SfxTrabajo.stop()
 	await get_tree().create_timer(t_inicio-0.2).timeout
 	_ajustar_camara(-3,-1)
 	var tween_out: Tween = create_tween()
@@ -862,8 +954,11 @@ func _sync(pos: Vector3, vel: Vector3) -> void:
 	velocity = vel
 
 @rpc("call_local","unreliable")
-func _sync2(rot:Vector3) -> void:
-	spring_arm_3d.rotation = spring_arm_3d.rotation.lerp(rot, 1)
+func _sync2(rot: Vector3) -> void:
+	if is_multiplayer_authority():
+		return
+	_rumbo_de_red = rot
+	_tiene_rumbo_de_red = true
 	
 # funciones auxiliares tomar objetos
 ## El ingrediente que el gato tiene al frente y podría tomar, o null si no hay ninguno
