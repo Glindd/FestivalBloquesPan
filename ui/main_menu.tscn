@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://buxla4a3c3k2"]
+[gd_scene load_steps=30 format=3 uid="uid://buxla4a3c3k2"]
 
 [ext_resource type="Theme" uid="uid://c1h8f62iw8uqo" path="res://ui/Theme/panacats_theme.tres" id="1_tema"]
 [ext_resource type="Script" uid="uid://cnbk17iq1x68f" path="res://ui/main_menu.gd" id="2_p6ygj"]
@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" path="res://ui/puntero_foco.tscn" id="14_puntero"]
 [ext_resource type="Texture2D" uid="uid://bbnpem1lhw3qp" path="res://assets/ui/menus/boton_largo_opciones.png" id="15_opciones"]
 [ext_resource type="PackedScene" path="res://ui/ajustes/menu_ajustes.tscn" id="16_ajustes"]
-[ext_resource type="PackedScene" path="res://ui/cutscene/cutscene.tscn" id="17_cutscene"]
 [ext_resource type="PackedScene" path="res://ui/puntajes/puntajes.tscn" id="18_puntajes"]
 [ext_resource type="PackedScene" path="res://ui/como_jugar/como_jugar.tscn" id="19_como"]
 
@@ -448,7 +447,4 @@ layout_mode = 1
 unique_name_in_owner = true
 
 [node name="ComoJugarPanel" parent="." instance=ExtResource("19_como")]
-unique_name_in_owner = true
-
-[node name="Cutscene" parent="." instance=ExtResource("17_cutscene")]
 unique_name_in_owner = true

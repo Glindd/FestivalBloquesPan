@@ -81,6 +81,11 @@ var _dia_cerrado: bool = false
 # que es el que decide cuándo arranca el día siguiente.
 var _listos_para_el_dia: Array[int] = []
 
+# Si la panadería todavía no abre porque se está contando el cuento de entrada. El reloj
+# del juego corre desde que se abre la ventana, así que sin esta marca el día se podría
+# cerrar mientras alguien lee.
+var _esperando_el_cuento: bool = false
+
 # Cuántas entregas seguidas lleva la panadería sin que se le enfríe la racha.
 var _racha: int = 0
 
@@ -192,6 +197,27 @@ func anotar_cliente_perdido() -> void:
 	_anotar.rpc(0, 0, 1)
 
 
+## Lo llama la interfaz al entrar a la partida, antes de contar el cuento de entrada.
+## Hasta que se termine de contar el día no se cierra, así que leer no cuesta jornada.
+func esperar_el_cuento() -> void:
+	if not multiplayer.is_server():
+		return
+	_fijar_la_espera.rpc(true)
+
+
+## Si la panadería todavía no abre porque se está contando el cuento de entrada. Lo
+## preguntan la música, que hasta que el día arranque no tiene que mirar el reloj, y
+## la recepción, que hasta entonces no manda clientes al mostrador.
+func contando_el_cuento() -> bool:
+	return _esperando_el_cuento
+
+
+## Lo llama la interfaz cuando se acabó el cuento de entrada, que es cuando la panadería
+## abre de verdad. El primer día arranca ahí, con el reloj entero.
+func empezar_la_partida() -> void:
+	_empezar_la_partida.rpc()
+
+
 ## Lo llama la interfaz cuando el jugador aprieta seguir en la pantalla de cierre. El
 ## día siguiente arranca recién cuando lo apretaron todos.
 func pedir_siguiente_dia() -> void:
@@ -298,6 +324,21 @@ func _pedir_reinicio() -> void:
 
 
 @rpc("any_peer", "call_local", "reliable")
+func _empezar_la_partida() -> void:
+	if not multiplayer.is_server():
+		return
+	_fijar_la_espera.rpc(false)
+	_empezar_dia.rpc(1)
+	if GameManager.instance:
+		GameManager.instance.update_time_rpc.rpc(duracion_del_dia)
+
+
+@rpc("authority", "call_local", "reliable")
+func _fijar_la_espera(esperando: bool) -> void:
+	_esperando_el_cuento = esperando
+
+
+@rpc("any_peer", "call_local", "reliable")
 func _pedir_siguiente_dia() -> void:
 	if not multiplayer.is_server():
 		return
@@ -350,6 +391,8 @@ func _empezar_dia(numero: int) -> void:
 
 
 func _al_cambiar_el_reloj(segundos_restantes: int) -> void:
+	if _esperando_el_cuento:
+		return
 	if segundos_restantes > 0 or _dia_cerrado:
 		return
 	if not multiplayer.is_server():

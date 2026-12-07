@@ -24,6 +24,12 @@ func _iniciar_proximo_cliente() -> void:
 	timer.start(tiempo_aleatorio)
 
 func _spawnear_cliente() -> void:
+	# Mientras se cuenta el cuento de entrada la panadería no ha abierto, así que no
+	# llega nadie al mostrador. Se vuelve a poner el reloj igual, para que el primer
+	# cliente aparezca al rato de que los gatos entren a la pista.
+	if Jornada.instance and Jornada.instance.contando_el_cuento():
+		_iniciar_proximo_cliente()
+		return
 	var puestos_libres = puestos_clientes.filter(func(p): return not p.ocupado)
 	
 	if puestos_libres.size() > 0:

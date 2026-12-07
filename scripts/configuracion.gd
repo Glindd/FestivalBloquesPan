@@ -20,16 +20,25 @@ const CAPAS_DE_SONIDO: Dictionary[String, String] = {
 	"interfaz": "UI",
 }
 
-const VOLUMEN_POR_DEFECTO: float = 0.8
+## Con cuánto volumen general arranca el juego la primera vez. A tope la panadería
+## suena fuerte de más, y subirlo es más cómodo que descubrirlo a gritos.
+const VOLUMEN_POR_DEFECTO: float = 0.5
 
 ## Las capas parten arriba del todo porque el equilibrio entre ellas ya viene dado por la
 ## mesa de mezcla del proyecto. Cada una se baja solo si a quien juega le molesta.
 const VOLUMEN_DE_CAPA_POR_DEFECTO: float = 1.0
-const SENSIBILIDAD_POR_DEFECTO: float = 0.005
+
 ## Entre qué valores se mueve la sensibilidad del mouse. El número que usa el gato es
 ## chico, así que el menú muestra un porcentaje dentro de este rango y no el número.
 const SENSIBILIDAD_MINIMA: float = 0.001
 const SENSIBILIDAD_MAXIMA: float = 0.015
+
+## En qué parte de ese rango arranca la sensibilidad la primera vez, de 0 a 1. Se
+## escribe como fracción y no como número suelto para que siga siendo la misma marca
+## del menú si algún día se corren los extremos.
+const FRACCION_DE_SENSIBILIDAD_POR_DEFECTO: float = 0.75
+const SENSIBILIDAD_POR_DEFECTO: float = SENSIBILIDAD_MINIMA \
+		+ FRACCION_DE_SENSIBILIDAD_POR_DEFECTO * (SENSIBILIDAD_MAXIMA - SENSIBILIDAD_MINIMA)
 
 static var instance: Configuracion
 

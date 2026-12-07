@@ -10,14 +10,10 @@ extends Control
 # lámina que todavía no tiene su acuarela muestra solo el texto, y el día que el archivo
 # aparezca en la carpeta la lámina lo toma sola, sin tocar nada de código.
 #
-# El cuento del final lo ven los cuatro a la vez, así que la lámina la pasa cualquiera y
-# corre en las cuatro pantallas. El aviso sale por el nodo que lo pidió, que es el único
-# con la misma ruta en todas las máquinas, y de ahí cada una se lo entrega a la cutscene
-# que tiene puesta, que es la del gato de esa máquina y no la del que apretó.
-#
-# El cuento de entrada va por fuera de eso. Se cuenta en el menú, donde esta copia no
-# existe en las otras máquinas, así que ahí el aviso no sale a la red: quien lo pide lo
-# resuelve solo.
+# Los dos cuentos se ven a la vez en todas las máquinas, así que la lámina la pasa
+# cualquiera y corre en todas las pantallas. El aviso sale por el nodo que lo pidió, que
+# es el único con la misma ruta en todas las máquinas, y de ahí cada una se lo entrega a
+# la cutscene que tiene puesta, que es la del gato de esa máquina y no la del que apretó.
 
 ## Se emite al pasar la última lámina o al saltarse el cuento.
 signal terminada

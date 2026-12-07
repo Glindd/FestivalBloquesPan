@@ -22,6 +22,11 @@ const FONDO_DERROTA: String = "res://assets/ui/ilustraciones/fondo_derrota.png"
 ## igual, y a oscuras se pierde, así que en esas dos pantallas se deja apenas un velo.
 const VELO_CON_ACUARELA: float = 0.3
 
+## Cuánto queda del papel del marco cuando hay acuarela detrás. Se le baja solo al
+## papel, así que el título, las estrellas, las filas, los botones y el sello se siguen
+## viendo enteros y el dibujo asoma por detrás de las cifras.
+const PAPEL_CON_ACUARELA: float = 0.68
+
 ## Se emite cuando el jugador aprieta seguir.
 signal continuado
 
@@ -41,6 +46,7 @@ signal salido
 @export var dibujo_clientes_perdidos: Texture2D
 
 @onready var oscurecer: Panel = $Oscurecer
+@onready var marco: Panel = $Marco
 @onready var titulo: Label = %Titulo
 @onready var meta_mostrada: Label = %Meta
 @onready var estrellas: HBoxContainer = %Estrellas
@@ -155,10 +161,12 @@ func _poner_el_fondo(desenlace: Jornada.Desenlace) -> void:
 		fondo.texture = null
 		fondo.hide()
 		oscurecer.modulate.a = 1.0
+		marco.self_modulate.a = 1.0
 		return
 	fondo.texture = load(ruta) as Texture2D
 	fondo.show()
 	oscurecer.modulate.a = VELO_CON_ACUARELA
+	marco.self_modulate.a = PAPEL_CON_ACUARELA
 
 
 # Qué botones tienen sentido según cómo terminó el día. Perdiendo no se sigue, y el

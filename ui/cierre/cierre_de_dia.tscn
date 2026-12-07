@@ -67,6 +67,7 @@ grow_vertical = 2
 
 [node name="Estrellas" type="HBoxContainer" parent="Marco" unique_id=1345979717]
 unique_name_in_owner = true
+z_index = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0

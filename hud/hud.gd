@@ -131,6 +131,7 @@ func _preparar_jornada() -> void:
 		return
 	Jornada.instance.avance_cambiado.connect(_al_cambiar_el_avance)
 	_al_cambiar_el_avance(Jornada.instance.monedas_del_dia(), Jornada.instance.meta_de_monedas)
+	_contar_el_cuento_de_entrada()
 	if cierre == null:
 		return
 	Jornada.instance.dia_terminado.connect(_al_terminar_el_dia)
@@ -139,6 +140,41 @@ func _preparar_jornada() -> void:
 	cierre.continuado.connect(_al_empezar_otro_dia)
 	cierre.reiniciado.connect(_al_empezar_de_nuevo)
 	cierre.salido.connect(_al_volver_al_menu)
+
+# El cuento de entrada se cuenta acá, ya dentro de la partida y con todos conectados.
+# La lámina la pasa cualquiera y corre en todas las pantallas, igual que el cuento del
+# final, así que nadie entra a la panadería mientras otro sigue leyendo.
+func _contar_el_cuento_de_entrada() -> void:
+	Jornada.instance.esperar_el_cuento()
+	if cutscene == null:
+		AudioManager.iniciar_musica_de_partida()
+		_abrir_la_panaderia()
+		return
+	# El HUD queda listo antes que sus hermanos y antes que el gato, así que a esta
+	# altura la cutscene todavía no tiene armados sus nodos ni el gato su
+	# sincronizador. Se espera el cuadro que falta para que estén todos en pie.
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	_cambiar_marca_de_interfaz(true)
+	hud.hide()
+	cutscene.reproducir(Cutscene.APERTURA, Cutscene.TITULO_APERTURA,
+			AudioManager.music_cutscene_intro, true)
+	await cutscene.terminada
+	if not is_inside_tree():
+		return
+	_cambiar_marca_de_interfaz(false)
+	hud.visible = is_multiplayer_authority()
+	AudioManager.iniciar_musica_de_partida()
+	_abrir_la_panaderia()
+
+
+# La panadería abre con el reloj entero. Lo pide solo el anfitrión, que es el que lleva
+# la jornada, para que el día no arranque una vez por jugador.
+func _abrir_la_panaderia() -> void:
+	if Jornada.instance and multiplayer.is_server():
+		Jornada.instance.empezar_la_partida()
+
 
 func _al_cambiar_el_avance(monedas: int, meta: int) -> void:
 	if meta <= 0:

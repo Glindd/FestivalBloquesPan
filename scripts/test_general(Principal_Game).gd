@@ -5,10 +5,10 @@ extends Node3D
 @onready var players: Node3D = $Players
 @onready var player_spawner: MultiplayerSpawner = $PlayerSpawner
 
-## El reloj del día echa a andar junto con el juego y no con la partida, así que cuando el
-## menú y el lobby se alargan la partida parte con el reloj ya gastado. La música no le
-## hace caso hasta verlo con tiempo de sobra, para que un reloj vencido no le largue el
-## remate en los primeros segundos.
+## El reloj del juego echa a andar junto con la ventana, y el de la jornada lo pone en
+## hora recién cuando se termina de contar el cuento de entrada. La música no le hace
+## caso hasta verlo con tiempo de sobra, para que el reloj de antes de abrir la
+## panadería no le largue el remate en los primeros segundos.
 const SEGUNDOS_PARA_FIARSE_DEL_RELOJ: int = 30
 
 var _reloj_armado: bool = false
@@ -16,7 +16,8 @@ var _dia_cerrado: bool = false
 
 
 func _ready() -> void:
-	AudioManager.iniciar_musica_de_partida()
+	# La música de la partida arranca cuando se acaba el cuento de entrada, que es lo
+	# primero que se ve al entrar. Partirla acá le pisaba la suya al cuento.
 	_seguir_el_reloj()
 	player_spawner.spawn_function = _spawn_player
 	if not multiplayer.is_server():
@@ -39,6 +40,10 @@ func _seguir_el_reloj() -> void:
 
 
 func _al_cambiar_el_reloj(segundos_restantes: int) -> void:
+	# Mientras se cuenta el cuento de entrada el reloj corre pero el día todavía no
+	# empieza, así que a quien lee despacio le caería el remate encima del cuento.
+	if Jornada.instance and Jornada.instance.contando_el_cuento():
+		return
 	if not _reloj_armado:
 		_reloj_armado = segundos_restantes > SEGUNDOS_PARA_FIARSE_DEL_RELOJ
 		return
