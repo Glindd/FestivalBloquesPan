@@ -617,7 +617,15 @@ func texto_del_paso() -> String:
 ##
 ## Jugando solo, o fuera de la parte que se hace de a dos, se suben todos como siempre.
 func deja_subirse(otro: Player) -> bool:
-	if not _corriendo or _roles.is_empty() or _mi_rol == Rol.SOLO:
+	if not _corriendo:
+		return true
+	# Sin roles repartidos no se sube nadie. El reparto se hace recién cuando llegaron
+	# todos al perchero, así que antes de eso una torre armada por su cuenta deja al que
+	# iba arriba abajo, o al que tenía que mirar metido en la torre, y el paso siguiente
+	# le pide a cada uno algo que ya no puede hacer.
+	if _roles.is_empty():
+		return false
+	if _mi_rol == Rol.SOLO:
 		return true
 	if _mi_rol != Rol.ARRIBA:
 		return false

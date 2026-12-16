@@ -81,7 +81,7 @@ func usa_q(jugador: Player) -> bool:
 # Las mismas tres cosas que ofrece el cartel: preparar lo que está armado, llevarse
 # lo que quedó listo o recuperar lo último que alguien dejó.
 func usa_e(jugador: Player) -> bool:
-	if pasos.get(_llave_de_la_mesa(), dummy_ing) != dummy_ing and _receta_sin_comprar() == null:
+	if not is_instance_valid(ingrediente_listo) and not _lo_que_se_puede_preparar().is_empty():
 		return true
 	if is_instance_valid(jugador.objeto_en_mano):
 		return false
@@ -96,16 +96,18 @@ func _execute_interaction() -> void:
 
 	var quien: int = _quien_apreto()
 	var jugador: Player = _get_player_by_peer_id(quien)
-	var siguiente: PackedScene = _buscar_en_pasos()
 
-	# Solo se prepara lo que ya se compró. Con la receta todavía bajo llave la mesa
-	# no se queda trabada: E sigue sirviendo para recuperar lo que hay encima y armar
-	# algo que sí se pueda preparar.
-	if siguiente != null and siguiente != dummy_ing and _receta_sin_comprar() == null:
+	# Se prepara lo mejor que se pueda armar con lo que hay encima, que no siempre es
+	# todo. Dejando los tres de una receta que todavía no se compra, con dos de ellos se
+	# puede hacer igual la que sí se sabe hacer, y el que sobra se queda en la mesa.
+	var usados: Array[Ingrediente] = _lo_que_se_puede_preparar()
+	if not is_instance_valid(ingrediente_listo) and not usados.is_empty():
 		var rutas_a_borrar: Array = []
-		for ing: Ingrediente in ingredientes:
-			if is_instance_valid(ing):
-				rutas_a_borrar.append(ing.get_path())
+		var nombres: Array[String] = []
+		for ing: Ingrediente in usados:
+			rutas_a_borrar.append(ing.get_path())
+			nombres.push_back(ing.nombre_ingrediente)
+		var siguiente: PackedScene = pasos[_llave_de(nombres)]
 		_cocinar_en_todos.rpc(rutas_a_borrar, siguiente.resource_path, "Ingrediente_" + str(Time.get_ticks_msec()))
 		return
 		
@@ -161,12 +163,17 @@ func _sacar_el_listo() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _cocinar_en_todos(rutas_a_borrar: Array, ruta_escena: String, nombre_unico: String) -> void:
+	# Se sacan solo los que entraron en la receta. Lo que no se usó se queda en la mesa y
+	# se corre a los primeros puestos, para que el siguiente que dejen no caiga encima.
 	for ruta: NodePath in rutas_a_borrar:
 		var viejo: Node = get_node_or_null(ruta)
+		var donde: int = ingredientes.find(viejo)
+		if donde >= 0:
+			ingredientes.remove_at(donde)
+			nom_ingredientes.remove_at(donde)
 		if viejo:
 			viejo.queue_free()
-	ingredientes.clear()
-	nom_ingredientes.clear()
+	_acomodar_lo_que_quedo()
 	$SfxPreparar.pitch_scale = randf_range(0.95, 1.05)
 	$SfxPreparar.play()
 
@@ -195,20 +202,71 @@ func _receta_sin_comprar() -> RecetaDef:
 	return Recetario.instance.recetas.buscar_por_ingredientes(nom_ingredientes)
 
 
-func _buscar_en_pasos() -> PackedScene:
-	var llave: String = _llave_de_la_mesa()
-	if llave in pasos.keys():
-		return pasos[llave]
-	return dummy_ing
+# Qué ingredientes de los que hay encima entran en la receta que conviene preparar. Es la
+# más larga de las que ya se compraron y que se pueden armar con lo que hay, aunque sobre
+# algo: así, dejando harina, agua y mantequilla sin tener comprada la tarta, con la harina
+# y el agua se hace igual el pan amasado y la mantequilla se queda en la mesa.
+#
+# Devuelve la lista vacía cuando no hay nada que preparar.
+func _lo_que_se_puede_preparar() -> Array[Ingrediente]:
+	var mejor: Array[Ingrediente] = []
+	for llave: String in pasos:
+		if pasos[llave] == dummy_ing:
+			continue
+		var pedidos: Array[String] = []
+		for nombre: String in llave.split("+"):
+			pedidos.push_back(nombre)
+		if pedidos.size() <= mejor.size():
+			continue
+		var usados: Array[Ingrediente] = _sacar_de_la_mesa(pedidos)
+		if usados.is_empty():
+			continue
+		if not _ya_se_compro(pedidos):
+			continue
+		mejor = usados
+	return mejor
 
 
-# Los nombres de lo que hay sobre la mesa, ordenados y unidos con +, que es la forma en
-# que están escritas las llaves de la lista de pasos. Se ordena una copia y no el arreglo
-# de la mesa, porque ese arreglo tiene que quedar en el mismo orden en todas las máquinas.
-func _llave_de_la_mesa() -> String:
-	var nombres: Array[String] = nom_ingredientes.duplicate()
-	nombres.sort()
-	return "+".join(PackedStringArray(nombres))
+# Los ingredientes de la mesa que calzan con esos nombres, uno por nombre. Lista vacía si
+# falta alguno.
+func _sacar_de_la_mesa(nombres: Array[String]) -> Array[Ingrediente]:
+	var encontrados: Array[Ingrediente] = []
+	for nombre: String in nombres:
+		for ing: Ingrediente in ingredientes:
+			if not is_instance_valid(ing) or ing in encontrados:
+				continue
+			if ing.nombre_ingrediente == nombre:
+				encontrados.push_back(ing)
+				break
+	if encontrados.size() != nombres.size():
+		return []
+	return encontrados
+
+
+# Si la panadería ya sabe hacer la receta de esos ingredientes. Sin recetario a mano se
+# deja preparar, que es como se comportaba la mesa antes de que las recetas se compraran.
+func _ya_se_compro(nombres: Array[String]) -> bool:
+	if Recetario.instance == null:
+		return true
+	return Recetario.instance.buscar_desbloqueada(nombres) != null
+
+
+# Corre a los primeros puestos lo que quedó sobre la mesa, que es lo que no entró en la
+# receta recién preparada.
+func _acomodar_lo_que_quedo() -> void:
+	for i: int in ingredientes.size():
+		var ing: Ingrediente = ingredientes[i]
+		if is_instance_valid(ing) and i < nodos_pos.size():
+			ing.dejar_en_mueble(nodos_pos[i].global_position)
+
+
+# Unos nombres de ingredientes ordenados y unidos con +, que es la forma en que están
+# escritas las llaves de la lista de pasos. Se ordena una copia y no el arreglo que se
+# recibe, porque el de la mesa tiene que quedar en el mismo orden en todas las máquinas.
+func _llave_de(nombres: Array[String]) -> String:
+	var copia: Array[String] = nombres.duplicate()
+	copia.sort()
+	return "+".join(PackedStringArray(copia))
 
 
 func texto_de_ayuda(jugador: Player) -> String:
@@ -217,18 +275,18 @@ func texto_de_ayuda(jugador: Player) -> String:
 		lineas.push_back("Presionar Q para dejar")
 	var bloqueada: RecetaDef = _receta_sin_comprar()
 	var manos_libres: bool = not is_instance_valid(jugador.objeto_en_mano)
-	if bloqueada == null and pasos.get(_llave_de_la_mesa(), dummy_ing) != dummy_ing:
-		lineas.push_back("Presionar E para preparar")
-	elif is_instance_valid(ingrediente_listo):
+	var se_puede: bool = not _lo_que_se_puede_preparar().is_empty()
+	if is_instance_valid(ingrediente_listo):
 		if manos_libres:
 			lineas.push_back("Presionar E para tomar")
-	else:
-		# Con la receta sin comprar el cartel dice las dos cosas: qué falta en la
-		# tienda y que los ingredientes se pueden recuperar.
-		if bloqueada != null:
-			lineas.push_back("Falta comprar " + bloqueada.nombre)
-		if manos_libres and not ingredientes.is_empty():
-			lineas.push_back("Presionar E para recuperar")
+	elif se_puede:
+		lineas.push_back("Presionar E para preparar")
+	elif manos_libres and not ingredientes.is_empty():
+		lineas.push_back("Presionar E para recuperar")
+	# Lo que falta comprar se avisa igual, aunque con lo que hay encima ya se pueda
+	# preparar otra cosa: así se entiende por qué la mesa no va a hacer la receta larga.
+	if bloqueada != null:
+		lineas.push_back("Falta comprar " + bloqueada.nombre)
 	if lineas.is_empty():
 		return "Mesa de preparación"
 	return "\n".join(PackedStringArray(lineas))
