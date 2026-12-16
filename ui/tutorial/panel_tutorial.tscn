@@ -1,0 +1,213 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial/panel_tutorial.gd" id="1_tutorial"]
+[ext_resource type="Theme" uid="uid://c1h8f62iw8uqo" path="res://ui/Theme/panacats_theme.tres" id="2_tema"]
+[ext_resource type="Texture2D" uid="uid://bnmodiqn2od1b" path="res://assets/ui/hud/tecla_e.png" id="3_teclae"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/senal_de_destino.tscn" id="4_senal"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tarjeta"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9647059, 0.9254902, 0.8509804, 0.72)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3529412, 0.254902, 0.1882353, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aviso"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9647059, 0.9254902, 0.8509804, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7490196, 0.3098039, 0.2117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="PanelTutorial" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_tutorial")
+
+[node name="Senal" parent="." instance=ExtResource("4_senal")]
+unique_name_in_owner = true
+
+[node name="Aviso" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -232.0
+offset_right = 300.0
+offset_bottom = -232.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aviso")
+
+[node name="MargenAviso" type="MarginContainer" parent="Aviso"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="TextoAviso" type="Label" parent="Aviso/MargenAviso"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7490196, 0.3098039, 0.2117647, 1)
+text = "Se les cayó la torre. Vuelvan al perchero alumbrado, que es el único lugar donde se vuelve a armar."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AyudaDeCamara" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tarjeta")
+
+[node name="MargenAyuda" type="MarginContainer" parent="AyudaDeCamara"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 9
+
+[node name="FilasDeLaAyuda" type="VBoxContainer" parent="AyudaDeCamara/MargenAyuda"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Tarjeta" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -410.0
+offset_top = -168.0
+offset_right = 410.0
+offset_bottom = -168.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tarjeta")
+
+[node name="Margen" type="MarginContainer" parent="Tarjeta"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 14
+
+[node name="Columna" type="GridContainer" parent="Tarjeta/Margen"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 10
+columns = 1
+
+[node name="Encabezado" type="HBoxContainer" parent="Tarjeta/Margen/Columna"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Capitulo" type="Label" parent="Tarjeta/Margen/Columna/Encabezado"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Kicker"
+text = "La panadería"
+
+[node name="Relleno" type="Control" parent="Tarjeta/Margen/Columna/Encabezado"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Cuenta" type="Label" parent="Tarjeta/Margen/Columna/Encabezado"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"Pista"
+text = "1 / 31"
+
+[node name="Texto" type="Label" parent="Tarjeta/Margen/Columna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+mouse_filter = 2
+text = "El dueño amaneció enfermo y la panadería queda en sus manos."
+autowrap_mode = 3
+
+[node name="Pie" type="HBoxContainer" parent="Tarjeta/Margen/Columna"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Teclas" type="HBoxContainer" parent="Tarjeta/Margen/Columna/Pie"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Relleno" type="Control" parent="Tarjeta/Margen/Columna/Pie"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BotonSiguiente" type="Button" parent="Tarjeta/Margen/Columna/Pie"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"BotonPrincipal"
+theme_override_constants/h_separation = 9
+theme_override_constants/icon_max_width = 26
+text = "Siguiente"
+icon = ExtResource("3_teclae")
+
+[node name="BotonSaltar" type="Button" parent="Tarjeta/Margen/Columna/Pie"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "Saltar el tutorial  0/1"

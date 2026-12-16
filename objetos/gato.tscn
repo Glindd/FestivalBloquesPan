@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://da7xg42y5ta6g" path="res://audio/sfx/Ropa.wav" id="19_sfxropa"]
 [ext_resource type="FontFile" uid="uid://c036f4b7ps2mt" path="res://assets/ui/fuentes/Jersey25-Regular.ttf" id="20_fuente"]
 [ext_resource type="PackedScene" path="res://ui/cutscene/cutscene.tscn" id="21_cutscene"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/panel_tutorial.tscn" id="22_tutorial"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(2.176, 0.17325294, 4.199)
@@ -229,7 +230,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
 
 [node name="VeloDelRumbo" parent="InGameUI" instance=ExtResource("13_velo")]
 
-[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "cutscene", "pausa", "arbol", "velo") instance=ExtResource("4_a86pc")]
+[node name="HUD" parent="InGameUI" unique_id=1513608797 node_paths=PackedStringArray("jugador", "tienda", "cierre", "cutscene", "pausa", "arbol", "velo", "tutorial") instance=ExtResource("4_a86pc")]
 jugador = NodePath("../..")
 tienda = NodePath("../Tienda")
 cierre = NodePath("../CierreDeDia")
@@ -237,6 +238,7 @@ cutscene = NodePath("../Cutscene")
 pausa = NodePath("../MenuPausa")
 arbol = NodePath("../PanelArbol")
 velo = NodePath("../VeloDelRumbo")
+tutorial = NodePath("../PanelTutorial")
 
 [node name="RuedaEmotes" parent="InGameUI" unique_id=1347722817 node_paths=PackedStringArray("jugador") instance=ExtResource("6_rueda")]
 jugador = NodePath("../..")
@@ -250,6 +252,8 @@ jugador = NodePath("../..")
 [editable path="GatoV5_Bone"]
 
 [node name="PanelArbol" parent="InGameUI" instance=ExtResource("11_arbol")]
+
+[node name="PanelTutorial" parent="InGameUI" instance=ExtResource("22_tutorial")]
 
 [node name="SfxPasos" type="AudioStreamPlayer3D" parent="." unique_id=814526546]
 stream = ExtResource("15_sfxpasos")

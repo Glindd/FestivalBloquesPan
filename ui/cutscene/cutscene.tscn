@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3]
 
+[ext_resource type="Script" path="res://ui/tecla/tapa_de_tecla.gd" id="tapa_tecla"]
 [ext_resource type="Script" path="res://ui/cutscene/cutscene.gd" id="1_cutscene"]
 [ext_resource type="Theme" uid="uid://c1h8f62iw8uqo" path="res://ui/Theme/panacats_theme.tres" id="2_tema"]
 [ext_resource type="Texture2D" uid="uid://dcategtouhxb6" path="res://assets/ui/tienda_y_cierre/cinta_titulo.png" id="3_cinta"]
 [ext_resource type="Texture2D" uid="uid://bnmodiqn2od1b" path="res://assets/ui/hud/tecla_e.png" id="4_teclae"]
-[ext_resource type="Texture2D" uid="uid://dri0a4ew2ry07" path="res://assets/ui/hud/tecla_espacio.png" id="5_teclaespacio"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_papel"]
 bg_color = Color(0.9647059, 0.9254902, 0.8509804, 1)
@@ -137,7 +137,7 @@ theme_override_constants/separation = 10
 alignment = 2
 
 [node name="Tecla" type="Control" parent="Marco/Teclas/PistaSaltar"]
-custom_minimum_size = Vector2(88, 32)
+custom_minimum_size = Vector2(112, 32)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -150,9 +150,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("5_teclaespacio")
-expand_mode = 1
-stretch_mode = 5
+script = ExtResource("tapa_tecla")
 
 [node name="Texto" type="Label" parent="Marco/Teclas/PistaSaltar/Tecla"]
 layout_mode = 1

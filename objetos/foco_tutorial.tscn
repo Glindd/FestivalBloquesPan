@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://objetos/foco_tutorial.gd" id="1_foco"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/flecha_abajo.png" id="2_flecha"]
+
+[node name="FocoTutorial" type="Node3D"]
+script = ExtResource("1_foco")
+
+[node name="Resplandor" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_energy = 0.6
+omni_range = 3.2
+
+[node name="Flecha" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+billboard = 1
+texture_filter = 4
+no_depth_test = true
+render_priority = 2
+pixel_size = 0.003
+texture = ExtResource("2_flecha")
+
+[node name="Marca" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.03, 0)
+texture_filter = 4
+render_priority = 1
+pixel_size = 0.05

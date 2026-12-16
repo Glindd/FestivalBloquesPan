@@ -51,6 +51,8 @@ func _preparar_cartel() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("E_Interactuar"):
 		if not monitoring: return # Si el puesto está apagado, ignoramos
+		if la_tarjeta_pide_la_e(): return
+		if not el_tutorial_la_deja(): return
 		
 		# Le preguntamos directo a las físicas de Godot quién está tocando el área
 		for body in get_overlapping_bodies():
@@ -68,6 +70,7 @@ func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("Q_Interactuar"):
 		if not monitoring: return
+		if not el_tutorial_la_deja(): return
 		
 		for body in get_overlapping_bodies():
 			var player = body as Player
@@ -105,7 +108,7 @@ func _process(_delta: float) -> void:
 	if label == null:
 		return
 	var jugador: Player = jugador_local()
-	label.visible = jugador != null and monitoring and manda_sobre(jugador)
+	label.visible = jugador != null and monitoring and el_tutorial_la_deja() and manda_sobre(jugador)
 	if not label.visible:
 		return
 	label.global_position = to_global(_posicion_del_cartel)
@@ -128,18 +131,40 @@ func _process(_delta: float) -> void:
 ## puede levantar, gana el ingrediente, y si está tocando dos muebles gana el que tiene
 ## más cerca.
 func manda_sobre(jugador: Player) -> bool:
+	# Con las manos vacías gana lo que el gato tenga apuntado, salvo que el tutorial no
+	# deje levantarlo: si no, en el paso de la mesa un saco tirado en el piso le robaría
+	# el turno al mueble alumbrado y la tecla no haría nada.
 	if jugador.objeto_en_mano == null and jugador.ingrediente_apuntado():
-		return false
+		if Tutorial.instance == null or Tutorial.instance.deja_levantar():
+			return false
 	var mi_distancia: float = jugador.global_position.distance_squared_to(global_position)
 	for otra: Node in get_tree().get_nodes_in_group(GRUPO):
 		var vecina: InteraccionArea = otra as InteraccionArea
 		if vecina == null or vecina == self or not vecina.monitoring:
+			continue
+		if not vecina.el_tutorial_la_deja():
 			continue
 		if vecina.jugador_local() != jugador:
 			continue
 		if jugador.global_position.distance_squared_to(vecina.global_position) < mi_distancia:
 			return false
 	return true
+
+
+## Si el tutorial deja tocar este mueble ahora. Mientras corre manda el paso en el que va
+## el jugador y solo responde el mueble alumbrado, para que nadie se pierda apretando otra
+## cosa. Con el tutorial apagado deja pasar todo.
+func el_tutorial_la_deja() -> bool:
+	if Tutorial.instance == null:
+		return true
+	return Tutorial.instance.deja_tocar(Objeto_Interactuable)
+
+
+# Si la E es de la tarjeta del tutorial, el mueble la deja pasar aunque tenga al gato al
+# lado. Parado en el mostrador, el puesto se la quedaba antes de que la tarjeta la viera y
+# el paso no avanzaba nunca.
+func la_tarjeta_pide_la_e() -> bool:
+	return Tutorial.instance != null and Tutorial.instance.la_tecla_es_de_la_tarjeta()
 
 
 ## El jugador de esta máquina, si está dentro del área. Null si el que está al lado es
