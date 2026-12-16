@@ -8,6 +8,7 @@ func _ready() -> void:
 # para que el gato no suelte de paso el pan que lleva en la mano.
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("E_Interactuar"):
+		if la_tarjeta_pide_la_e(): return
 		for player: Player in players:
 			if player.get_multiplayer_authority() == multiplayer.get_unique_id():
 				if not manda_sobre(player):

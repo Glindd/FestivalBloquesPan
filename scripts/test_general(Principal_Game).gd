@@ -40,9 +40,9 @@ func _seguir_el_reloj() -> void:
 
 
 func _al_cambiar_el_reloj(segundos_restantes: int) -> void:
-	# Mientras se cuenta el cuento de entrada el reloj corre pero el día todavía no
-	# empieza, así que a quien lee despacio le caería el remate encima del cuento.
-	if Jornada.instance and Jornada.instance.contando_el_cuento():
+	# Antes de abrir el reloj corre pero el día todavía no empieza, así que a quien lee o
+	# aprende despacio le caería el remate encima del cuento o del tutorial.
+	if Jornada.instance and Jornada.instance.todavia_no_abre():
 		return
 	if not _reloj_armado:
 		_reloj_armado = segundos_restantes > SEGUNDOS_PARA_FIARSE_DEL_RELOJ

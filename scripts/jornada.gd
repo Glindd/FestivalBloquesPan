@@ -81,10 +81,11 @@ var _dia_cerrado: bool = false
 # que es el que decide cuándo arranca el día siguiente.
 var _listos_para_el_dia: Array[int] = []
 
-# Si la panadería todavía no abre porque se está contando el cuento de entrada. El reloj
-# del juego corre desde que se abre la ventana, así que sin esta marca el día se podría
-# cerrar mientras alguien lee.
-var _esperando_el_cuento: bool = false
+# Si la panadería todavía no abre. Antes de abrir se cuenta el cuento de entrada y se
+# hace el tutorial, y eso dura lo que cada uno se demore. El reloj del juego corre desde
+# que se abre la ventana, así que sin esta marca el día se podría cerrar mientras alguien
+# todavía está leyendo o aprendiendo.
+var _antes_de_abrir: bool = false
 
 # Cuántas entregas seguidas lleva la panadería sin que se le enfríe la racha.
 var _racha: int = 0
@@ -197,23 +198,33 @@ func anotar_cliente_perdido() -> void:
 	_anotar.rpc(0, 0, 1)
 
 
-## Lo llama la interfaz al entrar a la partida, antes de contar el cuento de entrada.
-## Hasta que se termine de contar el día no se cierra, así que leer no cuesta jornada.
-func esperar_el_cuento() -> void:
+## Lo llama la interfaz al entrar a la partida, antes del cuento y del tutorial. Hasta que
+## la panadería abra el día no corre, así que leer y aprender no cuestan jornada.
+func retener_la_apertura() -> void:
 	if not multiplayer.is_server():
 		return
 	_fijar_la_espera.rpc(true)
 
 
-## Si la panadería todavía no abre porque se está contando el cuento de entrada. Lo
-## preguntan la música, que hasta que el día arranque no tiene que mirar el reloj, y
-## la recepción, que hasta entonces no manda clientes al mostrador.
-func contando_el_cuento() -> bool:
-	return _esperando_el_cuento
+## Si la panadería todavía no abre. Lo preguntan la música, que hasta que el día arranque
+## no tiene que mirar el reloj, y el reloj mismo, que no corre hasta que se abra.
+func todavia_no_abre() -> bool:
+	return _antes_de_abrir
 
 
-## Lo llama la interfaz cuando se acabó el cuento de entrada, que es cuando la panadería
-## abre de verdad. El primer día arranca ahí, con el reloj entero.
+## Si la panadería no está atendiendo a nadie. Son los dos ratos en que el mostrador está
+## parado: antes de abrir, mientras se cuenta el cuento y se hace el tutorial, y entre un
+## día y el siguiente, con el resumen en pantalla.
+##
+## Lo preguntan la recepción, que en esos ratos no manda clientes, y los clientes, que no
+## se impacientan: el tiempo que se va leyendo un resumen no es tiempo de nadie, y un
+## cliente que se cansa ahí se pierde en un día que todavía no empieza.
+func no_esta_atendiendo() -> bool:
+	return _antes_de_abrir or _dia_cerrado
+
+
+## Lo llama la interfaz cuando se acabaron el cuento y el tutorial, que es cuando la
+## panadería abre de verdad. El primer día arranca ahí, con el reloj entero.
 func empezar_la_partida() -> void:
 	_empezar_la_partida.rpc()
 
@@ -335,7 +346,7 @@ func _empezar_la_partida() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _fijar_la_espera(esperando: bool) -> void:
-	_esperando_el_cuento = esperando
+	_antes_de_abrir = esperando
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -391,7 +402,7 @@ func _empezar_dia(numero: int) -> void:
 
 
 func _al_cambiar_el_reloj(segundos_restantes: int) -> void:
-	if _esperando_el_cuento:
+	if _antes_de_abrir:
 		return
 	if segundos_restantes > 0 or _dia_cerrado:
 		return

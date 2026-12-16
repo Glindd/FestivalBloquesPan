@@ -21,6 +21,10 @@ extends Control
 ## Lo que ve el gato mientras va abajo en la torre, que es casi nada. Vive fuera del HUD
 ## porque tapa la pantalla entera y tiene que quedar por debajo de los paneles.
 @export var velo: VeloDelRumbo
+## La tarjeta del tutorial de entrada. Vive fuera del HUD y por encima de los demás
+## paneles, porque hay pasos que se hacen con la tienda o el árbol abiertos y ahí tiene
+## que seguir leyéndose.
+@export var tutorial: PanelTutorial
 @onready var barra_trabajo: TextureProgressBar = %BarraTrabajo
 @onready var boton_tienda: Button = %BotonTienda
 @onready var barra_meta: TextureProgressBar = %BarraMeta
@@ -113,10 +117,14 @@ func _preparar_pausa() -> void:
 func _al_abrir_la_pausa() -> void:
 	_cambiar_marca_de_interfaz(true)
 	hud.hide()
+	if tutorial:
+		tutorial.taparse(true)
 
 func _al_cerrar_la_pausa() -> void:
 	_cambiar_marca_de_interfaz(false)
 	hud.visible = is_multiplayer_authority()
+	if tutorial:
+		tutorial.taparse(false)
 
 # La jornada avisa cuándo se acaba el día y cuánto se lleva juntado. El HUD solo
 # muestra: no decide cuándo termina ni cuánto falta.
@@ -145,9 +153,10 @@ func _preparar_jornada() -> void:
 # La lámina la pasa cualquiera y corre en todas las pantallas, igual que el cuento del
 # final, así que nadie entra a la panadería mientras otro sigue leyendo.
 func _contar_el_cuento_de_entrada() -> void:
-	Jornada.instance.esperar_el_cuento()
+	Jornada.instance.retener_la_apertura()
 	if cutscene == null:
 		AudioManager.iniciar_musica_de_partida()
+		await _hacer_el_tutorial()
 		_abrir_la_panaderia()
 		return
 	# El HUD queda listo antes que sus hermanos y antes que el gato, así que a esta
@@ -166,7 +175,25 @@ func _contar_el_cuento_de_entrada() -> void:
 	_cambiar_marca_de_interfaz(false)
 	hud.visible = is_multiplayer_authority()
 	AudioManager.iniciar_musica_de_partida()
+	await _hacer_el_tutorial()
+	if not is_inside_tree():
+		return
 	_abrir_la_panaderia()
+
+
+# El tutorial va después del cuento y antes de que abra la panadería: con todos ya
+# conectados y con la cocina armada, que es donde se puede enseñar levantando las cosas
+# de verdad. Cada uno lo recorre a su ritmo, así que acá se espera a que se acabe para
+# todos, sea porque terminaron o porque votaron saltárselo.
+func _hacer_el_tutorial() -> void:
+	if tutorial == null or Tutorial.instance == null:
+		return
+	tutorial.correr(jugador)
+	# Si no llegó a arrancar no hay nada que esperar. Quedarse esperando un aviso que ya
+	# pasó dejaría la panadería cerrada para siempre.
+	if not Tutorial.instance.corriendo():
+		return
+	await Tutorial.instance.terminado
 
 
 # La panadería abre con el reloj entero. Lo pide solo el anfitrión, que es el que lleva

@@ -81,6 +81,9 @@ const CAMARA_ARRIBA_ALTO: float = 1.9
 ## rápido de lo que se gasta, para que los dos gatos se vayan turnando solos sin tener
 ## que quedarse parados esperando.
 const SEGUNDOS_DE_AGUANTE: float = 14.0
+
+## Lo que se multiplica el gasto de aguante mientras corre el tutorial.
+const RITMO_DEL_CANSANCIO_EN_EL_TUTORIAL: float = 0.25
 const SEGUNDOS_PARA_RECUPERARSE: float = 8.0
 
 ## Desde qué fracción de aguante el de abajo empieza a arrastrar los pies, y qué parte de
@@ -114,6 +117,13 @@ signal se_choco
 
 var _momento_del_ultimo_pin: float = -999.0
 var _pines_puestos: int = 0
+
+## Cuántas marcas lleva puestas este gato desde que empezó la partida. Sube en todas las
+## máquinas, porque la marca se pone en todas, y nunca baja, aunque las marcas se apaguen
+## solas al rato. El tutorial la usa para saber si marcó durante el paso que se lo enseña:
+## contando las marcas encendidas no serviría, porque hay un tope de tres y un jugador que
+## ya venía marcando las tiene todas puestas antes de empezar.
+var marcas_puestas: int = 0
 var _remezon: float = 0.0
 
 # Cuántos segundos de aguante le quedan. Lo cuenta cada máquina por su lado.
@@ -477,7 +487,11 @@ func _sonar_la_ropa(delta: float) -> void:
 func _contar_el_aguante(delta: float) -> void:
 	var maximo: float = aguante_maximo()
 	if posicion_actual == Posicion.ABAJO_D:
-		aguante = maxf(aguante - delta, 0.0)
+		# Durante el tutorial el aguante no empieza a bajar hasta el paso que lo explica.
+		# Cayéndose antes, la torre se desarma mientras los tres están leyendo.
+		if Tutorial.instance and not Tutorial.instance.deja_cansarse():
+			return
+		aguante = maxf(aguante - delta * _ritmo_del_cansancio(), 0.0)
 		if is_zero_approx(aguante) and is_multiplayer_authority():
 			_tirar_la_torre()
 		return
@@ -504,6 +518,16 @@ func aguante_maximo() -> float:
 	if Mejoras.instance:
 		return SEGUNDOS_DE_AGUANTE * Mejoras.instance.factor_de_aguante()
 	return SEGUNDOS_DE_AGUANTE
+
+
+# A qué ritmo se gasta el aguante. En la partida, al suyo. Durante el tutorial, cuatro
+# veces más lento: la barra igual se ve bajar, que es lo que hay que mostrar, pero los
+# catorce segundos de carga quedan en casi un minuto, que alcanza de sobra para leer el
+# paso, caminar hasta el mostrador y entregar sin que la torre se venga abajo encima.
+func _ritmo_del_cansancio() -> float:
+	if Tutorial.instance and Tutorial.instance.corriendo():
+		return RITMO_DEL_CANSANCIO_EN_EL_TUTORIAL
+	return 1.0
 
 
 func _segundos_para_recuperarse() -> float:
@@ -702,6 +726,7 @@ func _poner_pin(donde: Vector3, de_quien: int, numero: int) -> void:
 	var pin: PinRumbo = escena_del_pin.instantiate() as PinRumbo
 	if pin == null:
 		return
+	marcas_puestas = maxi(marcas_puestas, numero)
 	pin.name = "Pin_%d_%d" % [de_quien, numero]
 	pin.de_quien = de_quien
 	pin.numero = numero
@@ -806,6 +831,10 @@ func enderezar_la_camara() -> void:
 
 func intentar_subir(otro_gato: Player) -> void:
 	if not is_multiplayer_authority():
+		return
+	# En la parte del tutorial que se hace de a dos solo sube el que quedó de arriba, y
+	# solo encima del que quedó de abajo. A los demás no les pasa nada si lo intentan.
+	if Tutorial.instance and not Tutorial.instance.deja_subirse(otro_gato):
 		return
 	if self.posicion_actual != Posicion.LIBRE or otro_gato.posicion_actual != Posicion.LIBRE:
 		return
@@ -1118,6 +1147,11 @@ func _exit_tree() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func tomar_objeto() -> void:
+	# El tutorial deja levantar cosas solo en los pasos que lo piden. Si no, en el paso de
+	# mirar la tienda el gato se llenaría las manos y llegaría al siguiente sin poder
+	# tomar lo que toca.
+	if Tutorial.instance and not Tutorial.instance.deja_levantar():
+		return
 	var apuntado: Ingrediente = ingrediente_apuntado()
 	if apuntado:
 		apuntado.rpc_id(1, "request_tomar", multiplayer.get_unique_id())

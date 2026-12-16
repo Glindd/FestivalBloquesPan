@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://di6skkic6oys7"]
 
+[ext_resource type="Script" path="res://ui/tecla/tapa_de_tecla.gd" id="tapa_tecla"]
 [ext_resource type="Script" uid="uid://c6jykph6llvh5" path="res://hud/hud.gd" id="1_6ca3a"]
 [ext_resource type="Theme" uid="uid://c1h8f62iw8uqo" path="res://ui/Theme/panacats_theme.tres" id="2_tema"]
 [ext_resource type="Texture2D" uid="uid://b7solx2vt2acp" path="res://assets/ui/hud/panel_monedas.png" id="3_monedas"]
@@ -12,7 +13,6 @@
 [ext_resource type="PackedScene" path="res://ui/cansancio/barra_cansancio.tscn" id="15_cansancio"]
 [ext_resource type="Texture2D" uid="uid://bcxav5qrgcxnb" path="res://assets/ui/progreso/barra_meta_dia_fondo.png" id="12_meta_fondo"]
 [ext_resource type="Texture2D" uid="uid://d0ki6anitkcbk" path="res://assets/ui/progreso/barra_meta_dia_relleno.png" id="13_meta_relleno"]
-[ext_resource type="Texture2D" uid="uid://dri0a4ew2ry07" path="res://assets/ui/hud/tecla_espacio.png" id="17_tecla"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tienda"]
 texture = ExtResource("10_tienda")
@@ -187,7 +187,7 @@ mouse_filter = 2
 theme_override_constants/separation = 7
 
 [node name="Alt" type="Control" parent="PistaCursor"]
-custom_minimum_size = Vector2(88, 32)
+custom_minimum_size = Vector2(46, 32)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -200,9 +200,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("17_tecla")
-expand_mode = 1
-stretch_mode = 5
+script = ExtResource("tapa_tecla")
 
 [node name="Texto" type="Label" parent="PistaCursor/Alt"]
 layout_mode = 1

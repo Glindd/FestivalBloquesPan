@@ -1,3 +1,4 @@
+class_name Horno
 extends ObjetoInteractuable
 
 # Horno. Igual que la mesa: el estado lo decide el servidor y cada cambio viaja como un

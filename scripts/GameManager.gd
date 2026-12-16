@@ -33,6 +33,10 @@ func _on_peer_timeout(id: int) -> void:
 
 func _on_timer_timeout() -> void:
 	if not multiplayer.is_server():return
+	# El reloj arranca junto con la ventana, pero el día no empieza hasta que la panadería
+	# abre. Mientras se cuenta el cuento de entrada y se hace el tutorial se queda quieto,
+	# para que nadie vea gastarse un día que todavía no está jugando.
+	if Jornada.instance and Jornada.instance.todavia_no_abre(): return
 	if game_time > 0:
 		game_time -= 1
 		update_time_rpc.rpc(game_time)

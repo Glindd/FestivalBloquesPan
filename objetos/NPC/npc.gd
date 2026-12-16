@@ -71,6 +71,11 @@ func paciencia_maxima() -> float:
 func _process(delta: float) -> void:
 	if not ocupado or paciencia_restante <= 0.0:
 		return
+	# Con la panadería parada nadie se impacienta. El cliente del tutorial espera en el
+	# mostrador lo que el jugador tarde en aprender a llegar hasta él, y el que quedó
+	# esperando cuando cerró el día aguanta hasta que el resumen se cierre.
+	if Jornada.instance and Jornada.instance.no_esta_atendiendo():
+		return
 	paciencia_restante = maxf(paciencia_restante - delta, 0.0)
 	globo.mostrar_paciencia(paciencia_restante / paciencia_maxima())
 	if paciencia_restante > 0.0 or not multiplayer.is_server():
